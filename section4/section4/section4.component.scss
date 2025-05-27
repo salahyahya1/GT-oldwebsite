@@ -1,0 +1,77 @@
+#CircleText1 {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    font-family: 'Segoe UI', sans-serif;
+
+    h1 {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0.05rem;
+        color: white;
+    }
+
+    .char {
+        opacity: 0;
+        display: inline-block;
+        transform-style: preserve-3d;
+        backface-visibility: hidden;
+        white-space: pre; // so spaces are preserved
+    }
+}
+
+#CircleText2 {
+    opacity: 0;
+}
+
+// #CircleButton {
+//     border: solid 3.5px white;
+//     padding: 8px 12px;
+//     padding-top: 0;
+//     vertical-align: middle;
+//     border-radius: 40px;
+//     color: #f6a734;
+// }
+.svg-button-wrapper {
+    position: relative;
+    width: 170px;
+    height: 55px;
+    display: inline-block;
+}
+
+.svg-border {
+    // position: absolute;
+    // top: 0;
+    // left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#CircleButton {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border: none;
+    background: transparent;
+    color: #f6a734;
+    font-size: 16px;
+    font-weight: bold;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 1;
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+}
+
+#svgBorderRect {
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
+    transform: rotate(-180deg);
+    /* Rotate path so start is at the middle of right side */
+    transform-origin: center;
+}

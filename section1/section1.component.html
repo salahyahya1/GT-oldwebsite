@@ -1,0 +1,57 @@
+<div id="section1" class="text-wrapper fixed top-0 left-0 right-0 bottom-0 h-[100vh] overflow-hidden">
+
+    <div class="bg-[#292725]  mx-auto overflow-hidden w-full h-full flex flex-col items-center justify-center absolute">
+        <h1 id="animatedText" class=" mx-auto font-bolder opacity-0  text-white">HELLO</h1>
+        <div class="dots">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </div>
+    <div class="indicator">
+        <div class="pointer flex items-center justify-center flex-col">
+            <p class="text-sm text-[#F7941D] pb-2">Scroll down to see more</p>
+            <i class="fa-regular fa-hand-point-down"></i>
+
+        </div>
+    </div>
+</div>
+
+<div id="section2" class="invisible overflow-hidden flex h-[100vh] ">
+    <!-- Curtain Left -->
+    <div class="curtain curtain-left bg-[#292725] w-1/2 h-full ">
+    </div>
+
+    <!-- Curtain Right -->
+    <div class="curtain curtain-right bg-[#292725] w-1/2 h-full">
+    </div>
+
+    <!-- The Background vedio with content -->
+    <div class="grid grid-cols-6 grid-rows-6 gap-0.5 w-full h-full absolute bg-gray-700 -z-10">
+        <app-video-background class="col-span-12 col-start-1 row-start-1 row-end-8"
+            videoPath="./website materials/footages/footage1.mp4" [videoNumber]="0">
+            <div
+                class="hero-line row-start-3 col-span-4 col-start-5  md:col-span-5 md:col-start-6 xl:col-span-5 xl:col-start-8 xl:row-start-3">
+                <h1 class="w-full h-full">
+                    <span #charSpan class="char" *ngFor="let char of characters">{{ char }}</span>
+                </h1>
+            </div>
+            <h2 id="Section1H2Text"
+                class="row-start-4 col-span-6 col-start-5 md:col-span-5 md:col-start-6 lg:col-span-6 lg:row-span-2 lg:col-start-6 lg:row-start-4 xl:col-span-4 xl:col-start-8 xl:row-start-4">
+                INNOVATING
+                TOMORROW,
+                TODAY!</h2>
+        </app-video-background>
+    </div>
+</div>
+<div id="logoimage1" class="bg-transparent fixed top-0 left-0 w-full h-full z-10">
+    <img src="./website materials/logos/GT LOGOS All Divisions (2)-09afterEdit.PNG"
+        class="fixed top-0 left-[20px]  w-[135px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[60px] xl:w-[240px] xl:h-[180px] "
+        alt="">
+</div>
+
+<app-section3></app-section3>
+
+<app-section4></app-section4>
+
+<app-section5></app-section5>
