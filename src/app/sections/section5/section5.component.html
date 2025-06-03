@@ -1,0 +1,26 @@
+<div id="section5" class="bg-[#282828] grid grid-cols-12 grid-rows-12 gap-0.5 w-full h-[100vh]">
+    <div id="section5TextContainer" class="row-start-6 col-span-5 row-span-2 col-start-3 text-6xl text-white font-bold">
+        <p id="section5Text1" class=".section5Text1"><span class="text-[#f5a633]">Numbers</span> speak out
+        </p>
+        <p id="section5Text2">louder than words</p>
+    </div>
+    <!-- <div class="row-start-5 col-span-6 row-span-2 col-start-4 text-4xl text-white">
+        <p class="text-3xl mb-2">Years of Experience</p>
+        <p class="col-start-2"><span class="text-[200px] font-bold mr-2 text-[f5a633]">20</span>Years</p>
+    </div> -->
+    <!-- <div id="section5Bottom" class="relative row-start-6 col-span-6 row-span-1 col-start-4 text-white text-4xl">
+        <p id="section5Bottom1">Years of Experience</p>
+        <span id="section5Bottom2" class="absolute top-0 left-55">
+            <span class="text-[200px] font-bold mr-2 text-[#f5a633]">20</span>Years
+        </span>
+    </div> -->
+
+    <ng-container *ngIf="section5Timeline">
+        <app-experience-block class="row-start-6 col-span-6 row-span-1 col-start-4 text-white text-4xl"
+            *ngFor="let item of experienceBlocks" [title]="item.title" [count]="item.count" [unit]="item.unit"
+            [delay]="'>'" [timeline]="section5Timeline" [postionOfnumber]="item.postionOfnumber" [lastSlide]="true"
+            (animationDone)="onExperienceBlockAnimationDone()">
+        </app-experience-block>
+    </ng-container>
+
+</div>

@@ -1,0 +1,29 @@
+// #svgBorderRect {
+//     transform: rotate(-180deg);
+//     /* Rotate path so start is at the middle of right side */
+//     transform-origin: center;
+// }bg-[#282828]
+
+// .background {
+//     position: relative;
+//     background-image: url('../../../../public/website materials/Divisions/divisions-01.jpg');
+//     background-size: cover;
+//     background-position: center;
+
+// }bg-[linear-gradient(rgba(0,0,0,0.1),rgba(0,0,0,0.1)),_red]
+// .bg-box {
+//     // background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), red;
+//     background-image: url('../../../../public/website materials/Divisions/divisions-01.jpg');
+//     background-size: cover;
+//     background-position: center;
+// }
+
+// .background::after {
+//     content: '';
+//     position: absolute;
+//     top: 0;
+//     left: 0;
+//     width: 100%;
+//     height: 100%;
+//     background-color: #282828;
+// }

@@ -1,0 +1,46 @@
+<div id="section12container" class="h-[100vh]">
+    <div id="section1" class="text-wrapper top-0 left-0 w-full h-[100vh] ">
+
+        <div id="section1Textcontainer"
+            class="bg-[#282828]  mx-auto  w-full h-full flex flex-col items-center justify-center relative z-[2] ">
+            <h1 id="animatedText" class=" mx-auto font-bolder opacity-0  text-white">HELLO</h1>
+            <div class="dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+        <div class="indicator z-[2]">
+            <div class="pointer flex items-center justify-center flex-col">
+                <p class="text-sm text-[#F7941D] pb-2">Scroll down to see more</p>
+                <i class="fa-regular fa-hand-point-down"></i>
+
+            </div>
+        </div>
+        <div id="section2" class="flex h-[100vh] relative w-full z-[1]">
+
+            <div class=" curtain curtain-left bg-[#282828] w-1/2 h-full ">
+            </div>
+
+
+            <div class=" curtain curtain-right bg-[#282828] w-1/2 h-full">
+            </div>
+            <div class="grid grid-cols-6 grid-rows-6 gap-0.5 w-full h-full absolute -z-10">
+                <app-video-background class="col-span-12 col-start-1 row-start-1 row-end-8"
+                    videoPath="./website materials/footages/footage1.mp4" [videoNumber]="0">
+                    <div
+                        class="hero-line row-start-4 col-span-4 col-start-5  md:col-span-5 md:col-start-6 xl:col-span-5 xl:col-start-8 xl:row-start-3">
+                        <h1 class="w-full h-full">
+                            <span *ngFor="let char of characters" #charSpan class="char">{{ char }}</span>
+                        </h1>
+                    </div>
+                    <h2 id="Section1H2Text"
+                        class="row-start-5 col-span-6 col-start-5 md:col-span-5 md:col-start-6 lg:col-span-6 lg:row-span-2 lg:col-start-6 lg:row-start-4 xl:col-span-4 xl:col-start-8 xl:row-start-4">
+                        INNOVATING
+                        TOMORROW,
+                        TODAY!</h2>
+                </app-video-background>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,12 +1,67 @@
-import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Component, OnInit, OnDestroy, AfterViewInit } from '@angular/core';
+import { Section1Component } from './sections/section1/section1.component'
+import { Section3Component } from './sections/section3/section3.component';
+import { Section4Component } from './sections/section4/section4.component';
+import { Section5Component } from './sections/section5/section5.component';
+import { Section6Component } from './sections/section6/section6.component';
+import { Section7Component } from './sections/section7/section7.component';
+import { Section8Component } from './sections/section8/section8.component';
+import { CommonModule } from '@angular/common';
+import { gsap } from 'gsap';
 
+import ScrollTrigger from 'gsap/ScrollTrigger';
+import ScrollSmoother from 'gsap/ScrollSmoother';
+
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [Section1Component, Section3Component, Section4Component, Section5Component, Section6Component, Section7Component, Section8Component, CommonModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
   title = 'GrandTechnology';
+  ngAfterViewInit(): void {
+    ScrollSmoother.create({
+      wrapper: "#smooth-wrapper",
+      content: "#smooth-content",
+      smooth: 1.2,
+      effects: true,
+      normalizeScroll: true,
+      ignoreMobileResize: true,
+      smoothTouch: 0.1,
+    });
+
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+
+
+    gsap.fromTo("#logoimage1", {
+      y: "-25%",
+      visibility: "visible",
+    }, {
+      y: "0%",
+      scrollTrigger: {
+        trigger: "#section1",
+        start: "250% 20%",
+        end: "450% 10%",
+        // markers: true,
+        scrub: true
+        // scroller: "#smooth-wrapper"
+      },
+      visibility: "visible",
+      duration: 0.8,
+      ease: "power2.inOut",
+    });
+
+    // gsap.config({
+    //   force3D: true,
+    //   autoSleep: 60,
+    //   nullTargetWarn: false
+    // });
+  }
+
+
 }
