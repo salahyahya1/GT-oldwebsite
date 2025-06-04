@@ -39,7 +39,7 @@ export class Section4Component {
         id: 'section4Trigger',
         trigger: '#section4',
         start: 'top top',
-        end: '+=14000',
+        end: '+=6000',
         scrub: true,
         pin: true,
         // markers: true,
@@ -148,10 +148,10 @@ export class Section4Component {
           y: 0,
           scale: 1,
           ease: 'back.out(1.7)',
-          duration: 1.5,
+          duration: 0.6,
           transformPerspective: 1000,
         },
-        `${startLabel}+=${i * 0.15}` // start after the label
+        `${startLabel}+=${i * 0.09}` // start after the label
       );
     });
 
@@ -168,8 +168,8 @@ export class Section4Component {
       tl.fromTo(
         split.chars,
         { opacity: 0 },
-        { opacity: 1, duration: 2, stagger: 0.15, ease: 'back.out(1.7)' },
-        `${startLabel}+=${elements2.length * 0.15}`
+        { opacity: 1, duration: 0, stagger: 0.01 },
+        `${startLabel}+=${(elements2.length * 0.10)}`
       );
     });
   }

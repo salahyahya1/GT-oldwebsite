@@ -30,9 +30,48 @@ export class ExperienceBlockComponent implements AfterViewInit {
   @ViewChild('countEl', { static: true }) countEl!: ElementRef;
   @ViewChild('containerEl', { static: true }) containerEl!: ElementRef;
 
-  ngAfterViewInit(): void {
+  // ngAfterViewInit(): void {
 
+  //   if (!this.timeline) return;
+  //   this.timeline.fromTo(this.textEl.nativeElement, {
+  //     clipPath: 'polygon(0 0, 0% 0, 0% 100%, 0 100%)',
+  //     opacity: 0,
+  //     filter: 'blur(2px)',
+  //     yPercent: 50,
+  //   }, {
+  //     clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)',
+  //     opacity: 1,
+  //     filter: 'blur(0)',
+  //     yPercent: -50,
+  //     duration: 0.3,
+  //   }, this.delay);
+
+  //   this.timeline.fromTo(this.countEl.nativeElement, {
+  //     opacity: 0,
+  //     yPercent: 0,
+  //   }, {
+  //     opacity: 1,
+  //     yPercent: -10,
+  //   }, '<');
+
+  //   this.timeline.fromTo(this.containerEl.nativeElement, {
+  //     opacity: 1,
+  //     yPercent: 0,
+  //   }, {
+  //     opacity: 0,
+  //     duration: 0.3,
+  //     yPercent: -50, onComplete: () => {
+  //       this.animationDone.emit();
+
+
+  //     }
+  //   }, '>-0.1');
+  // }
+  ngAfterViewInit(): void {
     if (!this.timeline) return;
+
+    const delayPosition = String(this.delay); // e.g., "0", "1", etc.
+
     this.timeline.fromTo(this.textEl.nativeElement, {
       clipPath: 'polygon(0 0, 0% 0, 0% 100%, 0 100%)',
       opacity: 0,
@@ -43,7 +82,8 @@ export class ExperienceBlockComponent implements AfterViewInit {
       opacity: 1,
       filter: 'blur(0)',
       yPercent: -50,
-    }, this.delay);
+      duration: 0.2,
+    }, delayPosition);
 
     this.timeline.fromTo(this.countEl.nativeElement, {
       opacity: 0,
@@ -51,18 +91,19 @@ export class ExperienceBlockComponent implements AfterViewInit {
     }, {
       opacity: 1,
       yPercent: -10,
-    }, '>');
+    }, `<`);
 
     this.timeline.fromTo(this.containerEl.nativeElement, {
       opacity: 1,
       yPercent: 0,
     }, {
       opacity: 0,
-      yPercent: -50, onComplete: () => {
+      duration: 0.2,
+      yPercent: -50,
+      onComplete: () => {
         this.animationDone.emit();
-
-
       }
-    }, '>');
+    }, `>`);
   }
+
 }

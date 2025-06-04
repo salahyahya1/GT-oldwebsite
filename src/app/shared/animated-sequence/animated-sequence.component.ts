@@ -24,7 +24,9 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
   @Input() frameWidth = 400;
   @Input() frameHeight = 400;
   @Input() framesPerRow = 5;
-
+  @Input() imageUrl: string = ''; // Add this new input property
+  @Input() spriteWidth: number = 2000; // Add this for sprite sheet width
+  @Input() spriteHeight: number = 2800; // Add this for sprite sheet height
 
   private scrollTrigger!: ScrollTrigger;
 
@@ -80,6 +82,37 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
   // }
   // قيمة افتراضية
 
+  // setupFrames() {
+  //   const container = this.imageContainer?.nativeElement;
+  //   if (!container) {
+  //     console.warn('imageContainer is null');
+  //     return;
+  //   }
+
+  //   container.innerHTML = '';
+
+  //   for (let i = 1; i <= this.totalFrames; i++) {
+  //     const frame = this.renderer.createElement('div');
+  //     this.renderer.addClass(frame, 'frame');
+  //     frame.id = `frame-${i}`;
+
+  //     const index = i - 1;
+  //     const row = Math.floor(index / this.framesPerRow);
+  //     const col = index % this.framesPerRow;
+
+  //     const posX = -col * this.frameWidth;
+  //     const posY = -row * this.frameHeight;
+
+
+  //     this.renderer.setStyle(
+  //       frame,
+  //       'backgroundPosition',
+  //       `${posX}px ${posY}px`
+  //     );
+
+  //     container.appendChild(frame);
+  //   }
+  // }
   setupFrames() {
     const container = this.imageContainer?.nativeElement;
     if (!container) {
@@ -101,7 +134,9 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
       const posX = -col * this.frameWidth;
       const posY = -row * this.frameHeight;
 
-
+      // Set the background image URL
+      this.renderer.setStyle(frame, 'background-image', `url('${this.imageUrl}')`);
+      this.renderer.setStyle(frame, 'background-size', `${this.spriteWidth}px ${this.spriteHeight}px`);
       this.renderer.setStyle(
         frame,
         'backgroundPosition',

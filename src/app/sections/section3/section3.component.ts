@@ -1,11 +1,13 @@
 import { Component, AfterViewInit } from '@angular/core';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
+import { ReadMoreButtonComponent } from '../../read-more-button/read-more-button.component';
+import { FollowMouseButtonComponent } from '../../follow-mouse-button/follow-mouse-button.component';
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-section3',
-  imports: [],
+  imports: [FollowMouseButtonComponent],
   templateUrl: './section3.component.html',
   styleUrl: './section3.component.scss'
 })
@@ -25,7 +27,7 @@ export class Section3Component implements AfterViewInit {
       scrollTrigger: {
         trigger: '#section3',
         start: 'top top',
-        end: 'bottom+=100% top',
+        end: 'bottom+=50% top',
         scrub: true,
         // markers: true,
         pin: true,

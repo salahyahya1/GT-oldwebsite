@@ -1,3 +1,7 @@
 import { Routes } from '@angular/router';
-
-export const routes: Routes = [];
+import { PlayComponent } from './pages/play/play.component';
+import { AppComponent } from './app.component';
+export const routes: Routes = [
+    { path: '', component: AppComponent },
+    { path: 'play', component: PlayComponent },
+];

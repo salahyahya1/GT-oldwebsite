@@ -1,0 +1,51 @@
+:host {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.follow-button {
+    display: flex;
+    width: 120px;
+    height: 60px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    position: absolute;
+    transition: transform 0.1s ease;
+    pointer-events: auto; // هذا يجعل الزرار نفسه قابل للضغط
+    text-decoration: none;
+    cursor: pointer;
+    left: 0;
+    top: 0;
+    z-index: 10000; // تأكد من أن الزرار فوق كل العناصر
+}
+
+.left,
+.right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    pointer-events: none; // هذا يمنع التفاعل مع العناصر داخل الزرار
+}
+
+.left {
+    background-color: white;
+    color: black;
+}
+
+.right {
+    background-color: black;
+    color: white;
+
+    &::before {
+        content: '▶';
+        font-size: 24px;
+    }
+}

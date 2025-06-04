@@ -1,0 +1,17 @@
+.follow-button-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; // This allows clicks to pass through the container
+    z-index: 1000; // Make sure it's above other elements
+}
+
+.follow-button {
+    position: absolute;
+    pointer-events: auto; // Re-enable pointer events for the button
+    cursor: pointer;
+    z-index: 1001; // Make sure it's above the container
+    // Add any other styles you need for the button
+}

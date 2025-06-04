@@ -42,7 +42,7 @@ export class Section5Component {
         id: 'section5Trigger',
         trigger: '#section5',
         start: 'top top',
-        end: '+=13000 60%',
+        end: '+=5000 60%',
         scrub: true,
         pin: true,
         // markers: true,
@@ -115,8 +115,8 @@ export class Section5Component {
     }, {
       yPercent: -300,
       opacity: 0,
-      ease: 'power2.inOut',
-    }, '<');
+      ease: 'none',
+    }, '<-0.2');
   }
   // private animateExperienceBlock(textId: string, numberId: string, containerId: string, delay: string | number) {
   //   this.section5Timeline.fromTo(textId, {

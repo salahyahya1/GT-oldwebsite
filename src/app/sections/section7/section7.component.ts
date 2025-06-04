@@ -199,7 +199,7 @@ export class Section7Component {
       ease: 'none',
       duration: 1,
       onComplete: () => {
-        animated1.hideproduct()
+        // animated1.hideproduct()
       }
       , onReverseComplete: () => {
         animated1.showproduct()
@@ -208,33 +208,33 @@ export class Section7Component {
       }
     }, '>+0.7');
 
-    this.section7Timeline.fromTo("#Product2Container", {
-      backgroundColor: 'transparent'
-    }, {
-      backgroundColor: 'white',
-      onComplete: () => {
-        // تشغيل playForwardAnimation بعد اكتمال ظهور الصفحة البيضاء
-        animated2.playForwardAnimation2();
-      },
-      // onReverseComplete: () => {
-      //   // تشغيل playReverseAnimation قبل بدء اختفاء الصفحة البيضاء
-      //   this.animatedSequence.playReverseAnimation();
-      //   gsap.to("#Product1Container", {
-      //     backgroundColor: 'transparent',
-      //     duration: 1 // مدة أقل من مدة الانيميشن العكسي
-      //   });
+    // this.section7Timeline.fromTo("#Product2Container", {
+    //   backgroundColor: 'transparent'
+    // }, {
+    //   backgroundColor: 'white',
+    //   onComplete: () => {
+    //     // تشغيل playForwardAnimation بعد اكتمال ظهور الصفحة البيضاء
+    //     animated2.playForwardAnimation2();
+    //   },
+    //   // onReverseComplete: () => {
+    //   //   // تشغيل playReverseAnimation قبل بدء اختفاء الصفحة البيضاء
+    //   //   this.animatedSequence.playReverseAnimation();
+    //   //   gsap.to("#Product1Container", {
+    //   //     backgroundColor: 'transparent',
+    //   //     duration: 1 // مدة أقل من مدة الانيميشن العكسي
+    //   //   });
 
-      // }
-      // onReverseStart: () => {
-      //   // ننتظر انتهاء انيميشن الهاتف قبل بدء اختفاء الخلفية البيضاء
-      //   this.animatedSequence.playReverseAnimation().then(() => {
-      //     gsap.to("#Product1Container", {
-      //       backgroundColor: 'transparent',
-      //       duration: 0.3
-      //     });
-      //   });
-      // }
-    }, '>+0.5');
+    //   // }
+    //   // onReverseStart: () => {
+    //   //   // ننتظر انتهاء انيميشن الهاتف قبل بدء اختفاء الخلفية البيضاء
+    //   //   this.animatedSequence.playReverseAnimation().then(() => {
+    //   //     gsap.to("#Product1Container", {
+    //   //       backgroundColor: 'transparent',
+    //   //       duration: 0.3
+    //   //     });
+    //   //   });
+    //   // }
+    // }, '>+0.5');
     this.section7Timeline.fromTo("#TextLogoContainer2", {
       yPercent: -10,
       filter: 'blur(5px)',
@@ -247,10 +247,12 @@ export class Section7Component {
       duration: 1,
       onComplete: () => {
         // gsap.fromTo('#productText', { autoAlpha: 0, yPercent: -10 }, { autoAlpha: 1, yPercent: 50 })
+        animated1.showproduct()
         animated2.playForwardAnimation2()
       }, onReverseComplete: () => {
         // gsap.fromTo('#productText', { autoAlpha: 1, yPercent: 50 }, { autoAlpha: 0, yPercent: -10 })
         animated2.playReverseAnimation2()
+        animated1.hideproduct()
       }
     }, '>+0.2');
 
@@ -268,10 +270,14 @@ export class Section7Component {
       duration: 1,
       ease: 'power2.out',
       onStart: () => {
-        animated2.playForwardAnimation2();
+        // animated2.playForwardAnimation2();
       },
       onReverseComplete: () => {
-        animated2.playReverseAnimation2();
+        animated1.hideproduct()
+
+        animated1.playForwardAnimation()
+        // animated1.hideproduct()
+        // animated2.playReverseAnimation2();
       }
     }, '>+1'); // Added delay to ensure sequential appearance
 

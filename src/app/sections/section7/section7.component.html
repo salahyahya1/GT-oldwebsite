@@ -25,9 +25,11 @@
     <div id="Product1Container"
         class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-1 relative">
         <div class="col-start-3 row-start-3">
-            <app-animated-sequence [totalFrames]="33" [currentFrame]="1" [frameWidth]="400" [frameHeight]="400"
-                [framesPerRow]="5" id="sequence1">
+            <app-animated-sequence id="sequence2" [imageUrl]="'/website materials/Nested-Sequence.png'"
+                [totalFrames]="33" [frameWidth]="400" [frameHeight]="400" [framesPerRow]="5" [spriteWidth]="2000"
+                [spriteHeight]="2800">
             </app-animated-sequence>
+
         </div>
         <div id="TextLogoContainer" class="col-start-8 row-start-0 col-span-3 row-span-4 text-center">
             <img id="productLogo" src="./website materials/playit blue.jpeg" class="ms-14 h-45 w-70" alt="ss">
@@ -40,9 +42,15 @@
     <div id="Product2Container"
         class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
         <div class="col-start-3 row-start-3">
-            <app-animated-sequence [totalFrames]="33" [currentFrame]="1" [frameWidth]="400" [frameHeight]="400"
+            <!-- <app-animated-sequence [totalFrames]="33" [currentFrame]="1" [frameWidth]="400" [frameHeight]="400"
                 [framesPerRow]="5" id="sequence2">
+            </app-animated-sequence> -->
+
+            <app-animated-sequence id="sequence1"
+                [imageUrl]="'/website materials/products images/use this/ezgif-24f1a35741a66b.png'" [totalFrames]="33"
+                [frameWidth]="400" [frameHeight]="400" [framesPerRow]="5" [spriteWidth]="2000" [spriteHeight]="2800">
             </app-animated-sequence>
+
         </div>
         <div id="TextLogoContainer2" class="col-start-8 row-start-0 col-span-3 row-span-4 text-center">
             <img id="productLogo2" src="./website materials/playit.jpeg" class="ms-14 h-45 w-70" alt="ss">

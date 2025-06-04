@@ -47,7 +47,7 @@ export class Section1Component {
         scrollTrigger: {
           trigger: "#section12container",
           start: "top top",
-          end: "+=3400", // control how long the pin lasts
+          end: "+=2400", // control how long the pin lasts
           // end: "+=200vh", // control how long the pin lasts
           invalidateOnRefresh: true,
           pin: true,
@@ -210,8 +210,8 @@ export class Section1Component {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: "#section1",
-        start: "250% 10%",
-        end: "400% end",
+        start: "150% 10%",
+        end: "300% end",
         scroller: "#smooth-wrapper",
         // markers: true,
         // toggleActions: "play none none reverse",

@@ -9,7 +9,7 @@ import { Section7Component } from './sections/section7/section7.component';
 import { Section8Component } from './sections/section8/section8.component';
 import { CommonModule } from '@angular/common';
 import { gsap } from 'gsap';
-
+import { RouterModule } from '@angular/router';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import ScrollSmoother from 'gsap/ScrollSmoother';
 import { ProductItemComponent } from './shared/product-item/product-item.component';
@@ -18,7 +18,7 @@ import { AnimatedSequenceComponent } from './shared/animated-sequence/animated-s
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 @Component({
   selector: 'app-root',
-  imports: [Section1Component, Section3Component, Section4Component, Section5Component, Section6Component, Section7Component, Section8Component, CommonModule, AnimatedSequenceComponent],
+  imports: [RouterModule, Section1Component, Section3Component, Section4Component, Section5Component, Section6Component, Section7Component, Section8Component, CommonModule, AnimatedSequenceComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
