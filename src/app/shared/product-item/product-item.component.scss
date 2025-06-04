@@ -1,0 +1,100 @@
+.container {
+    text-align: center;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    // box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.image-container {
+    width: 400px;
+    height: 400px;
+    position: relative;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: transform 0.8s ease-in-out;
+    background-image: url('/website materials/Nested-Sequence-04.jpg'); // استخدم المسار الصحيح
+    background-size: 2000px 2800px;
+    transform-origin: center center;
+    will-change: transform, opacity;
+}
+
+.frame.active {
+    opacity: 1;
+}
+
+.fade-in {
+    animation: fadeIn 0.8s forwards;
+}
+
+.zoom-in {
+    animation: zoomIn 0.8s forwards;
+}
+
+.slide-in {
+    animation: slideIn 0.8s forwards;
+}
+
+.rotate-in {
+    animation: rotateIn 0.8s forwards;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50px) scale(0.95) rotate(2deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1) rotate(0);
+    }
+}
+
+@keyframes rotateIn {
+    from {
+        opacity: 0;
+        transform: rotate(-45deg) scale(0.7) translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotate(0) scale(1) translateY(0);
+    }
+}

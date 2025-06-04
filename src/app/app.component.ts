@@ -12,11 +12,13 @@ import { gsap } from 'gsap';
 
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import ScrollSmoother from 'gsap/ScrollSmoother';
+import { ProductItemComponent } from './shared/product-item/product-item.component';
+import { AnimatedSequenceComponent } from './shared/animated-sequence/animated-sequence.component';
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 @Component({
   selector: 'app-root',
-  imports: [Section1Component, Section3Component, Section4Component, Section5Component, Section6Component, Section7Component, Section8Component, CommonModule],
+  imports: [Section1Component, Section3Component, Section4Component, Section5Component, Section6Component, Section7Component, Section8Component, CommonModule, AnimatedSequenceComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })

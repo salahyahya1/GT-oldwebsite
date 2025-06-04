@@ -25,6 +25,7 @@ export class Section6Component {
     { bgUrl: './website materials/Divisions/divisions-07.jpg', text: 'anything is possible with the proper dedication and planning.Our team is trained to help clients reach their ultimate goals and full potential', logo: './website materials/logos/GT LOGOS All Divisions (2)-07.png' },
     { bgUrl: './website materials/Divisions/divisions-08.jpg', text: 'anything is possible with the proper dedication and planning.Our team is trained to help clients reach their ultimate goals and full potential', logo: './website materials/logos/GT LOGOS All Divisions (2)-08.png' },
     { bgUrl: './website materials/Divisions/divisions-09.jpg', text: 'anything is possible with the proper dedication and planning.Our team is trained to help clients reach their ultimate goals and full potential', logo: './website materials/logos/GT LOGOS All Divisions (2)-09.png' },
+    { bgUrl: './website materials/Divisions/white-background-14532158163GC.jpg' }
   ];
   getBackgroundStyle1(): string {
     return `url('${this.sections[0].bgUrl}')`;
@@ -41,6 +42,7 @@ export class Section6Component {
         trigger: '#section6',
         start: 'top top',
         end: '+=10000 bottom',
+        // end: () => `+=${this.section6Timeline.duration() * 1000}`,
         scrub: true,
         pin: true,
         // markers: true,
@@ -202,7 +204,7 @@ export class Section6Component {
 
 
 
-    for (let x = 1; x <= 8; x++) {
+    for (let x = 1; x < 8; x++) {
       this.section6Timeline.fromTo(`.scroll-bg-section${x}`, {
         autoAlpha: 0
       }, {
@@ -233,6 +235,27 @@ export class Section6Component {
         yPercent: -700,
       }, '>+0.6');
 
+      // if (x == 7) {
+      //   // for (let i = 1; i < 8; i++) {
+      //   //   this.section6Timeline.fromTo(`scroll-bg-section${i}`, {
+      //   //     zIndex: -1
+      //   //   }, {
+      //   //     zIndex: -2
+      //   //   })
+      //   // }
+      //   this.section6Timeline.fromTo(`.scroll-bg-section${x}`, {
+      //     opacity: 1
+      //   }, {
+      //     backgroundColor: 'white',
+      //     // autoAlpha: 0
+      //     zIndex: 1,
+      //     opacity: 0
+      //   }, '>+0.6');
+
+      //   // this.section6Timeline.fromTo(`.scroll-bg-section${x}`,{
+
+      //   // },{})
+      // }
     }
   }
 }

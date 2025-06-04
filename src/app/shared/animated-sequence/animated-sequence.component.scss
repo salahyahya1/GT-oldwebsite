@@ -1,0 +1,141 @@
+.container {
+    text-align: center;
+    background: white;
+}
+
+.image-container {
+    width: 400px;
+    height: 400px;
+    position: relative;
+}
+
+.frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: transform 0.8s ease-in-out;
+    background-image: url('../../../../public/website materials/Nested-Sequence.png');
+    background-size: 2000px 2800px;
+    transform-origin: center center;
+    will-change: transform, opacity;
+}
+
+// .sprite-one .frame {
+//     position: absolute;
+//     top: 0;
+//     left: 0;
+//     width: 100%;
+//     height: 100%;
+//     opacity: 0;
+//     transition: transform 0.8s ease-in-out;
+//     background-image: url('../../../../public/website materials/Nested-Sequence.png');
+//     background-size: 2000px 2800px;
+//     transform-origin: center center;
+//     will-change: transform, opacity;
+// }
+
+// .sprite-two .frame {
+//     background-image: url('../../../../public/website materials/Nested-Sequence.png');
+// }
+.frame.active {
+    opacity: 1;
+}
+
+.sprite-one .frame.active {
+    opacity: 1;
+}
+
+.sprite-two .frame.active {
+    opacity: 1;
+}
+
+.animation-container {
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.animation-container.visible {
+    opacity: 1;
+}
+
+/* Animations */
+// @keyframes fadeIn {
+//     from {
+//         opacity: 0;
+//         transform: translateY(10px) scale(0.98);
+//     }
+
+//     to {
+//         opacity: 1;
+//         transform: translateY(0) scale(1);
+//     }
+// }
+
+// @keyframes zoomIn {
+//     from {
+//         opacity: 0;
+//         transform: scale(0.4);
+//     }
+
+//     to {
+//         opacity: 1;
+//         transform: scale(1);
+//     }
+// }
+
+// @keyframes slideIn {
+//     from {
+//         opacity: 0;
+//         transform: translateX(-50px) scale(0.95) rotate(2deg);
+//     }
+
+//     to {
+//         opacity: 1;
+//         transform: translateX(0) scale(1) rotate(0);
+//     }
+// }
+
+// @keyframes rotateIn {
+//     from {
+//         opacity: 0;
+//         transform: rotate(-45deg) scale(0.7) translateY(30px);
+//     }
+
+//     to {
+//         opacity: 1;
+//         transform: rotate(0) scale(1) translateY(0);
+//     }
+// }
+
+// .animation-container {
+//     height: 300vh; // لجعل السكرول أطول
+//     padding: 2rem;
+// }
+
+// .image-container {
+//     position: sticky;
+//     top: 20vh;
+//     height: 400px;
+//     width: 400px;
+//     margin: 0 auto;
+//     overflow: hidden;
+//     background-color: #f0f0f0;
+// }
+
+// .frame {
+//     position: absolute;
+//     top: 0;
+//     left: 0;
+//     width: 100%;
+//     height: 100%;
+//     background-size: cover;
+//     opacity: 0;
+//     transition: opacity 0.3s ease;
+
+//     &.active {
+//         opacity: 1;
+//     }
+// }

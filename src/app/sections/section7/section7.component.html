@@ -1,4 +1,6 @@
-<div id="section7" class="grid grid-cols-12 grid-rows-12 gap-0.5 w-full text-black h-[100vh]">
+<div id="section7" class="bg-[white] grid grid-cols-12 grid-rows-12 gap-0.5 w-full text-black h-[100vh]">
+    <div id="whiteOverlay" class="absolute top-0 left-0 w-full h-full bg-white z-50 pointer-events-none opacity-100">
+    </div>
     <div class="contents" id="section7TextSvg">
         <app-video-background class="col-span-12 col-start-1 row-start-1 row-end-8"
             videoPath="./website materials/footages/footage3.mp4" [videoNumber]="0">
@@ -16,11 +18,38 @@
                 <p id="section7Text1">Built to solve, designed to lead—explore the tech-born products
                 </p>
                 <p id="section7Text2"> that carry Grand
-                    Technology’s signature of innovation.</p>
+                    Technology's signature of innovation.</p>
             </div>
         </app-video-background>
-        <div id="Product1Container" class="bg-white h-[100vh] col-span-12 col-start-1 row-start-1">
-            <div class="sprite-container" #sprite></div>
+    </div>
+    <div id="Product1Container"
+        class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-1 relative">
+        <div class="col-start-3 row-start-3">
+            <app-animated-sequence [totalFrames]="33" [currentFrame]="1" [frameWidth]="400" [frameHeight]="400"
+                [framesPerRow]="5" id="sequence1">
+            </app-animated-sequence>
+        </div>
+        <div id="TextLogoContainer" class="col-start-8 row-start-0 col-span-3 row-span-4 text-center">
+            <img id="productLogo" src="./website materials/playit blue.jpeg" class="ms-14 h-45 w-70" alt="ss">
+            <p id="productText" class="col-start-9 row-start-4 col-span-3 row-span-5 text-2xl pe-2 font-semibold">
+                Looking to level up your gaming?
+                PlayIT is the ultimate platform to play, compete for rewards, and connect with a vibrant
+                community—all in one place!</p>
+        </div>
+    </div>
+    <div id="Product2Container"
+        class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
+        <div class="col-start-3 row-start-3">
+            <app-animated-sequence [totalFrames]="33" [currentFrame]="1" [frameWidth]="400" [frameHeight]="400"
+                [framesPerRow]="5" id="sequence2">
+            </app-animated-sequence>
+        </div>
+        <div id="TextLogoContainer2" class="col-start-8 row-start-0 col-span-3 row-span-4 text-center">
+            <img id="productLogo2" src="./website materials/playit.jpeg" class="ms-14 h-45 w-70" alt="ss">
+            <p id="productText2" class="col-start-9 row-start-4 col-span-3 row-span-5 text-2xl pe-2 font-semibold">
+                Looking to level up your gaming?
+                PlayIT is the ultimate platform to play, compete for rewards, and connect with a vibrant
+                community—all in one place!</p>
         </div>
     </div>
 </div>
