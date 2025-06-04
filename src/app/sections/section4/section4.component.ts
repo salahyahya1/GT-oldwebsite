@@ -6,10 +6,11 @@ import SplitText from 'gsap/SplitText';
 import { TextPlugin } from 'gsap/TextPlugin';
 import { Subscription } from 'rxjs';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
+import { VideoBackgroundComponent } from '../../shared/video-background/video-background.component';
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, TextPlugin);
 @Component({
   selector: 'app-section4',
-  imports: [CommonModule],
+  imports: [CommonModule, VideoBackgroundComponent],
   templateUrl: './section4.component.html',
   styleUrl: './section4.component.scss'
 })

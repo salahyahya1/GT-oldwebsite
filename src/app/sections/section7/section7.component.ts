@@ -14,11 +14,15 @@ import { AnimatedSequenceComponent } from '../../shared/animated-sequence/animat
 export class Section7Component {
   public section7Timeline!: GSAPTimeline;
 
-
+  currentImageUrl: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
+  currentImageUrl1: string = '/website materials/products images/use this/ezgif-24f1a35741a66b.png';
+  currentImageUrl2: string = '/website materials/products images/use this/ezgif-29a6e3a1f068d0.png';
+  // currentImageUrl3: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
   // @ViewChild(AnimatedSequenceComponent) animatedSequence!: AnimatedSequenceComponent;
   @ViewChildren(AnimatedSequenceComponent) animatedSequences!: QueryList<AnimatedSequenceComponent>;
 
   @ViewChild('sprite', { static: true }) spriteRef!: ElementRef;
+  @ViewChild('sequence1', { static: true }) sequence1!: ElementRef;
   @ViewChild('myIcon', { static: true }) myIcon!: ElementRef<SVGElement>;
 
   ngAfterViewInit(): void {
@@ -142,8 +146,9 @@ export class Section7Component {
     }, {
       backgroundColor: 'white',
       onComplete: () => {
+        // animated1.hideproduct()
         // تشغيل playForwardAnimation بعد اكتمال ظهور الصفحة البيضاء
-        animated1.playForwardAnimation();
+        // animated1.playForwardAnimation();
       },
       // onReverseComplete: () => {
       //   // تشغيل playReverseAnimation قبل بدء اختفاء الصفحة البيضاء
@@ -247,7 +252,8 @@ export class Section7Component {
       duration: 1,
       onComplete: () => {
         // gsap.fromTo('#productText', { autoAlpha: 0, yPercent: -10 }, { autoAlpha: 1, yPercent: 50 })
-        animated1.showproduct()
+        animated1.changeImageUrl(this.currentImageUrl2)
+        animated2.showproduct2()
         animated2.playForwardAnimation2()
       }, onReverseComplete: () => {
         // gsap.fromTo('#productText', { autoAlpha: 1, yPercent: 50 }, { autoAlpha: 0, yPercent: -10 })

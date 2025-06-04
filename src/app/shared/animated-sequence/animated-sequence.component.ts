@@ -27,6 +27,8 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
   @Input() imageUrl: string = ''; // Add this new input property
   @Input() spriteWidth: number = 2000; // Add this for sprite sheet width
   @Input() spriteHeight: number = 2800; // Add this for sprite sheet height
+  currentImageUrl: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
+
 
   private scrollTrigger!: ScrollTrigger;
 
@@ -48,6 +50,9 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
 
   ngOnDestroy(): void {
     this.scrollTrigger?.kill();
+  }
+  changeImageUrl(newUrl: string) {
+    this.currentImageUrl = newUrl;
   }
 
   // setupFrames() {
