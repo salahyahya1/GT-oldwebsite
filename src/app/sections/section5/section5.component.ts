@@ -101,7 +101,6 @@ export class Section5Component {
     // this.animateExperienceBlock('#section5Bottom1', '#section5Bottom2', '#section5Bottom', '>');
   }
   onExperienceBlockAnimationDone() {
-    console.log("onExperienceBlockAnimationDone++");
 
     this.completedBlocksCount++;
     if (this.completedBlocksCount === this.experienceBlocks.length) {

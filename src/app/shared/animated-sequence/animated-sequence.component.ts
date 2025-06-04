@@ -24,8 +24,7 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
   @Input() frameWidth = 400;
   @Input() frameHeight = 400;
   @Input() framesPerRow = 5;
-  // @Input() spriteUrl: string = '../../../../public/website materials/Nested-Sequence.png';
-  // @Input() id: string = '';
+
 
   private scrollTrigger!: ScrollTrigger;
 
@@ -41,7 +40,6 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
 
 
     this.renderer.removeClass(this.imageContainer.nativeElement.parentElement, 'visible');
-
     this.setupFrames();
     this.setupScrollAnimation();
   }
@@ -89,7 +87,6 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
       return;
     }
 
-    console.log('Setting up frames...');
     container.innerHTML = '';
 
     for (let i = 1; i <= this.totalFrames; i++) {
@@ -104,7 +101,6 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
       const posX = -col * this.frameWidth;
       const posY = -row * this.frameHeight;
 
-      console.log(`Frame ${i}: position (${posX}, ${posY})`);
 
       this.renderer.setStyle(
         frame,
@@ -114,7 +110,6 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
 
       container.appendChild(frame);
     }
-    console.log('Frames setup complete');
   }
   startAnimation(): void {
 

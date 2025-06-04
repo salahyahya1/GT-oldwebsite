@@ -37,7 +37,7 @@ export class Section7Component {
         end: '+=7000 bottom',
         scrub: true,
         pin: true,
-        markers: true,
+        // markers: true,
         pinType: 'transform',
         scroller: "#smooth-wrapper",
       }

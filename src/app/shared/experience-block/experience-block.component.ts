@@ -31,7 +31,7 @@ export class ExperienceBlockComponent implements AfterViewInit {
   @ViewChild('containerEl', { static: true }) containerEl!: ElementRef;
 
   ngAfterViewInit(): void {
-    console.log('ExperienceBlock Loaded:', this.title);
+
     if (!this.timeline) return;
     this.timeline.fromTo(this.textEl.nativeElement, {
       clipPath: 'polygon(0 0, 0% 0, 0% 100%, 0 100%)',
@@ -60,7 +60,7 @@ export class ExperienceBlockComponent implements AfterViewInit {
       opacity: 0,
       yPercent: -50, onComplete: () => {
         this.animationDone.emit();
-        console.log("emit");
+
 
       }
     }, '>');
