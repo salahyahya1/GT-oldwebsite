@@ -14,9 +14,12 @@ import { AnimatedSequenceComponent } from '../../shared/animated-sequence/animat
 export class Section7Component {
   public section7Timeline!: GSAPTimeline;
 
-  currentImageUrl: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
-  currentImageUrl1: string = '/website materials/products images/use this/ezgif-24f1a35741a66b.png';
-  currentImageUrl2: string = '/website materials/products images/use this/ezgif-29a6e3a1f068d0.png';
+  currentImageUrl1: string = '/website materials/products images/use this/ezgif-29a6e3a1f068d0.png';
+  currentImageUrl2: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
+  currentImageUrl3: string = '/website materials/products images/use this/ezgif-24f1a35741a66b.png';
+  // currentImageUrl: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
+  // currentImageUrl1: string = '/website materials/products images/use this/ezgif-24f1a35741a66b.png';
+  // currentImageUrl2: string = '/website materials/products images/use this/ezgif-29a6e3a1f068d0.png';
   // currentImageUrl3: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
   // @ViewChild(AnimatedSequenceComponent) animatedSequence!: AnimatedSequenceComponent;
   @ViewChildren(AnimatedSequenceComponent) animatedSequences!: QueryList<AnimatedSequenceComponent>;
@@ -172,34 +175,6 @@ export class Section7Component {
       }
     }, '>+0.7');
 
-    // this.section7Timeline.fromTo("#Product2Container", {
-    //   backgroundColor: 'transparent'
-    // }, {
-    //   backgroundColor: 'white',
-    //   onComplete: () => {
-    //     // تشغيل playForwardAnimation بعد اكتمال ظهور الصفحة البيضاء
-    //     animated2.playForwardAnimation2();
-    //   },
-    //   // onReverseComplete: () => {
-    //   //   // تشغيل playReverseAnimation قبل بدء اختفاء الصفحة البيضاء
-    //   //   this.animatedSequence.playReverseAnimation();
-    //   //   gsap.to("#Product1Container", {
-    //   //     backgroundColor: 'transparent',
-    //   //     duration: 1 // مدة أقل من مدة الانيميشن العكسي
-    //   //   });
-
-    //   // }
-    //   // onReverseStart: () => {
-    //   //   // ننتظر انتهاء انيميشن الهاتف قبل بدء اختفاء الخلفية البيضاء
-    //   //   this.animatedSequence.playReverseAnimation().then(() => {
-    //   //     gsap.to("#Product1Container", {
-    //   //       backgroundColor: 'transparent',
-    //   //       duration: 0.3
-    //   //     });
-    //   //   });
-    //   // }
-    // }, '>+0.5');
-
     this.section7Timeline.fromTo("#TextLogoContainer2", {
       yPercent: -10,
       filter: 'blur(5px)',
@@ -211,11 +186,9 @@ export class Section7Component {
       ease: 'none',
       duration: 1,
       onComplete: () => {
-        animated1.showproduct()
         animated2.playForwardAnimation2()
       }, onReverseComplete: () => {
         animated2.playReverseAnimation2()
-        animated1.hideproduct()
       }
     }, '>+0.2');
 
@@ -235,9 +208,6 @@ export class Section7Component {
       onStart: () => {
       },
       onReverseComplete: () => {
-        animated1.hideproduct()
-
-        animated1.playForwardAnimation()
       }
     }, '>+1');
 

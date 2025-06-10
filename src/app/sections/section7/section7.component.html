@@ -25,28 +25,26 @@
     <div id="Product1Container"
         class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-1 relative">
         <div class="col-start-3 row-start-3">
-            <app-animated-sequence id="sequence1" #sequence1 [imageUrl]="currentImageUrl" [totalFrames]="33"
+            <!-- <app-animated-sequence id="sequence1" #sequence1 [imageUrl]="currentImageUrl" [totalFrames]="33"
                 [frameWidth]="400" [frameHeight]="400" [framesPerRow]="5" [spriteWidth]="2000" [spriteHeight]="2800">
+            </app-animated-sequence> -->
+
+            <app-animated-sequence componentId="comp1" [imageUrl]="currentImageUrl1" [totalFrames]="57"
+                [frameWidth]="660" [frameHeight]="403" [framesPerRow]="5" [spriteWidth]="3302" [spriteHeight]="4834">
             </app-animated-sequence>
 
         </div>
         <div id="TextLogoContainer" class="col-start-8 row-start-0 col-span-3 row-span-4 text-center">
-            <img id="productLogo" src="./website materials/playit blue.jpeg" class="ms-14 h-45 w-70" alt="ss">
+            <img id="productLogo" src="/website materials/image.png" class="ms-7 h-45 w-80" alt="ss">
             <p id="productText" class="col-start-9 row-start-4 col-span-3 row-span-5 text-2xl pe-2 font-semibold">
-                Looking to level up your gaming?
-                PlayIT is the ultimate platform to play, compete for rewards, and connect with a vibrant
-                community—all in one place!</p>
+                Experience fantasy football like never before with Funtasy! Build your dream team, make real-time game
+                decisions, and earn rewards—all in a single match with our unique 'One Game Glory' mode.</p>
         </div>
     </div>
     <div id="Product2Container"
         class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
         <div class="col-start-3 row-start-3">
-            <!-- <app-animated-sequence [totalFrames]="33" [currentFrame]="1" [frameWidth]="400" [frameHeight]="400"
-                [framesPerRow]="5" id="sequence2">
-            </app-animated-sequence> -->
-
-            <app-animated-sequence id="sequence2"
-                [imageUrl]="'/website materials/products images/use this/ezgif-2d2d592b3c242f.png'" [totalFrames]="33"
+            <app-animated-sequence componentId="comp2" [imageUrl]="currentImageUrl2" [totalFrames]="34"
                 [frameWidth]="400" [frameHeight]="400" [framesPerRow]="5" [spriteWidth]="2000" [spriteHeight]="2800">
             </app-animated-sequence>
 
@@ -59,4 +57,18 @@
                 community—all in one place!</p>
         </div>
     </div>
+    <!-- <div id="Product3Container"
+        class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
+        <div class="col-start-3 row-start-3">
+            <app-animated-sequence componentId="comp3" [imageUrl]="currentImageUrl3" [totalFrames]="34"
+                [frameWidth]="400" [frameHeight]="400" [framesPerRow]="5" [spriteWidth]="3757" [spriteHeight]="8154">
+            </app-animated-sequence>
+
+        </div>
+        <div id="TextLogoContainer3" class="col-start-8 row-start-0 col-span-3 row-span-4 text-center">
+            <img id="productLogo3" src="./website materials/playit.jpeg" class="ms-14 h-45 w-70" alt="ss">
+            <p id="productText3" class="col-start-9 row-start-4 col-span-3 row-span-5 text-2xl pe-2 font-semibold">
+                comp3</p>
+        </div>
+    </div> -->
 </div>

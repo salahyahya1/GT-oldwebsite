@@ -19,15 +19,17 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('imageContainer', { static: true }) imageContainer!: ElementRef;
 
-  @Input() totalFrames = 33;
+  @Input() componentId: string = 'default';
+  @Input() totalFrames = 57;
   @Input() currentFrame = 0;
   @Input() frameWidth = 400;
   @Input() frameHeight = 400;
   @Input() framesPerRow = 5;
   @Input() imageUrl: string = '';
-  @Input() spriteWidth: number = 2000;
-  @Input() spriteHeight: number = 2800;
+  @Input() spriteWidth: number = 3302;
+  @Input() spriteHeight: number = 4834;
   currentImageUrl: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
+
 
 
   private scrollTrigger!: ScrollTrigger;
@@ -36,11 +38,22 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
     gsap.registerPlugin(ScrollTrigger);
   }
 
+  ngOnChanges() {
+    if (this.initialized) {
+      this.setupFrames();
+    }
+  }
   ngOnInit(): void { }
   private initialized = false;
   ngAfterViewInit(): void {
     if (this.initialized) return;
     this.initialized = true;
+
+    const container = this.imageContainer?.nativeElement;
+    if (container) {
+      this.renderer.setStyle(container, 'width', `${this.frameWidth}px`);
+      this.renderer.setStyle(container, 'height', `${this.frameHeight}px`);
+    }
 
 
     this.renderer.removeClass(this.imageContainer.nativeElement.parentElement, 'visible');
@@ -118,6 +131,41 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
   //     container.appendChild(frame);
   //   }
   // }
+
+
+  // setupFrames() {
+  //   const container = this.imageContainer?.nativeElement;
+  //   if (!container) {
+  //     console.warn('imageContainer is null');
+  //     return;
+  //   }
+
+  //   container.innerHTML = '';
+
+  //   for (let i = 1; i <= this.totalFrames; i++) {
+  //     const frame = this.renderer.createElement('div');
+  //     this.renderer.addClass(frame, 'frame');
+  //     frame.id = `frame-${i}`;
+
+  //     const index = i - 1;
+  //     const row = Math.floor(index / this.framesPerRow);
+  //     const col = index % this.framesPerRow;
+
+  //     const posX = -col * this.frameWidth;
+  //     const posY = -row * this.frameHeight;
+
+  //     // Set the background image URL
+  //     this.renderer.setStyle(frame, 'background-image', `url('${this.imageUrl}')`);
+  //     this.renderer.setStyle(frame, 'background-size', `${this.spriteWidth}px ${this.spriteHeight}px`);
+  //     this.renderer.setStyle(
+  //       frame,
+  //       'backgroundPosition',
+  //       `${posX}px ${posY}px`
+  //     );
+
+  //     container.appendChild(frame);
+  //   }
+  // }
   setupFrames() {
     const container = this.imageContainer?.nativeElement;
     if (!container) {
@@ -130,7 +178,8 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
     for (let i = 1; i <= this.totalFrames; i++) {
       const frame = this.renderer.createElement('div');
       this.renderer.addClass(frame, 'frame');
-      frame.id = `frame-${i}`;
+      const frameId = `frame-${i}-comp-${this.componentId}`;
+      frame.id = frameId;
 
       const index = i - 1;
       const row = Math.floor(index / this.framesPerRow);
@@ -139,18 +188,14 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
       const posX = -col * this.frameWidth;
       const posY = -row * this.frameHeight;
 
-      // Set the background image URL
       this.renderer.setStyle(frame, 'background-image', `url('${this.imageUrl}')`);
       this.renderer.setStyle(frame, 'background-size', `${this.spriteWidth}px ${this.spriteHeight}px`);
-      this.renderer.setStyle(
-        frame,
-        'backgroundPosition',
-        `${posX}px ${posY}px`
-      );
+      this.renderer.setStyle(frame, 'background-position', `${posX}px ${posY}px`);
 
       container.appendChild(frame);
     }
   }
+
   setupScrollAnimation() {
     const container = this.imageContainer.nativeElement;
 
@@ -165,13 +210,25 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
 
   isPlayingForward = false;
   isPlayingReverse = false;
+  // showFrame(frameNumber: number) {
+  //   frameNumber = Math.max(1, Math.min(frameNumber, this.totalFrames));
+
+  //   const frames = document.querySelectorAll('.frame');
+  //   frames.forEach((frame) => frame.classList.remove('active'));
+
+  //   const frame = document.getElementById(`frame-${frameNumber}`);
+  //   if (!frame) return;
+
+  //   frame.classList.add('active');
+  // }
   showFrame(frameNumber: number) {
     frameNumber = Math.max(1, Math.min(frameNumber, this.totalFrames));
+    const container = this.imageContainer?.nativeElement;
+    const frames = container.querySelectorAll('.frame');
+    frames.forEach((frame: HTMLElement) => frame.classList.remove('active'));
 
-    const frames = document.querySelectorAll('.frame');
-    frames.forEach((frame) => frame.classList.remove('active'));
-
-    const frame = document.getElementById(`frame-${frameNumber}`);
+    const frameId = `frame-${frameNumber}-comp-${this.componentId}`;
+    const frame = container.querySelector(`#${frameId}`);
     if (!frame) return;
 
     frame.classList.add('active');
@@ -277,12 +334,6 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
 
     animate();
   }
-  hideproduct2() {
-    this.renderer.removeClass(this.imageContainer.nativeElement.parentElement, 'visible');
-  }
-  showproduct2() {
-    this.renderer.addClass(this.imageContainer.nativeElement.parentElement, 'visible');
-  }
   // playReverseAnimation(): Promise<void> {
   //   return new Promise((resolve) => {
   //     let currentFrame = this.totalFrames;
@@ -311,3 +362,4 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
   //   });
   // }
 }
+
