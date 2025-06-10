@@ -24,9 +24,9 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
   @Input() frameWidth = 400;
   @Input() frameHeight = 400;
   @Input() framesPerRow = 5;
-  @Input() imageUrl: string = ''; // Add this new input property
-  @Input() spriteWidth: number = 2000; // Add this for sprite sheet width
-  @Input() spriteHeight: number = 2800; // Add this for sprite sheet height
+  @Input() imageUrl: string = '';
+  @Input() spriteWidth: number = 2000;
+  @Input() spriteHeight: number = 2800;
   currentImageUrl: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
 
 
@@ -151,42 +151,12 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
       container.appendChild(frame);
     }
   }
-  startAnimation(): void {
-
-  }
   setupScrollAnimation() {
     const container = this.imageContainer.nativeElement;
 
     let played = false;
 
     let animationInterval: any = null;
-    // this.scrollTrigger = ScrollTrigger.create({
-    //   trigger: container,
-    //   start: '1010% 10%',
-    //   end: '1010% 10%',
-    //   markers: true,
-    //   onEnter: () => {
-    //     if (!played) {
-    //       played = true;
-
-    //       if (animationInterval) {
-
-    //         clearInterval(animationInterval);
-    //       }
-    //       this.playForwardAnimation();
-    //     }
-    //   },
-    //   onLeaveBack: () => {
-    //     if (played) {
-    //       played = false;
-    //       if (animationInterval) {
-    //         clearInterval(animationInterval);
-    //       }
-    //       this.playReverseAnimation();
-    //     }
-    //   },
-    // });
-
   }
 
 

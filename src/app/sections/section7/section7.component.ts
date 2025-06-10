@@ -27,10 +27,6 @@ export class Section7Component {
 
   ngAfterViewInit(): void {
     const [animated1, animated2] = this.animatedSequences.toArray();
-    animated1.playForwardAnimation();
-
-    // التحكم في النسخة الثانية
-    animated2.playForwardAnimation2();
     gsap.registerPlugin(ScrollTrigger);
     this.section7Timeline = gsap.timeline({
       id: 'section7TL',
@@ -49,9 +45,9 @@ export class Section7Component {
 
 
     const buttonDuration = 1.5;
-    const borderStartDuration = buttonDuration; // هيكمل لاحقًا
-    const circleStartOffset = 0.15; // بعد 0.3 من بداية الأوائل
-    const circleDuration = 0.75; // أقل من buttonDuration
+    const borderStartDuration = buttonDuration;
+    const circleStartOffset = 0.15;
+    const circleDuration = 0.75;
     this.section7Timeline.fromTo("#whiteOverlay", {
       opacity: 1,
     }, {
@@ -115,7 +111,6 @@ export class Section7Component {
       ease: 'none',
       duration: 1
     }, '<1');
-    // this.section7Timeline.set("#section6TextSvg", { yPercent: 0 })
     this.section7Timeline.fromTo(".svg-button-wrapper2", {
       yPercent: 0
     }, {
@@ -131,49 +126,14 @@ export class Section7Component {
       ease: 'none',
       duration: 1.5
     }, '<');
-    // this.section7Timeline.fromTo("#Product1Container", {
-    //   backgroundColor: 'transparent'
-    // }, {
-    //   backgroundColor: 'white',
-    //   onComplete: () => {
-    //     this.animatedSequence.playForwardAnimation();
-    //   }, onReverseComplete: () => {
-    //     this.animatedSequence.playReverseAnimation()
-    //   }
-    // }, '>-1');
     this.section7Timeline.fromTo("#Product1Container", {
       backgroundColor: 'transparent'
     }, {
       backgroundColor: 'white',
       onComplete: () => {
-        // animated1.hideproduct()
-        // تشغيل playForwardAnimation بعد اكتمال ظهور الصفحة البيضاء
-        // animated1.playForwardAnimation();
+        animated1.playForwardAnimation();
       },
-      // onReverseComplete: () => {
-      //   // تشغيل playReverseAnimation قبل بدء اختفاء الصفحة البيضاء
-      //   this.animatedSequence.playReverseAnimation();
-      //   gsap.to("#Product1Container", {
-      //     backgroundColor: 'transparent',
-      //     duration: 1 // مدة أقل من مدة الانيميشن العكسي
-      //   });
-
-      // }
-      // onReverseStart: () => {
-      //   // ننتظر انتهاء انيميشن الهاتف قبل بدء اختفاء الخلفية البيضاء
-      //   this.animatedSequence.playReverseAnimation().then(() => {
-      //     gsap.to("#Product1Container", {
-      //       backgroundColor: 'transparent',
-      //       duration: 0.3
-      //     });
-      //   });
-      // }
     }, '>-0.5');
-    // gsap.set('#productLogo', { autoAlpha: 0, yPercent: -10 })
-    // gsap.set('#productText', { autoAlpha: 0, yPercent: -10 })
-
-    // gsap.set('#TextLogoContainer', { autoAlpha: 0, yPercent: -10 })
-    // gsap.set('#productText', { autoAlpha: 0 })
     this.section7Timeline.fromTo("#TextLogoContainer", {
       yPercent: -10,
       filter: 'blur(5px)',
@@ -185,9 +145,7 @@ export class Section7Component {
       ease: 'none',
       duration: 1,
       onComplete: () => {
-        // gsap.fromTo('#productText', { autoAlpha: 0, yPercent: -10 }, { autoAlpha: 1, yPercent: 50 })
       }, onReverseComplete: () => {
-        // gsap.fromTo('#productText', { autoAlpha: 1, yPercent: 50 }, { autoAlpha: 0, yPercent: -10 })
         animated1.playReverseAnimation()
       }
     }, '>+0.2');
@@ -204,7 +162,8 @@ export class Section7Component {
       ease: 'none',
       duration: 1,
       onComplete: () => {
-        // animated1.hideproduct()
+        animated1.hideproduct()
+        animated1.playReverseAnimation()
       }
       , onReverseComplete: () => {
         animated1.showproduct()
@@ -240,6 +199,7 @@ export class Section7Component {
     //   //   });
     //   // }
     // }, '>+0.5');
+
     this.section7Timeline.fromTo("#TextLogoContainer2", {
       yPercent: -10,
       filter: 'blur(5px)',
@@ -251,12 +211,9 @@ export class Section7Component {
       ease: 'none',
       duration: 1,
       onComplete: () => {
-        // gsap.fromTo('#productText', { autoAlpha: 0, yPercent: -10 }, { autoAlpha: 1, yPercent: 50 })
-        animated1.changeImageUrl(this.currentImageUrl2)
-        animated2.showproduct2()
+        animated1.showproduct()
         animated2.playForwardAnimation2()
       }, onReverseComplete: () => {
-        // gsap.fromTo('#productText', { autoAlpha: 1, yPercent: 50 }, { autoAlpha: 0, yPercent: -10 })
         animated2.playReverseAnimation2()
         animated1.hideproduct()
       }
@@ -276,16 +233,13 @@ export class Section7Component {
       duration: 1,
       ease: 'power2.out',
       onStart: () => {
-        // animated2.playForwardAnimation2();
       },
       onReverseComplete: () => {
         animated1.hideproduct()
 
         animated1.playForwardAnimation()
-        // animated1.hideproduct()
-        // animated2.playReverseAnimation2();
       }
-    }, '>+1'); // Added delay to ensure sequential appearance
+    }, '>+1');
 
   }
 

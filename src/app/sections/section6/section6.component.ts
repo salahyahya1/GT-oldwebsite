@@ -16,14 +16,17 @@ export class Section6Component {
   @ViewChildren(Section6bgChangerComponent) bgChangers!: QueryList<Section6bgChangerComponent>;
 
   public sections = [
-    { bgUrl: './website materials/Divisions/divisions-01.jpg', text: 'anything is possible with the proper dedication and planning.Our team is trained to help clients reach their ultimate goals and full potential', logo: './website materials/logos/GT LOGOS All Divisions (2)-01.png' },
-    { bgUrl: './website materials/Divisions/divisions-02.jpg', text: 'anything is possible with the proper dedication and planning.Our team is trained to help clients reach their ultimate goals and full potential', logo: './website materials/logos/GT LOGOS All Divisions (2)-02.png' },
-    { bgUrl: './website materials/Divisions/divisions-03.jpg', text: 'anything is possible with the proper dedication and planning.Our team is trained to help clients reach their ultimate goals and full potential', logo: './website materials/logos/GT LOGOS All Divisions (2)-03.png' },
+    { bgUrl: './website materials/Divisions/divisions-01.jpg', text: 'Delivering complete telecom and IT solutions from design to support, empowering clients to stay ahead with optimized solutions', logo: './website materials/logos/GT LOGOS All Divisions (2)-01.png' },
+    { bgUrl: './website materials/Divisions/divisions-02.jpg', text: 'Your trusted partner in managing content and growing your digital presence', logo: './website materials/logos/GT LOGOS All Divisions (2)-02.png' },
+    { bgUrl: './website materials/Divisions/divisions-03.jpg', text: 'Empowering businesses with tailored outsourcing solutions across IT, finance, HR, and more  ', logo: './website materials/logos/GT LOGOS All Divisions (2)-03.png' },
+
     { bgUrl: './website materials/Divisions/divisions-04.jpg', text: 'anything is possible with the proper dedication and planning.Our team is trained to help clients reach their ultimate goals and full potential', logo: './website materials/logos/GT LOGOS All Divisions (2)-04.png' },
     { bgUrl: './website materials/Divisions/divisions-05.jpg', text: 'anything is possible with the proper dedication and planning.Our team is trained to help clients reach their ultimate goals and full potential', logo: './website materials/logos/GT LOGOS All Divisions (2)-05.png' },
-    { bgUrl: './website materials/Divisions/divisions-06.jpg', text: 'anything is possible with the proper dedication and planning.Our team is trained to help clients reach their ultimate goals and full potential', logo: './website materials/logos/GT LOGOS All Divisions (2)-06.png' },
+
+    { bgUrl: './website materials/Divisions/divisions-06.jpg', text: 'Empowering businesses with innovative, scalable technology tailored to meet their unique goals and challenges', logo: './website materials/logos/GT LOGOS All Divisions (2)-06.png' },
     { bgUrl: './website materials/Divisions/divisions-07.jpg', text: 'anything is possible with the proper dedication and planning.Our team is trained to help clients reach their ultimate goals and full potential', logo: './website materials/logos/GT LOGOS All Divisions (2)-07.png' },
-    { bgUrl: './website materials/Divisions/divisions-08.jpg', text: 'anything is possible with the proper dedication and planning.Our team is trained to help clients reach their ultimate goals and full potential', logo: './website materials/logos/GT LOGOS All Divisions (2)-08.png' },
+
+    { bgUrl: './website materials/Divisions/divisions-08.jpg', text: 'Bringing the best in mobile entertainment to telecom users worldwide', logo: './website materials/logos/GT LOGOS All Divisions (2)-08.png' },
     { bgUrl: './website materials/Divisions/divisions-09.jpg', text: 'anything is possible with the proper dedication and planning.Our team is trained to help clients reach their ultimate goals and full potential', logo: './website materials/logos/GT LOGOS All Divisions (2)-09.png' },
     { bgUrl: './website materials/Divisions/white-background-14532158163GC.jpg' }
   ];
