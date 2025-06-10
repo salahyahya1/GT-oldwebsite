@@ -17,6 +17,7 @@ export class Section7Component {
   currentImageUrl1: string = '/website materials/products images/use this/ezgif-29a6e3a1f068d0.png';
   currentImageUrl2: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
   currentImageUrl3: string = '/website materials/products images/use this/ezgif-24f1a35741a66b.png';
+  currentImageUrl4: string = '/website materials/products images/use this/Nested-Sequence-04-ezgif.com-gif-to-sprite-converter-01-02.png';
   // currentImageUrl: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
   // currentImageUrl1: string = '/website materials/products images/use this/ezgif-24f1a35741a66b.png';
   // currentImageUrl2: string = '/website materials/products images/use this/ezgif-29a6e3a1f068d0.png';
@@ -29,7 +30,7 @@ export class Section7Component {
   @ViewChild('myIcon', { static: true }) myIcon!: ElementRef<SVGElement>;
 
   ngAfterViewInit(): void {
-    const [animated1, animated2] = this.animatedSequences.toArray();
+    const [animated1, animated2, animated3, animated4] = this.animatedSequences.toArray();
     gsap.registerPlugin(ScrollTrigger);
     this.section7Timeline = gsap.timeline({
       id: 'section7TL',
@@ -170,7 +171,6 @@ export class Section7Component {
       }
       , onReverseComplete: () => {
         animated1.showproduct()
-
         animated1.playForwardAnimation()
       }
     }, '>+0.7');
@@ -186,9 +186,9 @@ export class Section7Component {
       ease: 'none',
       duration: 1,
       onComplete: () => {
-        animated2.playForwardAnimation2()
+        animated2.playForwardAnimation()
       }, onReverseComplete: () => {
-        animated2.playReverseAnimation2()
+        animated2.playReverseAnimation()
       }
     }, '>+0.2');
 
@@ -205,10 +205,84 @@ export class Section7Component {
       filter: 'blur(5px)',
       duration: 1,
       ease: 'power2.out',
+      onComplete: () => {
+        animated2.hideproduct()
+        animated2.playReverseAnimation()
+      }
+      , onReverseComplete: () => {
+        animated2.showproduct()
+        animated2.playForwardAnimation()
+      }
+    }, '>+1');
+
+
+    this.section7Timeline.fromTo("#TextLogoContainer3", {
+      yPercent: -10,
+      filter: 'blur(5px)',
+      autoAlpha: 0
+    }, {
+      autoAlpha: 1,
+      filter: 'blur(0px)',
+      yPercent: 50,
+      ease: 'none',
+      duration: 1,
+      onComplete: () => {
+        animated3.playForwardAnimation()
+      }, onReverseComplete: () => {
+        animated3.playReverseAnimation()
+      }
+    }, '>+0.2');
+
+
+    this.section7Timeline.fromTo("#TextLogoContainer3", {
+      backgroundColor: 'transparent',
+      autoAlpha: 1,
+      yPercent: 50,
+      filter: 'blur(0px)'
+    }, {
+      backgroundColor: 'white',
+      autoAlpha: 0,
+      yPercent: 100,
+      filter: 'blur(5px)',
+      duration: 1,
+      ease: 'power2.out',
       onStart: () => {
       },
       onReverseComplete: () => {
       }
+    }, '>+1');
+
+
+    this.section7Timeline.fromTo("#TextLogoContainer4", {
+      yPercent: -10,
+      filter: 'blur(5px)',
+      autoAlpha: 0
+    }, {
+      autoAlpha: 1,
+      filter: 'blur(0px)',
+      yPercent: 50,
+      ease: 'none',
+      duration: 1,
+      onComplete: () => {
+        animated4.playForwardAnimation()
+      }, onReverseComplete: () => {
+        animated4.playReverseAnimation()
+      }
+    }, '>+0.2');
+
+
+    this.section7Timeline.fromTo("#TextLogoContainer4", {
+      backgroundColor: 'transparent',
+      autoAlpha: 1,
+      yPercent: 50,
+      filter: 'blur(0px)'
+    }, {
+      backgroundColor: 'white',
+      autoAlpha: 0,
+      yPercent: 100,
+      filter: 'blur(5px)',
+      duration: 1,
+      ease: 'power2.out',
     }, '>+1');
 
   }
