@@ -7,14 +7,18 @@ import { TextPlugin } from 'gsap/TextPlugin';
 import { Subscription } from 'rxjs';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { VideoBackgroundComponent } from '../../shared/video-background/video-background.component';
+import { ReadButtonComponent } from '../../read-button/read-button.component';
+import { Router } from '@angular/router';
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, TextPlugin);
 @Component({
   selector: 'app-section4',
-  imports: [CommonModule, VideoBackgroundComponent],
+  imports: [CommonModule, VideoBackgroundComponent, ReadButtonComponent],
   templateUrl: './section4.component.html',
   styleUrl: './section4.component.scss'
 })
 export class Section4Component {
+
+  constructor(private router: Router) { }
   private statusSub!: Subscription;
   fullText = 'More Than Tech';
   characters2: string[] = [];
@@ -46,7 +50,7 @@ export class Section4Component {
         // markers: true,
         pinType: 'transform',
         scroller: "#smooth-wrapper",
-        // must uncominted to less the load from GIF in GPU and CPU and Memory 
+        // must uncominted to less the load from GIF in GPU and CPU and Memory
         // onLeave: () => {
         //   // لما تخرج من السكشن (تمرير لأسفل)
         //   const gif = document.getElementById('gifImage') as HTMLImageElement;
@@ -63,6 +67,9 @@ export class Section4Component {
         //     gsap.to(gif, { opacity: 1, duration: 0.5 });            // اظهار الصورة تدريجياً
         //   }
         // }
+      },
+      onStart: () => {
+        this.onSectionClick();
       },
     });
     // 3. First text animation from down to its init place
@@ -159,7 +166,7 @@ export class Section4Component {
     //   { drawSVG: '30% 100%' },
     //   { drawSVG: '0% 100%', duration: 1 }
     // );
-    // // 9. GIF render and work 
+    // // 9. GIF render and work
     // this.section4Timeline.call(() => {
     //   const gif = document.getElementById('gifImage') as HTMLImageElement;
     //   const currentSrc = gif.src;
@@ -228,4 +235,20 @@ export class Section4Component {
       yPercent: -4
     });
   }
+
+
+
+
+  show: boolean = false;
+  onSectionClick() {
+    document.body.addEventListener('click', (event) => {
+
+      window.open('/play', '_blank');
+
+    })
+  }
+
+
+
+
 }

@@ -1,18 +1,20 @@
-import { Component, AfterViewInit } from '@angular/core';
+import { Component, AfterViewInit, Output, EventEmitter } from '@angular/core';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { ReadMoreButtonComponent } from '../../read-more-button/read-more-button.component';
 import { FollowMouseButtonComponent } from '../../follow-mouse-button/follow-mouse-button.component';
 import { CommonModule } from '@angular/common';
+import { VideoContainerComponent } from '../../video-container/video-container.component';
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-section3',
-  imports: [FollowMouseButtonComponent, CommonModule],
+  imports: [FollowMouseButtonComponent, VideoContainerComponent, CommonModule],
   templateUrl: './section3.component.html',
   styleUrl: './section3.component.scss'
 })
 export class Section3Component implements AfterViewInit {
+  @Output() showVideoContainer = new EventEmitter<void>();
   ngAfterViewInit(): void {
     gsap.set('#section3Text', {
       opacity: 0,
@@ -41,6 +43,11 @@ export class Section3Component implements AfterViewInit {
       onStart: () => {
         this.onSectionClick();
       },
+      onComplete: () => {
+        // remove event lincer click 
+        const body = document.body;
+        body.removeEventListener('click', this.onSectionClick.bind(this));
+      },
       onReverseComplete: () => {
         gsap.set('#section3Text', {
           opacity: 0,
@@ -55,25 +62,38 @@ export class Section3Component implements AfterViewInit {
   show: boolean = false;
   onSectionClick() {
     const body = document.body;
-
+    const closeButton = document.getElementById('closeButton') as HTMLButtonElement | null;
+    console.log('Close Button:', closeButton);
 
     document.body.addEventListener('click', (event) => {
-      // Check if the click is inside the section
-      // if (event.target instanceof HTMLElement && event.target.closest('#section3')) {
-      this.show = true;
-      console.log('Section clicked');
-      const logoImage = document.getElementById('mainLogo') as HTMLImageElement | null;
-      console.log('Logo Image:', logoImage);
 
-      if (logoImage) {
-        logoImage.classList.add('!hidden');
+      if (body.contains(event.target as Node)) {
+        this.show = true;
+        console.log('Section clicked');
+        const logoImage = document.getElementById('mainLogo') as HTMLImageElement | null;
+        console.log('Logo Image:', logoImage);
+
+        if (logoImage) {
+          logoImage.classList.add('!hidden');
+          this.showVideoContainer.emit();
+        }
+
       }
+
+
       // }
     })
-    // if (body.click()) {
-    //   this.show = true;
-    // }
-    // this.show = true;
+
     console.log('test');
+
+  }
+  destroy() {
+    const body = document.body;
+    const logoImage = document.getElementById('mainLogo') as HTMLImageElement | null;
+    console.log('Logo Image:', logoImage);
+    if (logoImage) {
+      logoImage.classList.remove('!hidden');
+    }
+    this.show = false;
   }
 }
