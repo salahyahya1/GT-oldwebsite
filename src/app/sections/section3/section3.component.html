@@ -1,5 +1,16 @@
 <div id="section3" class="relative  grid grid-cols-6 grid-rows-6 gap-0.5 w-full min-h-[100vh]">
-    <p id="section3Text" class="text-white text-center text-7xl row-start-2 col-span-4 col-start-2">This is Grand Tech!
-    </p>
-    <app-follow-mouse-button></app-follow-mouse-button>
+  <p id="section3Text" class="text-white text-center text-7xl row-start-2 col-span-4 col-start-2">This is Grand Tech!
+  </p>
+  <app-follow-mouse-button></app-follow-mouse-button>
+
+
+  <ng-container *ngIf="show">
+    <div class="modal-overlay" (click)="show = false">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <video [src]="'https://www.youtube.com/watch?v=HG3xQjwenTc'" autoplay
+          style="width:100vw;height:100vh;object-fit:contain;background:#000;"></video>
+        <button class="close-btn" (click)="show = false">Close</button>
+      </div>
+    </div>
+  </ng-container>
 </div>
