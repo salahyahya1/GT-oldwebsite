@@ -107,13 +107,59 @@ export class Section4Component {
       { opacity: 0, yPercent: -300, filter: 'blur(20px)', ease: 'power2.inOut', duration: 1 }
     );
 
+    // this.section4Timeline
+    //   .add(() => {
+    //     const video = document.getElementById('videoBackground') as HTMLVideoElement;
+    //     if (video) {
+    //       video.currentTime = 1;
+    //       video.muted = true;
+    //       video.play().then(() => {
+    //         console.log('Video started');
+    //       }).catch(err => {
+    //         console.error('Video playback failed:', err);
+    //       });
+    //     } else {
+    //       console.warn('Video element not found');
+    //     }
+    //   })
+    //   .fromTo(
+    //     '#circle',
+    //     { drawSVG: '30% 100%' },
+    //     { drawSVG: '0% 100%', duration: 1 },
+    //     '<'
+    //   );
+
+    this.section4Timeline
+      .add(() => {
+        const video = document.getElementById('videoBackground') as HTMLVideoElement;
+        if (video) {
+          video.muted = true;
+          video.currentTime = 0;
+          video.load(); // هذا مهم
+          video.play().then(() => {
+            console.log('Video started');
+          }).catch(err => {
+            console.error('Video playback failed:', err);
+          });
+        } else {
+          console.warn('Video element not found');
+        }
+      })
+      .fromTo(
+        '#circle',
+        { drawSVG: '30% 100%' },
+        { drawSVG: '0% 100%', duration: 1 },
+        '<'
+      );
+
+
     // 8. Circle goes from 30% to 0%
-    this.section4Timeline.fromTo(
-      '#circle',
-      { drawSVG: '30% 100%' },
-      { drawSVG: '0% 100%', duration: 1 }
-    );
-    // 9. GIF render and work 
+    // this.section4Timeline.fromTo(
+    //   '#circle',
+    //   { drawSVG: '30% 100%' },
+    //   { drawSVG: '0% 100%', duration: 1 }
+    // );
+    // // 9. GIF render and work 
     // this.section4Timeline.call(() => {
     //   const gif = document.getElementById('gifImage') as HTMLImageElement;
     //   const currentSrc = gif.src;

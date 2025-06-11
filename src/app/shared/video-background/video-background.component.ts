@@ -4,7 +4,7 @@ import { SharedService } from '../sectionStatus';
 @Component({
   selector: 'app-video-background',
   template: `
-    <div class="video-container" [ngClass]="containerClass">
+    <div class="video-container w-screen h-screen"  [ngClass]="containerClass">
       <video id="videoBackground" #videoBackground muted loop playsinline>
         <source [src]="videoPath" type="video/mp4">
         Your browser does not support the video tag.
@@ -41,10 +41,10 @@ export class VideoBackgroundComponent {
       } else if (this.videoNumber === 1) {
         // console.log("playyyyyyyyyyyy");
 
-        video.play().catch((error: any) => {
-          console.warn('Video autoplay prevented:', error);
-          document.body.addEventListener('click', () => video.play(), { once: true });
-        });
+        // video.play().catch((error: any) => {
+        //   console.warn('Video autoplay prevented:', error);
+        //   document.body.addEventListener('click', () => video.play(), { once: true });
+        // });
       } else {
         return;
       }

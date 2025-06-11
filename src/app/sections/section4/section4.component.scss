@@ -80,3 +80,11 @@
     /* Rotate path so start is at the middle of right side */
     transform-origin: center;
 }
+
+.image-container {
+    // background-image: url('/website materials/Untitled-4-10 1.jpg');
+    object-fit: cover;
+    background-repeat: no-repeat;
+
+
+}
