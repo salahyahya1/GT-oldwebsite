@@ -20,7 +20,10 @@ export class Section7Component {
   currentImageUrl1: string = '/website materials/products images/use this/ezgif-29a6e3a1f068d0.png';
   currentImageUrl2: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
   currentImageUrl3: string = '/website materials/products images/use this/ezgif-24f1a35741a66b.png';
-  currentImageUrl4: string = '/website materials/products images/use this/Nested-Sequence-04-ezgif.com-gif-to-sprite-converter-01-02.png';
+  currentImageUrl4: string = '/website materials/products images/use this/Nested-Sequence.png';
+  currentImageUrl5: string = '/website materials/products images/use this/ezgif-275d36edaea1f0.png';
+
+  currentImageUrl6: string = '/website materials/products images/use this/Nested-Sequence-04-ezgif.com-gif-to-sprite-converter-01-02.png';
   // currentImageUrl: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
   // currentImageUrl1: string = '/website materials/products images/use this/ezgif-24f1a35741a66b.png';
   // currentImageUrl2: string = '/website materials/products images/use this/ezgif-29a6e3a1f068d0.png';
@@ -33,7 +36,7 @@ export class Section7Component {
   @ViewChild('myIcon', { static: true }) myIcon!: ElementRef<SVGElement>;
 
   ngAfterViewInit(): void {
-    const [animated1, animated2, animated3, animated4] = this.animatedSequences.toArray();
+    const [animated1, animated2, animated3, animated4, animated5, animated6] = this.animatedSequences.toArray();
     gsap.registerPlugin(ScrollTrigger);
     this.section7Timeline = gsap.timeline({
       id: 'section7TL',
@@ -82,15 +85,15 @@ export class Section7Component {
       duration: buttonDuration
     }, `<`);
 
-    this.section7Timeline.fromTo("#CircleButton2", {
-      opacity: 0,
-      clipPath: 'inset(0 100% 0 0)',
-    }, {
-      opacity: 1,
-      clipPath: "inset(0 0% 0 0)",
-      ease: 'none',
-      duration: circleDuration
-    }, `<+${circleStartOffset}`);
+    // this.section7Timeline.fromTo("#CircleButton2", {
+    //   opacity: 0,
+    //   clipPath: 'inset(0 100% 0 0)',
+    // }, {
+    //   opacity: 1,
+    //   clipPath: "inset(0 0% 0 0)",
+    //   ease: 'none',
+    //   duration: circleDuration
+    // }, `<+${circleStartOffset}`);
 
     this.section7Timeline.fromTo("#svgBorderRect2", {
       strokeDashoffset: 250,
@@ -234,7 +237,7 @@ export class Section7Component {
       }, onReverseComplete: () => {
         animated3.playReverseAnimation()
       }
-    }, '>+0.2');
+    }, '>+0.5');
 
 
     this.section7Timeline.fromTo("#TextLogoContainer3", {
@@ -249,9 +252,13 @@ export class Section7Component {
       filter: 'blur(5px)',
       duration: 1,
       ease: 'power2.out',
-      onStart: () => {
-      },
-      onReverseComplete: () => {
+      onComplete: () => {
+        animated3.hideproduct()
+        animated3.playReverseAnimation()
+      }
+      , onReverseComplete: () => {
+        animated3.showproduct()
+        animated3.playForwardAnimation()
       }
     }, '>+1');
 
@@ -286,7 +293,111 @@ export class Section7Component {
       filter: 'blur(5px)',
       duration: 1,
       ease: 'power2.out',
+      onComplete: () => {
+        animated4.hideproduct()
+        animated4.playReverseAnimation()
+      }
+      , onReverseComplete: () => {
+        animated4.showproduct()
+        animated4.playForwardAnimation()
+      }
     }, '>+1');
+
+
+
+
+    this.section7Timeline.fromTo("#TextLogoContainer5", {
+      yPercent: -10,
+      filter: 'blur(5px)',
+      autoAlpha: 0
+    }, {
+      autoAlpha: 1,
+      filter: 'blur(0px)',
+      yPercent: 50,
+      ease: 'none',
+      duration: 1,
+      onComplete: () => {
+        animated5.playForwardAnimation()
+      }, onReverseComplete: () => {
+        animated5.playReverseAnimation()
+      }
+    }, '>+0.2');
+
+
+    this.section7Timeline.fromTo("#TextLogoContainer5", {
+      backgroundColor: 'transparent',
+      autoAlpha: 1,
+      yPercent: 50,
+      filter: 'blur(0px)'
+    }, {
+      backgroundColor: 'white',
+      autoAlpha: 0,
+      yPercent: 100,
+      filter: 'blur(5px)',
+      duration: 1,
+      ease: 'power2.out',
+      onComplete: () => {
+        animated5.hideproduct()
+        animated5.playReverseAnimation()
+      }
+      , onReverseComplete: () => {
+        animated5.showproduct()
+        animated5.playForwardAnimation()
+      }
+    }, '>+1');
+
+
+
+    // this.section7Timeline.fromTo("#TextLogoContainer6", {
+    //   yPercent: -10,
+    //   filter: 'blur(5px)',
+    //   autoAlpha: 0
+    // }, {
+    //   autoAlpha: 1,
+    //   filter: 'blur(0px)',
+    //   yPercent: 50,
+    //   ease: 'none',
+    //   duration: 1,
+    //   onComplete: () => {
+    //     animated6.playForwardAnimation()
+    //   }, onReverseComplete: () => {
+    //     animated6.playReverseAnimation()
+    //   }
+    // }, '>+0.2');
+
+
+    // this.section7Timeline.fromTo("#TextLogoContainer6", {
+    //   backgroundColor: 'transparent',
+    //   autoAlpha: 1,
+    //   yPercent: 50,
+    //   filter: 'blur(0px)'
+    // }, {
+    //   backgroundColor: 'white',
+    //   autoAlpha: 0,
+    //   yPercent: 100,
+    //   filter: 'blur(5px)',
+    //   duration: 1,
+    //   ease: 'power2.out',
+    //   onComplete: () => {
+    //     animated6.hideproduct()
+    //     animated6.playReverseAnimation()
+    //   }
+    //   , onReverseComplete: () => {
+    //     animated6.showproduct()
+    //     animated6.playForwardAnimation()
+    //   }
+    // }, '>+1');
+
+
+
+
+
+
+
+
+
+
+
 
   }
 
