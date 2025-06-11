@@ -1,4 +1,4 @@
-import { Component, Input, ElementRef, AfterViewInit, inject } from '@angular/core';
+import { Component, Input, ElementRef, AfterViewInit, inject, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SharedService } from '../sectionStatus';
 @Component({
@@ -24,42 +24,30 @@ export class VideoBackgroundComponent {
   @Input() contentClass: string = '';
   @Input() videoNumber: number = 0;
   private el: ElementRef = inject(ElementRef)
-  // constructor(private el: ElementRef) { }
+
+  private videoElement!: HTMLVideoElement;
 
   ngAfterViewInit() {
-
-    const video = this.el.nativeElement.querySelector('video');
-    if (video) {
-      video.muted = true;
-      if (this.videoNumber === 0) {
-        video.play().catch((error: any) => {
-          console.warn('Video autoplay prevented:', error);
-          document.body.addEventListener('click', () => video.play(), { once: true });
-        });
-        console.log(this.vediostatus.doubleCheckVedioPlay);
-
-      } else if (this.videoNumber === 1) {
-        // console.log("playyyyyyyyyyyy");
-
-        // video.play().catch((error: any) => {
-        //   console.warn('Video autoplay prevented:', error);
-        //   document.body.addEventListener('click', () => video.play(), { once: true });
-        // });
-      } else {
-        return;
-      }
-      // video.play().catch((error: any) => {
-      //   console.warn('Video autoplay prevented:', error);
-      //   document.body.addEventListener('click', () => video.play(), { once: true });
-      // });
-
-      // } else if (this.videoNumber === 2) {
-      //   video.classList.add('autoPlay');
-      // } else if (this.videoNumber === 3) {
-      //   video.classList.add('autoPlay');
-      // } else {
-      //   video.classList.add('autoPlay');
-      // }
+    this.videoElement = this.el.nativeElement.querySelector('video');
+    if (this.videoNumber === 0) {
+      this.tryPlayVideo();
     }
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['videoNumber'] && !changes['videoNumber'].firstChange) {
+      if (this.videoNumber === 0 && this.videoElement) {
+        this.videoElement.currentTime = 0;
+        this.tryPlayVideo();
+      }
+    }
+  }
+
+  private tryPlayVideo() {
+    this.videoElement.muted = true;
+    this.videoElement.play().catch((error: any) => {
+      console.warn('Video autoplay prevented:', error);
+      document.body.addEventListener('click', () => this.videoElement.play(), { once: true });
+    });
   }
 }

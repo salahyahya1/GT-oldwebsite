@@ -19,6 +19,7 @@ export class Section4Component {
   fullText = 'More Than Tech';
   characters2: string[] = [];
   private section4Timeline!: GSAPTimeline;
+  videoid: number = 1
   @ViewChildren('charSpan2') charSpans!: QueryList<ElementRef>;
 
   ngAfterViewInit(): void {
@@ -131,19 +132,21 @@ export class Section4Component {
 
     this.section4Timeline
       .add(() => {
-        const video = document.getElementById('videoBackground') as HTMLVideoElement;
-        if (video) {
-          video.muted = true;
-          video.currentTime = 0;
-          video.load(); // هذا مهم
-          video.play().then(() => {
-            console.log('Video started');
-          }).catch(err => {
-            console.error('Video playback failed:', err);
-          });
-        } else {
-          console.warn('Video element not found');
-        }
+        // const video = document.getElementById('videoBackground') as HTMLVideoElement;
+        // console.log(video);
+        this.videoid = 0
+        // if (video) {
+        //   video.muted = true;
+        // video.currentTime = 0;
+        // video.load();
+        // video.play().then(() => {
+        //   console.log('Video started');
+        // }).catch(err => {
+        //   console.error('Video playback failed:', err);
+        // });
+        // } else {
+        //   console.warn('Video element not found');
+        // }
       })
       .fromTo(
         '#circle',
@@ -224,7 +227,7 @@ export class Section4Component {
 
   ngOnInit(): void {
     this.characters2 = this.fullText.split('');
-    gsap.set("#logoimage1", {
+    gsap.set("#mainLogo", {
       yPercent: -4
     });
   }

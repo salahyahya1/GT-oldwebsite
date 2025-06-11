@@ -40,7 +40,7 @@ export class AppComponent {
     });
 
 
-    gsap.fromTo("#logoimage1", {
+    gsap.fromTo("#mainLogo", {
       y: "-25%",
       visibility: "visible",
     }, {
