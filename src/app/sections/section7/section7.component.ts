@@ -5,13 +5,16 @@ import { VideoBackgroundComponent } from '../../shared/video-background/video-ba
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ProductItemComponent } from '../../shared/product-item/product-item.component';
 import { AnimatedSequenceComponent } from '../../shared/animated-sequence/animated-sequence.component';
+import { Router } from '@angular/router';
+import { ReadButtonComponent } from '../../read-button/read-button.component';
 @Component({
   selector: 'app-section7',
-  imports: [VideoBackgroundComponent, CommonModule, ProductItemComponent, AnimatedSequenceComponent],
+  imports: [VideoBackgroundComponent, CommonModule, ProductItemComponent, AnimatedSequenceComponent, ReadButtonComponent],
   templateUrl: './section7.component.html',
   styleUrl: './section7.component.scss'
 })
 export class Section7Component {
+  constructor(private router: Router) { }
   public section7Timeline!: GSAPTimeline;
 
   currentImageUrl1: string = '/website materials/products images/use this/ezgif-29a6e3a1f068d0.png';
@@ -401,6 +404,12 @@ export class Section7Component {
 
 
 
+  onSectionClick() {
+    document.body.addEventListener('click', (event) => {
 
+      window.open('/play', '_blank');
+
+    })
+  }
 
 }
