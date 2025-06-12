@@ -74,7 +74,7 @@ export class Section8Component {
     }, {
       xPercent: 0,
       opacity: 1,
-      duration: 1.5,
+      duration: 1,
       ease: 'none'
     }, '>-1')
     this.section8Timeline.fromTo('#logosRow2', {
@@ -83,7 +83,7 @@ export class Section8Component {
     }, {
       xPercent: 0,
       opacity: 1,
-      duration: 1.5,
+      duration: 1,
       ease: 'none'
     }, '>-1')
     this.section8Timeline.fromTo('#logosRow3', {
@@ -92,7 +92,7 @@ export class Section8Component {
     }, {
       xPercent: 0,
       opacity: 1,
-      duration: 1.5,
+      duration: 1,
       ease: 'none'
     }, '>-1')
   }

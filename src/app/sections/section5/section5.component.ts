@@ -35,50 +35,50 @@ export class Section5Component {
     // if (this.section5Timeline) {
     //   this.section5Timeline.kill();
     // }
-
-    this.section5Timeline = gsap.timeline({
-      id: 'section5TL',
-      scrollTrigger: {
-        id: 'section5Trigger',
-        trigger: '#section5',
-        start: 'top top',
-        end: '+=5000 60%',
-        scrub: true,
-        pin: true,
-        // markers: true,
-        pinType: 'transform',
-        scroller: "#smooth-wrapper",
-      }
+    setTimeout(() => {
+      this.section5Timeline = gsap.timeline({
+        id: 'section5TL',
+        scrollTrigger: {
+          id: 'section5Trigger',
+          trigger: '#section5',
+          start: 'top top',
+          end: '+=5000 60%',
+          scrub: true,
+          pin: true,
+          // markers: true,
+          pinType: 'transform',
+          scroller: "#smooth-wrapper",
+        }
+      });
+      this.section5Timeline.fromTo('#section5Text1', {
+        opacity: 0,
+        yPercent: 100,
+        filter: 'blur(20px)',
+        clipPath: 'polygon(0 0, 0% 0, 0% 100%, 0 100%)',
+      }, {
+        yPercent: 1,
+        filter: 'blur(0px)',
+        clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)',
+        opacity: 1,
+        duration: 0.5,
+        ease: 'none',
+      });
+      this.section5Timeline.fromTo('#section5Text2', {
+        opacity: 0,
+        yPercent: 100
+      }, {
+        yPercent: 0,
+        opacity: 1,
+        duration: 1,
+        ease: 'power2.inOut',
+      });
+      this.section5Timeline.fromTo('#section5TextContainer', {
+        yPercent: 0
+      }, {
+        yPercent: -150,
+        ease: 'power2.inOut',
+      });
     });
-    this.section5Timeline.fromTo('#section5Text1', {
-      opacity: 0,
-      yPercent: 100,
-      filter: 'blur(20px)',
-      clipPath: 'polygon(0 0, 0% 0, 0% 100%, 0 100%)',
-    }, {
-      yPercent: 1,
-      filter: 'blur(0px)',
-      clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)',
-      opacity: 1,
-      duration: 0.5,
-      ease: 'none',
-    });
-    this.section5Timeline.fromTo('#section5Text2', {
-      opacity: 0,
-      yPercent: 100
-    }, {
-      yPercent: 0,
-      opacity: 1,
-      duration: 1,
-      ease: 'power2.inOut',
-    });
-    this.section5Timeline.fromTo('#section5TextContainer', {
-      yPercent: 0
-    }, {
-      yPercent: -150,
-      ease: 'power2.inOut',
-    });
-
     // this.onExperienceBlockAnimationDone()
 
     // this.section5Timeline.fromTo('#section5Bottom1', {

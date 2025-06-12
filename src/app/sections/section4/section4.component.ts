@@ -257,7 +257,7 @@
 // }
 
 
-import { Component, AfterViewInit, ViewChildren, ElementRef, QueryList, inject } from '@angular/core';
+import { Component, AfterViewInit, ViewChildren, ElementRef, QueryList, inject, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
@@ -281,6 +281,14 @@ export class Section4Component {
   private section4Timeline!: GSAPTimeline;
   videoid: number = 1
   @ViewChildren('charSpan2') charSpans!: QueryList<ElementRef>;
+  @ViewChild('readButtonTrigger', { static: true }) readButtonTrigger!: ElementRef
+
+  ngOnInit(): void {
+    this.characters2 = this.fullText.split('');
+    gsap.set("#mainLogo", {
+      yPercent: -4
+    });
+  }
 
   ngAfterViewInit(): void {
 
@@ -294,7 +302,7 @@ export class Section4Component {
     if (this.section4Timeline) {
       this.section4Timeline.kill();
     }
-
+    //main timeLine
     this.section4Timeline = gsap.timeline({
       id: 'section4TL',
       scrollTrigger: {
@@ -307,27 +315,20 @@ export class Section4Component {
         // markers: true,
         pinType: 'transform',
         scroller: "#smooth-wrapper",
-        // must uncominted to less the load from GIF in GPU and CPU and Memory
-        // onLeave: () => {
-        //   // لما تخرج من السكشن (تمرير لأسفل)
-        //   const gif = document.getElementById('gifImage') as HTMLImageElement;
-        //   if (gif) {
-        //     gif.style.opacity = '0';      // اخفاء الصورة بصريًا
-        //     gif.src = '';                // إفراغ المصدر لتخفيف التحميل على GPU والذاكرة
-        //   }
-        // },
-        // onEnterBack: () => {
-        //   // لما ترجع تدخل السكشن (تمرير لفوق)
-        //   const gif = document.getElementById('gifImage') as HTMLImageElement;
-        //   if (gif) {
-        //     gif.src = './website materials/footages/footage2_1.gif'; // اعادة تحميل الصورة
-        //     gsap.to(gif, { opacity: 1, duration: 0.5 });            // اظهار الصورة تدريجياً
-        //   }
-        // }
       },
-      onStart: () => {
-        this.onSectionClick();
-      },
+    });
+    //secondery TimeLine 
+    ScrollTrigger.create({
+      trigger: this.readButtonTrigger.nativeElement,
+      // start: '650% 50%',
+      // end: '725% 80%',
+      start: '650% 50%',
+      end: '785% 80%',
+      onEnter: () => this.enableClickEvent(),
+      onLeave: () => this.disableClickEvent(),
+      onEnterBack: () => this.enableClickEvent(),
+      onLeaveBack: () => this.disableClickEvent(),
+      // markers: true,
     });
     // 3. First text animation from down to its init place
     this.section4Timeline.fromTo(
@@ -371,45 +372,10 @@ export class Section4Component {
       { opacity: 0, yPercent: -300, filter: 'blur(20px)', ease: 'power2.inOut', duration: 1 }
     );
 
-    // this.section4Timeline
-    //   .add(() => {
-    //     const video = document.getElementById('videoBackground') as HTMLVideoElement;
-    //     if (video) {
-    //       video.currentTime = 1;
-    //       video.muted = true;
-    //       video.play().then(() => {
-    //         console.log('Video started');
-    //       }).catch(err => {
-    //         console.error('Video playback failed:', err);
-    //       });
-    //     } else {
-    //       console.warn('Video element not found');
-    //     }
-    //   })
-    //   .fromTo(
-    //     '#circle',
-    //     { drawSVG: '30% 100%' },
-    //     { drawSVG: '0% 100%', duration: 1 },
-    //     '<'
-    //   );
 
     this.section4Timeline
       .add(() => {
-        // const video = document.getElementById('videoBackground') as HTMLVideoElement;
-        // console.log(video);
         this.videoid = 0
-        // if (video) {
-        //   video.muted = true;
-        // video.currentTime = 0;
-        // video.load();
-        // video.play().then(() => {
-        //   console.log('Video started');
-        // }).catch(err => {
-        //   console.error('Video playback failed:', err);
-        // });
-        // } else {
-        //   console.warn('Video element not found');
-        // }
       })
       .fromTo(
         '#circle',
@@ -488,19 +454,15 @@ export class Section4Component {
   }
 
 
-  ngOnInit(): void {
-    this.characters2 = this.fullText.split('');
-    gsap.set("#mainLogo", {
-      yPercent: -4
-    });
+  private handleClick = (event: Event) => {
+    window.open('/play', '_blank');
+  };
+
+  enableClickEvent() {
+    document.body.addEventListener('click', this.handleClick);
   }
 
-  show: boolean = false;
-  onSectionClick() {
-    document.body.addEventListener('click', (event) => {
-
-      window.open('/play', '_blank');
-
-    })
+  disableClickEvent() {
+    document.body.removeEventListener('click', this.handleClick);
   }
 }

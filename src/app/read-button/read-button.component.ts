@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, HostListener, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild, AfterViewInit, Input } from '@angular/core';
 import { RouterModule, Router } from '@angular/router';
 @Component({
   selector: 'app-read-button',
@@ -7,9 +7,9 @@ import { RouterModule, Router } from '@angular/router';
   templateUrl: './read-button.component.html',
   styleUrl: './read-button.component.scss'
 })
-export class ReadButtonComponent {
+export class ReadButtonComponent implements AfterViewInit {
   @ViewChild('buttonRef', { static: true }) buttonRef!: ElementRef<HTMLDivElement>;
-
+  @Input() opacity: number = 0
   constructor(private router: Router) { }
 
   ngAfterViewInit() {
@@ -27,7 +27,7 @@ export class ReadButtonComponent {
     const offsetX = -button.offsetWidth / 2;
     const offsetY = -button.offsetHeight / 2;
 
-    button.style.transform = `translate(${(x + offsetX) + 60}px, ${y + offsetY}px)`;
+    button.style.transform = `translate(${(x + offsetX) + 60}px, ${(y + offsetY) + 40}px)`;
   }
 
   @HostListener('click')

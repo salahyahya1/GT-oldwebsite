@@ -18,6 +18,7 @@ export class Section7Component {
   public section7Timeline!: GSAPTimeline;
 
   currentImageUrl1: string = '/website materials/products images/use this/ezgif-29a6e3a1f068d0.png';
+
   currentImageUrl2: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
   currentImageUrl3: string = '/website materials/products images/use this/ezgif-24f1a35741a66b.png';
   currentImageUrl4: string = '/website materials/products images/use this/Nested-Sequence.png';
@@ -143,7 +144,7 @@ export class Section7Component {
       onComplete: () => {
         animated1.playForwardAnimation();
       },
-    }, '>-0.5');
+    }, '>-0.2');
     this.section7Timeline.fromTo("#TextLogoContainer", {
       yPercent: -10,
       filter: 'blur(5px)',
@@ -158,7 +159,7 @@ export class Section7Component {
       }, onReverseComplete: () => {
         animated1.playReverseAnimation()
       }
-    }, '>+0.2');
+    }, '<');
 
 
     this.section7Timeline.fromTo("#TextLogoContainer", {
