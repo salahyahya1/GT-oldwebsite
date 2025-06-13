@@ -15,7 +15,7 @@ export class Section8Component {
         id: 'section8Trigger',
         trigger: '#section8',
         start: 'top top',
-        end: '+=3000 bottom',
+        end: '+=2900 bottom',
         scrub: true,
         pin: true,
         // markers: true,
@@ -64,8 +64,9 @@ export class Section8Component {
       filter: 'blur(0px)',
       opacity: 1,
     }, {
-      yPercent: -1350,
-      ease: 'none'
+      yPercent: -1330,
+      ease: 'none',
+      duration: 0.4
     }, '>+0.5')
 
     this.section8Timeline.fromTo('#logosRow1', {
@@ -74,26 +75,26 @@ export class Section8Component {
     }, {
       xPercent: 0,
       opacity: 1,
-      duration: 1.5,
+      duration: 0.9,
       ease: 'none'
-    }, '>-1')
+    }, '>-0.5')
     this.section8Timeline.fromTo('#logosRow2', {
       xPercent: -200,
       opacity: 0,
     }, {
       xPercent: 0,
       opacity: 1,
-      duration: 1.5,
+      duration: 0.9,
       ease: 'none'
-    }, '>-1')
+    }, '>-0.4')
     this.section8Timeline.fromTo('#logosRow3', {
       xPercent: 200,
       opacity: 0,
     }, {
       xPercent: 0,
       opacity: 1,
-      duration: 1.5,
+      duration: 0.9,
       ease: 'none'
-    }, '>-1')
+    }, '>-0.3')
   }
 }

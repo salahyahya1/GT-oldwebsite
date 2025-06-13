@@ -1,11 +1,12 @@
-<div class="scroll-bg-section h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-1]"
-    [ngStyle]="{ 'background-image': getBackgroundStyle() }">
-    <div id="Image-logo"
-        class=" contents scroll-bg-section-text flex justify-center items-center flex-col col-start-2 row-start-4 row-span-4 col-span-4 relative">
+<div class="scroll-bg-section h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-2]"
+    [ngStyle]="{ 'background-image': backgroundImage }">
+    <!-- [ngStyle]="{ 'background-image': getBackgroundStyle1() }"> -->
 
+    <div id="Image-logo"
+        class=" contents scroll-bg-section-text flex justify-center items-center flex-col col-start-2 row-start-11 row-span-2 col-span-4">
         <img id="logoimage" [src]="logo"
-            class="w-[135px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[60px] xl:w-[300px] xl:h-[350px] mt-6">
-        <div id="logoText" class="text-white text-2xl px-7 text-center  absolute top-49">{{ text }}
+            class="w-[135px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[60px] xl:w-[250px] xl:h-[250px] mt-8">
+        <div id="logoText" class="text-white text-2xl px-7 text-center ">{{ text }}
         </div>
     </div>
 </div>

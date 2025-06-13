@@ -15,12 +15,13 @@
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
   position: absolute;
   transition: transform 0.1s ease;
-  pointer-events: auto; // هذا يجعل الزرار نفسه قابل للضغط
+  pointer-events: auto;
   text-decoration: none;
   cursor: pointer;
   left: 0;
   top: 0;
-  z-index: 10000; // تأكد من أن الزرار فوق كل العناصر
+  z-index: 10000;
+
 }
 
 .left,
@@ -36,8 +37,8 @@
 }
 
 .left {
-  // background-color: white;
-  color: gray;
+
+  // color: white;
+  // color: gray;
+  // background-color: red;
 }
-
-

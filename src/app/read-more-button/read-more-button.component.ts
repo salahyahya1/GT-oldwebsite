@@ -22,7 +22,7 @@ import { Router } from '@angular/router';
     
     .read-more-box {
       padding: 15px 30px;
-      background-color: #4285f4;
+      background-color:red;
       color: white;
       font-family: Arial, sans-serif;
       font-weight: bold;
@@ -77,14 +77,15 @@ export class ReadMoreButtonComponent implements OnInit {
 
   createParticles() {
     const container = this.el.nativeElement.querySelector('.read-more-container');
-    const colors = ['#4285f4', '#34a853', '#fbbc05', '#ea4335'];
+    // const colors = ['#4285f4', '#34a853', '#fbbc05', '#ea4335'];
 
     for (let i = 0; i < 20; i++) {
       const particle = document.createElement('div');
       particle.style.position = 'absolute';
       particle.style.width = '8px';
       particle.style.height = '8px';
-      particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      // particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      particle.style.backgroundColor = "red"
       particle.style.borderRadius = '50%';
       container.appendChild(particle);
 

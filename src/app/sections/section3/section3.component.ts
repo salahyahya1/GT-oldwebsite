@@ -4,12 +4,12 @@ import ScrollTrigger from 'gsap/ScrollTrigger';
 import { ReadMoreButtonComponent } from '../../read-more-button/read-more-button.component';
 import { FollowMouseButtonComponent } from '../../follow-mouse-button/follow-mouse-button.component';
 import { CommonModule } from '@angular/common';
-import { VideoContainerComponent } from '../../video-container/video-container.component';
+
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-section3',
-  imports: [FollowMouseButtonComponent, VideoContainerComponent, CommonModule],
+  imports: [FollowMouseButtonComponent, CommonModule],
   templateUrl: './section3.component.html',
   styleUrl: './section3.component.scss'
 })
@@ -38,15 +38,18 @@ export class Section3Component implements AfterViewInit {
         pinType: "transform",
         // pinSpacing: false,
         scroller: "#smooth-wrapper",
-
-      },
-      onStart: () => {
-        this.onSectionClick();
-      },
-      onComplete: () => {
-        // remove event lincer click 
-        const body = document.body;
-        body.removeEventListener('click', this.onSectionClick.bind(this));
+        onEnter: () => {
+          this.addClickListener();
+        },
+        onEnterBack: () => {
+          this.addClickListener();
+        },
+        onLeave: () => {
+          this.removeClickListener();
+        },
+        onLeaveBack: () => {
+          this.removeClickListener();
+        }
       },
       onReverseComplete: () => {
         gsap.set('#section3Text', {
@@ -60,33 +63,34 @@ export class Section3Component implements AfterViewInit {
   }
 
   show: boolean = false;
-  onSectionClick() {
-    const body = document.body;
-    const closeButton = document.getElementById('closeButton') as HTMLButtonElement | null;
-    console.log('Close Button:', closeButton);
+  // onSectionClick() {
+  //   const body = document.body;
+  //   const closeButton = document.getElementById('closeButton') as HTMLButtonElement | null;
+  //   console.log('Close Button:', closeButton);
 
-    document.body.addEventListener('click', (event) => {
+  //   document.body.addEventListener('click', (event) => {
 
-      if (body.contains(event.target as Node)) {
-        this.show = true;
-        console.log('Section clicked');
-        const logoImage = document.getElementById('mainLogo') as HTMLImageElement | null;
-        console.log('Logo Image:', logoImage);
+  //     if (body.contains(event.target as Node)) {
+  //       this.show = true;
+  //       console.log('Section clicked');
+  //       const logoImage = document.getElementById('mainLogo') as HTMLImageElement | null;
+  //       console.log('Logo Image:', logoImage);
 
-        if (logoImage) {
-          logoImage.classList.add('!hidden');
-          this.showVideoContainer.emit();
-        }
+  //       if (logoImage) {
+  //         logoImage.classList.add('!hidden');
+  //         this.showVideoContainer.emit();
+  //       }
 
-      }
+  //     }
 
 
-      // }
-    })
+  //     // }
+  //   })
 
-    console.log('test');
+  //   console.log('test');
 
-  }
+  // }
+
   destroy() {
     const body = document.body;
     const logoImage = document.getElementById('mainLogo') as HTMLImageElement | null;
@@ -96,4 +100,31 @@ export class Section3Component implements AfterViewInit {
     }
     this.show = false;
   }
+
+
+
+
+  clickHandler = (event: Event) => {
+    const body = document.body;
+    if (body.contains(event.target as Node)) {
+      this.show = true;
+      const logoImage = document.getElementById('mainLogo') as HTMLImageElement | null;
+      if (logoImage) {
+        logoImage.classList.add('!hidden');
+        this.showVideoContainer.emit();
+      }
+    }
+  };
+
+  addClickListener() {
+    document.body.addEventListener('click', this.clickHandler);
+    console.log('Click listener added');
+  }
+
+  removeClickListener() {
+    document.body.removeEventListener('click', this.clickHandler);
+    console.log('Click listener removed');
+    this.destroy(); // رجع الوضع زي ما كان
+  }
+
 }

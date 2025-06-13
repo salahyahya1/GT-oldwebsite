@@ -46,7 +46,7 @@ export class VideoBackgroundComponent {
   private tryPlayVideo() {
     this.videoElement.muted = true;
     this.videoElement.play().catch((error: any) => {
-      console.warn('Video autoplay prevented:', error);
+      // console.warn('Video autoplay prevented:', error);
       document.body.addEventListener('click', () => this.videoElement.play(), { once: true });
     });
   }

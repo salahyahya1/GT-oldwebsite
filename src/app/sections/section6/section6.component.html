@@ -12,117 +12,104 @@
             <p class="text-white">our strength lies in our specialized divisions</p>
         </div>
     </div>
-    <!-- <ng-container *ngIf="section6Timeline">
-        <app-section6bg-changer class="row-start-1 grid col-span-12 row-span-12 col-start-1 text-white text-4xl"
-            *ngFor="let section of sections" [bgUrl]="section.bgUrl" [text]="section.text" [timeline]="section6Timeline"
-            [logo]="section.logo">
-        </app-section6bg-changer>
-    </ng-container> -->
-    <!-- <img src="./website materials/Divisions/divisions-01.jpg"
-        class="row-start-1 col-span-12 row-span-12 col-start-1 w-full h-[100vh]" alt=""> -->
-    <div class="scroll-bg-section h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-2]"
-        [ngStyle]="{ 'background-image': getBackgroundStyle1() }">
-        <div id="Image-logo"
-            class=" contents scroll-bg-section-text flex justify-center items-center flex-col col-start-2 row-start-11 row-span-2 col-span-4">
-            <img id="logoimage" [src]="sections[0].logo"
-                class="w-[135px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[60px] xl:w-[250px] xl:h-[250px] mt-8">
-            <div id="logoText" class="text-white text-2xl px-7 text-center ">{{ sections[0].text }}
+    <div #DivisionsTrigger class="row-start-1 col-start-1 col-span-12 row-span-12">
+        <!-- <app-section6bg-changer [backgroundImage]="`url('${sections[0].bgUrl}')`" [logo]="sections[0].logo" [index]="1"
+            [text]="sections[0].text"></app-section6bg-changer>
+        <app-section6bg-changer [backgroundImage]="`url('${sections[1].bgUrl}')`" [logo]="sections[1].logo" [index]="2"
+            [text]="sections[1].text"></app-section6bg-changer> -->
+
+
+        <div class="scroll-bg-section h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-2]"
+            [ngStyle]="{ 'background-image': `url('${sections[0].bgUrl}')` }">
+            <div id="Image-logo"
+                class=" contents scroll-bg-section-text flex justify-center items-center flex-col col-start-2 row-start-11 row-span-2 col-span-4">
+                <img id="logoimage" [src]="sections[0].logo"
+                    class="w-[135px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[60px] xl:w-[250px] xl:h-[250px] mt-8">
+                <div id="logoText" class="text-white text-2xl px-7 text-center ">{{ sections[0].text }}
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="scroll-bg-section1 h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-2]"
-        [ngStyle]="{ 'background-image': getBackgroundStyle2() }">
-        <div id="Image-logo"
-            class=" contents scroll-bg-section-text1 flex justify-center items-center flex-col col-start-2 row-start-11 row-span-2 col-span-4">
-            <img id="logoimage1" [src]="sections[1].logo"
-                class="w-[135px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[60px] xl:w-[250px] xl:h-[250px] mt-8">
-            <div id="logoText1" class="text-white text-2xl px-7 text-center ">{{ sections[1].text }}
+        <div class="scroll-bg-section1 h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-2]"
+            [ngStyle]="{ 'background-image': `url('${sections[1].bgUrl}')` }">
+            <div id="Image-logo"
+                class=" contents scroll-bg-section-text1 flex justify-center items-center flex-col col-start-2 row-start-11 row-span-2 col-span-4">
+                <img id="logoimage1" [src]="sections[1].logo"
+                    class="w-[135px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[60px] xl:w-[250px] xl:h-[250px] mt-8">
+                <div id="logoText1" class="text-white text-2xl px-7 text-center ">{{ sections[1].text }}
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="scroll-bg-section2 h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-2]"
-        [ngStyle]="{ 'background-image': `url('${sections[2].bgUrl}')`}">
-        <div id="Image-logo"
-            class=" contents scroll-bg-section-text2 flex justify-center items-center flex-col col-start-2 row-start-11 row-span-2 col-span-4">
-            <img id="logoimage2" [src]="sections[2].logo"
-                class="w-[135px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[60px] xl:w-[250px] xl:h-[250px] mt-8">
-            <div id="logoText2" class="text-white text-2xl px-7 text-center ">{{ sections[2].text }}
+        <div class="scroll-bg-section2 h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-2]"
+            [ngStyle]="{ 'background-image': `url('${sections[2].bgUrl}')`}">
+            <div id="Image-logo"
+                class=" contents scroll-bg-section-text2 flex justify-center items-center flex-col col-start-2 row-start-11 row-span-2 col-span-4">
+                <img id="logoimage2" [src]="sections[2].logo"
+                    class="w-[135px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[60px] xl:w-[250px] xl:h-[250px] mt-8">
+                <div id="logoText2" class="text-white text-2xl px-7 text-center ">{{ sections[2].text }}
+                </div>
             </div>
         </div>
-    </div>
 
-
-
-
-    <div class="scroll-bg-section3 h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-2]"
-        [ngStyle]="{ 'background-image':  `url('${sections[3].bgUrl}')` }">
-        <div id="Image-logo"
-            class=" contents scroll-bg-section-text3 flex justify-center items-center flex-col col-start-2 row-start-11 row-span-2 col-span-4">
-            <img id="logoimage3" [src]="sections[3].logo"
-                class="w-[135px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[60px] xl:w-[250px] xl:h-[250px] mt-8">
-            <div id="logoText3" class="text-white text-2xl px-7 text-center ">{{ sections[3].text }}
+        <div class="scroll-bg-section3 h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-2]"
+            [ngStyle]="{ 'background-image':  `url('${sections[3].bgUrl}')` }">
+            <div id="Image-logo"
+                class=" contents scroll-bg-section-text3 flex justify-center items-center flex-col col-start-2 row-start-11 row-span-2 col-span-4">
+                <img id="logoimage3" [src]="sections[3].logo"
+                    class="w-[135px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[60px] xl:w-[250px] xl:h-[250px] mt-8">
+                <div id="logoText3" class="text-white text-2xl px-7 text-center ">{{ sections[3].text }}
+                </div>
             </div>
         </div>
-    </div>
 
-
-
-    <div class="scroll-bg-section4 h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-2]"
-        [ngStyle]="{ 'background-image':  `url('${sections[4].bgUrl}')` }">
-        <div id="Image-logo"
-            class=" contents scroll-bg-section-text4 flex justify-center items-center flex-col col-start-2 row-start-11 row-span-2 col-span-4">
-            <img id="logoimage4" [src]="sections[4].logo"
-                class="w-[145px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[60px] xl:w-[250px] xl:h-[250px] mt-8">
-            <div id="logoText4" class="text-white text-2xl px-7 text-center ">{{ sections[4].text }}
+        <div class="scroll-bg-section4 h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-2]"
+            [ngStyle]="{ 'background-image':  `url('${sections[4].bgUrl}')` }">
+            <div id="Image-logo"
+                class=" contents scroll-bg-section-text4 flex justify-center items-center flex-col col-start-2 row-start-11 row-span-2 col-span-4">
+                <img id="logoimage4" [src]="sections[4].logo"
+                    class="w-[145px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[60px] xl:w-[250px] xl:h-[250px] mt-8">
+                <div id="logoText4" class="text-white text-2xl px-7 text-center ">{{ sections[4].text }}
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="scroll-bg-section5 h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-2]"
-        [ngStyle]="{ 'background-image':  `url('${sections[5].bgUrl}')` }">
-        <div id="Image-logo"
-            class=" contents scroll-bg-section-text5 flex justify-center items-center flex-col col-start-2 row-start-11 row-span-2 col-span-5">
-            <img id="logoimage5" [src]="sections[5].logo"
-                class="w-[145px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[60px] xl:w-[250px] xl:h-[250px] mt-8">
-            <div id="logoText5" class="text-white text-2xl px-7 text-center ">{{ sections[5].text }}
+        <div class="scroll-bg-section5 h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-2]"
+            [ngStyle]="{ 'background-image':  `url('${sections[5].bgUrl}')` }">
+            <div id="Image-logo"
+                class=" contents scroll-bg-section-text5 flex justify-center items-center flex-col col-start-2 row-start-11 row-span-2 col-span-5">
+                <img id="logoimage5" [src]="sections[5].logo"
+                    class="w-[145px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[60px] xl:w-[250px] xl:h-[250px] mt-8">
+                <div id="logoText5" class="text-white text-2xl px-7 text-center ">{{ sections[5].text }}
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="scroll-bg-section6 h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-2]"
-        [ngStyle]="{ 'background-image':  `url('${sections[6].bgUrl}')` }">
-        <div id="Image-logo"
-            class=" contents scroll-bg-section-text6 flex justify-center items-center flex-col col-start-2 row-start-11 row-span-2 col-span-5">
-            <img id="logoimage6" [src]="sections[6].logo"
-                class="w-[145px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[60px] xl:w-[250px] xl:h-[250px] mt-8">
-            <div id="logoText6" class="text-white text-2xl px-7 text-center ">{{ sections[6].text }}
+        <div class="scroll-bg-section6 h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-2]"
+            [ngStyle]="{ 'background-image':  `url('${sections[6].bgUrl}')` }">
+            <div id="Image-logo"
+                class=" contents scroll-bg-section-text6 flex justify-center items-center flex-col col-start-2 row-start-11 row-span-2 col-span-5">
+                <img id="logoimage6" [src]="sections[6].logo"
+                    class="w-[145px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[60px] xl:w-[250px] xl:h-[250px] mt-8">
+                <div id="logoText6" class="text-white text-2xl px-7 text-center ">{{ sections[6].text }}
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- <div class="bg-white col-start-1 row-start-1 col-span-12 h-[100vh]"> -->
-    <div class="scroll-bg-section7 h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-2]"
-        [ngStyle]="{ 'background-image':  `url('${sections[7].bgUrl}')` }">
-        <div id="Image-logo"
-            class=" contents scroll-bg-section-text7 flex justify-center items-center flex-col col-start-2 row-start-11 row-span-2 col-span-5">
-            <img id="logoimage7" [src]="sections[7].logo"
-                class="w-[145px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[70px] xl:w-[250px] xl:h-[250px] mt-8">
-            <div id="logoText7" class="text-white text-2xl px-7 text-center ">{{ sections[7].text }}
+        <div class="scroll-bg-section7 h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-2]"
+            [ngStyle]="{ 'background-image':  `url('${sections[7].bgUrl}')` }">
+            <div id="Image-logo"
+                class=" contents scroll-bg-section-text7 flex justify-center items-center flex-col col-start-2 row-start-11 row-span-2 col-span-5">
+                <img id="logoimage7" [src]="sections[7].logo"
+                    class="w-[145px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[70px] xl:w-[250px] xl:h-[250px] mt-8">
+                <div id="logoText7" class="text-white text-2xl px-7 text-center ">{{ sections[7].text }}
+                </div>
             </div>
         </div>
+        <app-read-button id="readButton" [opacity]="show"></app-read-button>
+
+
+
     </div>
-
-
-    <!-- <div class="scroll-bg-section8 h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-1]"
-        [ngStyle]="{ 'background-image':  `url('${sections[9].bgUrl}')` }">
-    </div> -->
-    <!-- </div>
-
-    <!-- <div class="h-full w-full grid grid-cols-12 grid-rows-12 col-start-1 row-start-1 absolute inset-0 bg-cover bg-center z-[-1]"
-        [ngStyle]="{ 'background-color':  'white' }">
-
-    </div> -->
 
 </div>
