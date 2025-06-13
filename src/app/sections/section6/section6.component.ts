@@ -2,12 +2,12 @@ import { Component, AfterViewInit, ViewChildren, ElementRef, QueryList, inject, 
 import { CommonModule } from '@angular/common';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
-import { Section6bgChangerComponent } from '../../shared/section6bg-changer/section6bg-changer.component';
+// import { Section6bgChangerComponent } from '../../shared/section6bg-changer/section6bg-changer.component';
 import { ReadButtonComponent } from '../../read-button/read-button.component';
 
 @Component({
   selector: 'app-section6',
-  imports: [Section6bgChangerComponent, CommonModule, ReadButtonComponent],
+  imports: [CommonModule, ReadButtonComponent],
   templateUrl: './section6.component.html',
   styleUrl: './section6.component.scss'
 })
@@ -17,7 +17,7 @@ export class Section6Component {
   private completedBlocksCount = 0;
   DivisionId = 0
   show = 0;
-  @ViewChildren(Section6bgChangerComponent) bgChangers!: QueryList<Section6bgChangerComponent>;
+  // @ViewChildren(Section6bgChangerComponent) bgChangers!: QueryList<Section6bgChangerComponent>;
   @ViewChild('DivisionsTrigger', { static: true }) DivisionsTrigger!: ElementRef
 
 

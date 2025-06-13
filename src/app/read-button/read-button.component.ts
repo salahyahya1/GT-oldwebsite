@@ -9,7 +9,8 @@ import { RouterModule, Router } from '@angular/router';
 })
 export class ReadButtonComponent implements AfterViewInit {
   @ViewChild('buttonRef', { static: true }) buttonRef!: ElementRef<HTMLDivElement>;
-  @Input() opacity: number = 0
+  @Input() opacity: number = 1
+  @Input() textColor!: string
   constructor(private router: Router) { }
 
   ngAfterViewInit() {

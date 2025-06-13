@@ -1,5 +1,5 @@
 import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
-import { Component, OnInit, OnDestroy, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { Section1Component } from './sections/section1/section1.component'
 import { Section3Component } from './sections/section3/section3.component';
 import { Section4Component } from './sections/section4/section4.component';
@@ -12,15 +12,13 @@ import { gsap } from 'gsap';
 import { RouterModule } from '@angular/router';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import ScrollSmoother from 'gsap/ScrollSmoother';
-import { ProductItemComponent } from './shared/product-item/product-item.component';
-import { AnimatedSequenceComponent } from './shared/animated-sequence/animated-sequence.component';
 import { PlayComponent } from './pages/play/play.component';
 import { VideoContainerComponent } from './video-container/video-container.component';
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 @Component({
   selector: 'app-root',
-  imports: [RouterModule, VideoContainerComponent, PlayComponent, Section1Component, Section3Component, Section4Component, Section5Component, Section6Component, Section7Component, Section8Component, CommonModule, AnimatedSequenceComponent],
+  imports: [RouterModule, VideoContainerComponent, PlayComponent, Section1Component, Section3Component, Section4Component, Section5Component, Section6Component, Section7Component, Section8Component, CommonModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })

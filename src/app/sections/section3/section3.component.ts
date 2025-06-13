@@ -4,12 +4,12 @@ import ScrollTrigger from 'gsap/ScrollTrigger';
 import { ReadMoreButtonComponent } from '../../read-more-button/read-more-button.component';
 import { FollowMouseButtonComponent } from '../../follow-mouse-button/follow-mouse-button.component';
 import { CommonModule } from '@angular/common';
-import { VideoContainerComponent } from '../../video-container/video-container.component';
+
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-section3',
-  imports: [FollowMouseButtonComponent, VideoContainerComponent, CommonModule],
+  imports: [FollowMouseButtonComponent, CommonModule],
   templateUrl: './section3.component.html',
   styleUrl: './section3.component.scss'
 })

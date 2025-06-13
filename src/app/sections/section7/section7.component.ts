@@ -3,19 +3,20 @@ import gsap from 'gsap';
 import { CommonModule } from '@angular/common';
 import { VideoBackgroundComponent } from '../../shared/video-background/video-background.component';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ProductItemComponent } from '../../shared/product-item/product-item.component';
+// import { ProductItemComponent } from '../../shared/product-item/product-item.component';
 import { AnimatedSequenceComponent } from '../../shared/animated-sequence/animated-sequence.component';
 import { Router } from '@angular/router';
 import { ReadButtonComponent } from '../../read-button/read-button.component';
 @Component({
   selector: 'app-section7',
-  imports: [VideoBackgroundComponent, CommonModule, ProductItemComponent, AnimatedSequenceComponent, ReadButtonComponent],
+  imports: [VideoBackgroundComponent, CommonModule, AnimatedSequenceComponent, ReadButtonComponent],
   templateUrl: './section7.component.html',
   styleUrl: './section7.component.scss'
 })
 export class Section7Component {
   constructor(private router: Router) { }
   public section7Timeline!: GSAPTimeline;
+  show = 0;
 
   currentImageUrl1: string = '/website materials/products images/use this/ezgif-29a6e3a1f068d0.png';
 
@@ -51,6 +52,15 @@ export class Section7Component {
         // markers: true,
         pinType: 'transform',
         scroller: "#smooth-wrapper",
+        onLeave: () => {
+          this.disableClickEvent();
+        },
+        onEnterBack: () => {
+          this.enableClickEvent();
+        },
+        onLeaveBack: () => {
+          this.disableClickEvent();
+        },
       }
     });
 
@@ -141,6 +151,34 @@ export class Section7Component {
       backgroundColor: 'transparent'
     }, {
       backgroundColor: 'white',
+      onStart: () => {
+        this.show = 1
+        // ScrollTrigger.create({
+        //   trigger: '#Product1Container',
+        //   // start: '300% 50%',
+        //   // end: '400% 20%',
+        //   start: '280% 50%',
+        //   end: '1400% 20%',
+        //   onEnter: () => {
+        //     this.enableClickEvent();
+        //   },
+        //   onLeave: () => {
+        //     this.disableClickEvent();
+        //   },
+        //   onEnterBack: () => {
+        //     this.enableClickEvent();
+        //   },
+        //   onLeaveBack: () => {
+        //     this.disableClickEvent();
+        //   },
+        //   markers: true,
+        // });
+        this.enableClickEvent();
+      },
+      onReverseComplete: () => {
+        this.show = 0
+        this.disableClickEvent();
+      },
       onComplete: () => {
         animated1.playForwardAnimation();
       },
@@ -404,13 +442,20 @@ export class Section7Component {
 
 
 
+  private handleClick = (event: Event) => {
+    window.open('/play', '_blank');
+  };
 
-  onSectionClick() {
-    document.body.addEventListener('click', (event) => {
+  enableClickEvent() {
+    document.body.addEventListener('click', this.handleClick);
 
-      window.open('/play', '_blank');
 
-    })
+  }
+
+  disableClickEvent() {
+    document.body.removeEventListener('click', this.handleClick);
+
+
   }
 
 }
