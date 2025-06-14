@@ -1,5 +1,6 @@
 <div id="section5" class="bg-[#282828] grid grid-cols-12 grid-rows-12 gap-0.5 w-full h-[100vh]">
-    <div id="section5TextContainer" class="row-start-6 col-span-5 row-span-2 col-start-3 text-6xl text-white font-bold">
+    <div id="section5TextContainer"
+        class="row-start-6 col-span-5 row-span-2 col-start-3 text-6xl text-white pt-14 font-bold">
         <p id="section5Text1" class=".section5Text1"><span class="text-[#f5a633]">Numbers</span> speak out
         </p>
         <p id="section5Text2">louder than words</p>
@@ -16,7 +17,7 @@
     </div> -->
 
     <ng-container *ngIf="section5Timeline">
-        <app-experience-block class="row-start-6 col-span-6 row-span-1 col-start-4 text-white text-4xl"
+        <app-experience-block class="row-start-7 col-span-8 row-span-1 col-start-5 text-white text-4xl"
             *ngFor="let item of experienceBlocks" [title]="item.title" [count]="item.count" [unit]="item.unit"
             [delay]="'>'" [timeline]="section5Timeline" [postionOfnumber]="item.postionOfnumber" [lastSlide]="true"
             (animationDone)="onExperienceBlockAnimationDone()">

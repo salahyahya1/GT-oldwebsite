@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ViewChildren, ElementRef, QueryList } from '@angular/core';
+import { Component, AfterViewInit, ViewChildren, ElementRef, QueryList, ViewChild } from '@angular/core';
 import { VideoBackgroundComponent } from '../../shared/video-background/video-background.component';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
@@ -24,10 +24,10 @@ export class Section1Component {
   private ctx!: gsap.Context;
   constructor(private animationService: AnimationControlService) { }
   @ViewChildren('charSpan') charSpans!: QueryList<ElementRef>;
-
+  @ViewChild('grandText', { static: false }) grandTextEl!: ElementRef;
   ngOnInit() {
     // Split string into array of characters, preserving spaces
-    this.characters = this.fullText.split('');
+    this.characters = this.fullText.split('')
   }
 
   ngAfterViewInit(): void {
@@ -219,19 +219,7 @@ export class Section1Component {
       }
     });
 
-    document.fonts.ready.then(() => {
 
-      const split = SplitText.create("#Section1H2Text", {
-        type: "chars"
-      });
-
-      tl.fromTo(split.chars, { opacity: 0 }, {
-        opacity: 1,
-        duration: 1,
-        stagger: 0.15,
-        ease: "back.out(1.7)",
-      });
-    });
 
 
     elements.forEach((el: HTMLElement, i: number) => {
@@ -259,6 +247,21 @@ export class Section1Component {
         }, (i * 0.15) + "<"
       );
     });
+
+    document.fonts.ready.then(() => {
+
+      const split = SplitText.create("#Section1H2Text", {
+        type: "chars"
+      });
+
+      tl.fromTo(split.chars, { opacity: 0 }, {
+        opacity: 1,
+        duration: 1,
+        stagger: 0.15,
+        ease: "back.out(1.7)",
+      });
+    });
+
     this.animationService.registerTimeline(this.sectionId, tl);
   }
 

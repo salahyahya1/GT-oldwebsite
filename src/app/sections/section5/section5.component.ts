@@ -18,11 +18,11 @@ export class Section5Component {
   public section5Timeline!: GSAPTimeline;
   private completedBlocksCount = 0;
   experienceBlocks = [
-    { title: 'Years of Experience', count: "+20", unit: '', postionOfnumber: 160, lastSlide: false },
-    { title: 'Countries', count: '+20', unit: '', postionOfnumber: 48, lastSlide: false },
-    { title: 'Partners', count: '+100', unit: '', postionOfnumber: 48, lastSlide: false },
-    { title: 'Development Hours', count: '+40K', unit: '', postionOfnumber: 55, lastSlide: false },
-    { title: 'Million transactions', count: '+100', unit: '', postionOfnumber: 48, lastSlide: true },
+    { title: '', count: "+20", unit: 'Years of Experience', postionOfnumber: 160, lastSlide: false },
+    { title: '', count: '+20', unit: 'Countries', postionOfnumber: 48, lastSlide: false },
+    { title: '', count: '+100', unit: 'Partners', postionOfnumber: 48, lastSlide: false },
+    { title: '', count: '+40K', unit: 'Development Hours', postionOfnumber: 55, lastSlide: false },
+    { title: '', count: '+100', unit: 'Million transactions', postionOfnumber: 48, lastSlide: true },
   ];
   ngAfterViewInit(): void {
     // requestAnimationFrame(() => {

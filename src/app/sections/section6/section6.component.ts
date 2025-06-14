@@ -58,13 +58,14 @@ export class Section6Component {
     //secondery TimeLine 
 
     ScrollTrigger.create({
-      trigger: this.DivisionsTrigger.nativeElement,
+      trigger: '.scroll-bg-section',
       // start: '300% 50%',
       // end: '400% 20%',
-      start: '280% 50%',
-      end: '1400% 20%',
+      start: '800% 50%',
+      end: '8000% 20%',
       onEnter: () => {
         this.enableClickEvent(this.DivisionId);
+
       },
       onLeave: () => {
         this.disableClickEvent(this.DivisionId);
@@ -198,104 +199,420 @@ export class Section6Component {
     //   duration: 1
     // }, '>');
 
+    ///hide logos out of screen 
+    // gsap.set('.scroll-bg-section-text', {
+    //   yPercent: 150
+    // });
+
+    ////////////////////////
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+    this.section6Timeline.set('#logoText', { autoAlpha: 0 })
     this.section6Timeline.fromTo('.scroll-bg-section', {
       autoAlpha: 0
     }, {
       autoAlpha: 1,
       onStart: () => {
-        this.DivisionId = 1
         this.show = 1
+        this.DivisionId = 1
       },
       onReverseComplete: () => {
         this.show = 0
       }
-    }, '>');
+    }, '>-0.2');
     this.section6Timeline.fromTo('.scroll-bg-section-text', {
       yPercent: 0
     }, {
-      yPercent: -250,
+      yPercent: -153,
     }, '<');
-    gsap.set('.scroll-bg-section #logoText', {
-      filter: 'blur(10px)',
-      autoAlpha: 0,
-      yPercent: 40,
-    })
-    this.section6Timeline.fromTo('.scroll-bg-section #logoText', {
-      filter: 'blur(10px)',
-      autoAlpha: 0,
-      yPercent: 40,
+
+    this.section6Timeline.fromTo('#logoText', {
+
+      autoAlpha: 0
     }, {
-      yPercent: 0,
-      filter: 'blur(0px)',
+
       autoAlpha: 1
-    }, '<+0.5');
-    this.section6Timeline.fromTo('.scroll-bg-section-text', {
-      yPercent: -250
+    }, '<+0.3');
+    this.section6Timeline.fromTo('#logoText', {
+
+      filter: 'blur(10px)',
     }, {
-      yPercent: -700,
-    }, '>+0.6');
+
+      filter: 'blur(0px)',
+
+    }, '<+0.01');
+    this.section6Timeline.fromTo('.scroll-bg-section-text', {
+      yPercent: -153,
+      opacity: 1
+    }, {
+      yPercent: -350,
+      opacity: 0.2,
+      duration: 1
+    }, '>+0.8');
 
 
 
-    for (let x = 1; x < 8; x++) {
-      this.section6Timeline.fromTo(`.scroll-bg-section${x}`, {
-        autoAlpha: 0
-      }, {
-        autoAlpha: 1,
-        onStart: () => {
-          this.DivisionId = x++;
-        }
-      }, '>-0.1');
-      this.section6Timeline.fromTo(`.scroll-bg-section-text${x}`, {
-        yPercent: 0
-      }, {
-        yPercent: -250,
-      }, '<');
-      gsap.set(`.scroll-bg-section${x} #logoText${x}`, {
-        filter: 'blur(10px)',
-        autoAlpha: 0,
-        yPercent: 40,
-      })
-      this.section6Timeline.fromTo(`.scroll-bg-section${x} #logoText${x}`, {
-        filter: 'blur(10px)',
-        autoAlpha: 0,
-        yPercent: 40,
-      }, {
-        yPercent: 0,
-        filter: 'blur(0px)',
-        autoAlpha: 1
-      }, '<+0.5');
-      this.section6Timeline.fromTo(`.scroll-bg-section-text${x}`, {
-        yPercent: -250
-      }, {
-        yPercent: -700,
-      }, '>+0.6');
+    this.section6Timeline.fromTo('.scroll-bg-section1', {
+      autoAlpha: 0
+    }, {
+      autoAlpha: 1,
+      duration: 1
+    }, '>-0.67');
+    this.section6Timeline.fromTo('.scroll-bg-section-text1', {
+      yPercent: 0
+    }, {
+      yPercent: -180,
+    }, '<');
 
-      // if (x == 7) {
-      //   // for (let i = 1; i < 8; i++) {
-      //   //   this.section6Timeline.fromTo(`scroll-bg-section${i}`, {
-      //   //     zIndex: -1
-      //   //   }, {
-      //   //     zIndex: -2
-      //   //   })
-      //   // }
-      //   this.section6Timeline.fromTo(`.scroll-bg-section${x}`, {
-      //     opacity: 1
-      //   }, {
-      //     backgroundColor: 'white',
-      //     // autoAlpha: 0
-      //     zIndex: 1,
-      //     opacity: 0
-      //   }, '>+0.6');
+    this.section6Timeline.fromTo('#logoText1', {
 
-      //   // this.section6Timeline.fromTo(`.scroll-bg-section${x}`,{
+      autoAlpha: 0
+    }, {
 
-      //   // },{})
-      // }
-    }
+      autoAlpha: 1
+    }, '<+0.3');
+    this.section6Timeline.fromTo('#logoText1', {
+
+      filter: 'blur(10px)',
+    }, {
+
+      filter: 'blur(0px)',
+
+    }, '<+0.01');
+    this.section6Timeline.fromTo('.scroll-bg-section-text1', {
+      yPercent: -180,
+      opacity: 1
+    }, {
+      yPercent: -350,
+      opacity: 0.2,
+      duration: 1
+    }, '>+0.8');
+
+
+    this.section6Timeline.fromTo('.scroll-bg-section2', {
+      autoAlpha: 0
+    }, {
+      autoAlpha: 1,
+      duration: 1
+    }, '>-0.67');
+    this.section6Timeline.fromTo('.scroll-bg-section-text2', {
+      yPercent: 0
+    }, {
+      yPercent: -180,
+    }, '<');
+
+    this.section6Timeline.fromTo('#logoText2', {
+
+      autoAlpha: 0
+    }, {
+
+      autoAlpha: 1
+    }, '<+0.3');
+    this.section6Timeline.fromTo('#logoText2', {
+
+      filter: 'blur(10px)',
+    }, {
+
+      filter: 'blur(0px)',
+
+    }, '<+0.01');
+    this.section6Timeline.fromTo('.scroll-bg-section-text2', {
+      yPercent: -180,
+      opacity: 1
+    }, {
+      yPercent: -350,
+      opacity: 0.2,
+      duration: 1
+    }, '>+0.8');
+
+
+    this.section6Timeline.fromTo(`.scroll-bg-section3`, {
+      autoAlpha: 0
+    }, {
+      autoAlpha: 1,
+      duration: 1
+    }, '>-0.67');
+    this.section6Timeline.fromTo(`.scroll-bg-section-text3`, {
+      yPercent: 0
+    }, {
+      yPercent: -165,
+    }, '<');
+
+    this.section6Timeline.fromTo(`#logoText3`, {
+
+      autoAlpha: 0
+    }, {
+
+      autoAlpha: 1
+    }, '<+0.3');
+    this.section6Timeline.fromTo(`#logoText3`, {
+
+      filter: 'blur(10px)',
+    }, {
+
+      filter: 'blur(0px)',
+
+    }, '<+0.01');
+    this.section6Timeline.fromTo(`.scroll-bg-section-text3`, {
+      yPercent: -165,
+      opacity: 1
+    }, {
+      yPercent: -350,
+      opacity: 0.2,
+      duration: 1
+    }, '>+0.8');
+
+
+    this.section6Timeline.fromTo(`.scroll-bg-section4`, {
+      autoAlpha: 0
+    }, {
+      autoAlpha: 1,
+      duration: 1
+    }, '>-0.67');
+    this.section6Timeline.fromTo(`.scroll-bg-section-text4`, {
+      yPercent: 0
+    }, {
+      yPercent: -165,
+    }, '<');
+
+    this.section6Timeline.fromTo(`#logoText4`, {
+
+      autoAlpha: 0
+    }, {
+
+      autoAlpha: 1
+    }, '<+0.3');
+    this.section6Timeline.fromTo(`#logoText4`, {
+
+      filter: 'blur(10px)',
+    }, {
+
+      filter: 'blur(0px)',
+
+    }, '<+0.01');
+    this.section6Timeline.fromTo(`.scroll-bg-section-text4`, {
+      yPercent: -180,
+      opacity: 1
+    }, {
+      yPercent: -350,
+      opacity: 0.2,
+      duration: 1
+    }, '>+0.8');
+
+
+    this.section6Timeline.fromTo(`.scroll-bg-section5`, {
+      autoAlpha: 0
+    }, {
+      autoAlpha: 1,
+      duration: 1
+    }, '>-0.67');
+    this.section6Timeline.fromTo(`.scroll-bg-section-text5`, {
+      yPercent: 0
+    }, {
+      yPercent: -155,
+    }, '<');
+
+    this.section6Timeline.fromTo(`#logoText5`, {
+
+      autoAlpha: 0
+    }, {
+
+      autoAlpha: 1
+    }, '<+0.3');
+    this.section6Timeline.fromTo(`#logoText5`, {
+
+      filter: 'blur(10px)',
+    }, {
+
+      filter: 'blur(0px)',
+
+    }, '<+0.01');
+    this.section6Timeline.fromTo(`.scroll-bg-section-text5`, {
+      yPercent: -155,
+      opacity: 1
+    }, {
+      yPercent: -350,
+      opacity: 0.2,
+      duration: 1
+    }, '>+0.8');
+
+
+    this.section6Timeline.fromTo(`.scroll-bg-section6`, {
+      autoAlpha: 0
+    }, {
+      autoAlpha: 1,
+      duration: 1
+    }, '>-0.67');
+    this.section6Timeline.fromTo(`.scroll-bg-section-text6`, {
+      yPercent: 0
+    }, {
+      yPercent: -155,
+    }, '<');
+
+    this.section6Timeline.fromTo(`#logoText6`, {
+
+      autoAlpha: 0
+    }, {
+
+      autoAlpha: 1
+    }, '<+0.3');
+    this.section6Timeline.fromTo(`#logoText6`, {
+
+      filter: 'blur(10px)',
+    }, {
+
+      filter: 'blur(0px)',
+
+    }, '<+0.01');
+    this.section6Timeline.fromTo(`.scroll-bg-section-text6`, {
+      yPercent: -155,
+      opacity: 1
+    }, {
+      yPercent: -350,
+      opacity: 0.2,
+      duration: 1
+    }, '>+0.8');
+
+
+
+    this.section6Timeline.fromTo(`.scroll-bg-section7`, {
+      autoAlpha: 0
+    }, {
+      autoAlpha: 1,
+      duration: 1
+    }, '>-0.67');
+    this.section6Timeline.fromTo(`.scroll-bg-section-text7`, {
+      yPercent: 0
+    }, {
+      yPercent: -170,
+    }, '<');
+
+    this.section6Timeline.fromTo(`#logoText7`, {
+
+      autoAlpha: 0
+    }, {
+
+      autoAlpha: 1
+    }, '<+0.3');
+    this.section6Timeline.fromTo(`#logoText7`, {
+
+      filter: 'blur(10px)',
+    }, {
+
+      filter: 'blur(0px)',
+
+    }, '<+0.01');
+    this.section6Timeline.fromTo(`.scroll-bg-section-text7`, {
+      yPercent: -170,
+      opacity: 1
+    }, {
+      yPercent: -350,
+      opacity: 0.2,
+      duration: 1
+    }, '>+0.8');
+    // for (let x = ; x < 8; x++) {
+    //   this.section6Timeline.fromTo(`.scroll-bg-section4`, {
+    //     autoAlpha: 0
+    //   }, {
+    //     autoAlpha: 1,
+    //     onStart: () => {
+    //       this.DivisionId = x++;
+    //     }
+    //   }, '>-0.1');
+    //   this.section6Timeline.fromTo(`.scroll-bg-section-text5`, {
+    //     yPercent: 0
+    //   }, {
+    //     yPercent: -250,
+    //   }, '<');
+    //   gsap.set(`.scroll-bg-section${x} #logoText${x}`, {
+    //     filter: 'blur(10px)',
+    //     autoAlpha: 0,
+    //     yPercent: 40,
+    //   })
+    //   this.section6Timeline.fromTo(`.scroll-bg-section${x} #logoText${x}`, {
+    //     filter: 'blur(10px)',
+    //     autoAlpha: 0,
+    //     yPercent: 40,
+    //   }, {
+    //     yPercent: 0,
+    //     filter: 'blur(0px)',
+    //     autoAlpha: 1
+    //   }, '<+0.5');
+    //   this.section6Timeline.fromTo(`.scroll-bg-section-text${x}`, {
+    //     yPercent: -250
+    //   }, {
+    //     yPercent: -700,
+    //   }, '>+0.6');
+
+    //   // if (x == 7) {
+    //   //   // for (let i = 1; i < 8; i++) {
+    //   //   //   this.section6Timeline.fromTo(`scroll-bg-section${i}`, {
+    //   //   //     zIndex: -1
+    //   //   //   }, {
+    //   //   //     zIndex: -2
+    //   //   //   })
+    //   //   // }
+    //   //   this.section6Timeline.fromTo(`.scroll-bg-section${x}`, {
+    //   //     opacity: 1
+    //   //   }, {
+    //   //     backgroundColor: 'white',
+    //   //     // autoAlpha: 0
+    //   //     zIndex: 1,
+    //   //     opacity: 0
+    //   //   }, '>+0.6');
+
+    //   //   // this.section6Timeline.fromTo(`.scroll-bg-section${x}`,{
+
+    //   //   // },{})
+    //   // }
+    // this.section6Timeline.fromTo(`.scroll-bg-section${x}`, {
+    //   autoAlpha: 0
+    // }, {
+    //   autoAlpha: 1,
+
+    // }, '>-0.67');
+    // this.section6Timeline.fromTo(`.scroll-bg-section-text${x}`, {
+    //   yPercent: 0
+    // }, {
+    //   yPercent: -165,
+    // }, '<');
+
+    // this.section6Timeline.fromTo(`#logoText${x}`, {
+
+    //   autoAlpha: 0
+    // }, {
+
+    //   autoAlpha: 1
+    // }, '<+0.3');
+    // this.section6Timeline.fromTo(`#logoText${x}`, {
+
+    //   filter: 'blur(10px)',
+    // }, {
+
+    //   filter: 'blur(0px)',
+
+    // }, '<+0.01');
+    // this.section6Timeline.fromTo(`.scroll-bg-section-text${x}`, {
+    //   yPercent: -180,
+    //   opacity: 1
+    // }, {
+    //   yPercent: -350,
+    //   opacity: 0.2,
+    //   duration: 1
+    // }, '>+0.8');
+    // }
   }
   private handleClick = (event: Event) => {
     window.open('/play', '_blank');
@@ -304,6 +621,7 @@ export class Section6Component {
   enableClickEvent(Id: number) {
     document.body.addEventListener('click', this.handleClick);
     console.log(Id);
+    console.log("clicked");
 
   }
 

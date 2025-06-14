@@ -309,7 +309,7 @@ export class Section4Component {
         id: 'section4Trigger',
         trigger: '#section4',
         start: 'top top',
-        end: '+=6000',
+        end: '+=4000',
         scrub: true,
         pin: true,
         // markers: true,
@@ -322,8 +322,9 @@ export class Section4Component {
       trigger: this.readButtonTrigger.nativeElement,
       // start: '650% 50%',
       // end: '725% 80%',
-      start: '650% 50%',
-      end: '785% 80%',
+      start: '464% top',
+      end: '550% 80%',
+      // pin: true,
       onEnter: () => this.enableClickEvent(),
       onLeave: () => this.disableClickEvent(),
       onEnterBack: () => this.enableClickEvent(),
@@ -334,29 +335,29 @@ export class Section4Component {
     this.section4Timeline.fromTo(
       '#section4Text',
       { opacity: 0, yPercent: 700, filter: 'blur(20px)', visibility: 'hidden' },
-      { opacity: 1, yPercent: 0, filter: 'blur(0px)', visibility: 'visible', duration: 1, ease: 'power2.inOut' }
+      { opacity: 1, yPercent: 0, filter: 'blur(0px)', visibility: 'visible', duration: 0.7, ease: 'power2.inOut', onStart: () => { this.videoid = 0 } }
     );
 
     // 3. First circle animation (100% to 65%)
-    this.section4Timeline.fromTo(
-      '#circle',
-      { drawSVG: '100% 100%' },
-      { drawSVG: '65% 100%', duration: 1 },
-    );
+    // this.section4Timeline.fromTo(
+    //   '#circle',
+    //   { drawSVG: '100% 100%' },
+    //   { drawSVG: '65% 100%', duration: 1, onStart: () => { this.videoid = 0 } },
+    // );
 
     // 4. section4Text2 comes from down
     this.section4Timeline.fromTo(
       '#section4Text2',
       { opacity: 0, yPercent: 700, filter: 'blur(20px)', visibility: 'hidden' },
-      { opacity: 1, yPercent: 0, filter: 'blur(0px)', visibility: 'visible', duration: 1, ease: 'power2.inOut' }
+      { opacity: 1, yPercent: 0, filter: 'blur(0px)', visibility: 'visible', duration: 0.7, ease: 'power2.inOut' }
     );
 
     // 5. Circle moves from 65% to 30%
-    this.section4Timeline.fromTo(
-      '#circle',
-      { drawSVG: '65% 100%' },
-      { drawSVG: '30% 100%', duration: 1 }
-    );
+    // this.section4Timeline.fromTo(
+    //   '#circle',
+    //   { drawSVG: '65% 100%' },
+    //   { drawSVG: '30% 100%', duration: 1 }
+    // );
 
     // 6. section4Text goes up
     this.section4Timeline.fromTo(
@@ -369,20 +370,20 @@ export class Section4Component {
     this.section4Timeline.fromTo(
       '#section4Text2',
       { opacity: 1, yPercent: 0, filter: 'blur(0px)' },
-      { opacity: 0, yPercent: -300, filter: 'blur(20px)', ease: 'power2.inOut', duration: 1 }
+      { opacity: 0, yPercent: -300, filter: 'blur(20px)', ease: 'power2.inOut', duration: 0.5 }
     );
 
 
-    this.section4Timeline
-      .add(() => {
-        this.videoid = 0
-      })
-      .fromTo(
-        '#circle',
-        { drawSVG: '30% 100%' },
-        { drawSVG: '0% 100%', duration: 1 },
-        '<'
-      );
+    // this.section4Timeline
+    //   .add(() => {
+    //     this.videoid = 0
+    //   })
+    //   .fromTo(
+    //     '#circle',
+    //     { drawSVG: '30% 100%' },
+    //     { drawSVG: '0% 100%', duration: 1 },
+    //     '<'
+    //   );
 
 
     // 8. Circle goes from 30% to 0%
@@ -405,12 +406,12 @@ export class Section4Component {
     // );
 
     // 10. Circle scale animation
-    this.section4Timeline.fromTo(
-      '#circle',
-      { attr: { r: 230 } },
-      { attr: { r: 260, cy: 255 }, duration: 1 }
-    ).add('circleText');;
-
+    // this.section4Timeline.fromTo(
+    //   '#circle',
+    //   { attr: { r: 230 } },
+    //   { attr: { r: 260, cy: 255 }, duration: 1 }
+    // ).add('circleText');;
+    this.section4Timeline.add('circleText');;
     // 11. Text sequence
     this.animateTextSequence(this.section4Timeline, 'circleText');
   }
@@ -427,10 +428,10 @@ export class Section4Component {
           y: 0,
           scale: 1,
           ease: 'back.out(1.7)',
-          duration: 0.6,
+          duration: 0.2,
           transformPerspective: 1000,
         },
-        `${startLabel}+=${i * 0.09}` // start after the label
+        `${startLabel}+=${i * 0.02}` // start after the label
       );
     });
 
@@ -448,7 +449,7 @@ export class Section4Component {
         split.chars,
         { opacity: 0 },
         { opacity: 1, duration: 0, stagger: 0.01 },
-        `${startLabel}+=${(elements2.length * 0.10)}`
+        `${startLabel}+=${(elements2.length * 0.04)}`
       );
     });
   }
