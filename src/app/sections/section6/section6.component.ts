@@ -61,8 +61,8 @@ export class Section6Component {
       trigger: '.scroll-bg-section',
       // start: '300% 50%',
       // end: '400% 20%',
-      start: '800% 50%',
-      end: '8000% 20%',
+      start: '250% 50%',
+      end: '1230% 20%',
       onEnter: () => {
         this.enableClickEvent(this.DivisionId);
 

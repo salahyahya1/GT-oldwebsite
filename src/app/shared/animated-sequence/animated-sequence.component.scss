@@ -149,3 +149,7 @@
 //         opacity: 1;
 //     }
 // }
+.sprite-frame {
+    will-change: background-position;
+    background-repeat: no-repeat;
+}

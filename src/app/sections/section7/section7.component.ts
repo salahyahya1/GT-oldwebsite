@@ -24,7 +24,9 @@ export class Section7Component {
   currentImageUrl2: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
   currentImageUrl3: string = '/website materials/products images/use this/ezgif-24f1a35741a66b.png';
   currentImageUrl4: string = '/website materials/products images/use this/Nested-Sequence.png';
-  currentImageUrl5: string = '/website materials/products images/use this/ezgif-275d36edaea1f0.png';
+  // currentImageUrl5: string = '/website materials/products images/use this/ezgif-275d36edaea1f0.png';
+  // currentImageUrl5: string = '/website materials/products images/use this/spritesheet-sare3sar2-01.png';
+  currentImageUrl5: string = '/website materials/products images/use this/ss/spritesheet-sare4.png';
 
   currentImageUrl6: string = '/website materials/products images/use this/Nested-Sequence-04-ezgif.com-gif-to-sprite-converter-01-02.png';
   // currentImageUrl: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';

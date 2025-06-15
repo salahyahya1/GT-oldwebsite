@@ -166,35 +166,52 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
   //     container.appendChild(frame);
   //   }
   // }
-  setupFrames() {
-    const container = this.imageContainer?.nativeElement;
-    if (!container) {
-      console.warn('imageContainer is null');
-      return;
-    }
+  // setupFrames() {
+  //   const container = this.imageContainer?.nativeElement;
+  //   if (!container) {
+  //     console.warn('imageContainer is null');
+  //     return;
+  //   }
 
+  //   container.innerHTML = '';
+
+  //   for (let i = 1; i <= this.totalFrames; i++) {
+  //     const frame = this.renderer.createElement('div');
+  //     this.renderer.addClass(frame, 'frame');
+  //     const frameId = `frame-${i}-comp-${this.componentId}`;
+  //     frame.id = frameId;
+
+  //     const index = i - 1;
+  //     const row = Math.floor(index / this.framesPerRow);
+  //     const col = index % this.framesPerRow;
+
+  //     const posX = -col * this.frameWidth;
+  //     const posY = -row * this.frameHeight;
+
+  //     this.renderer.setStyle(frame, 'background-image', `url('${this.imageUrl}')`);
+  //     this.renderer.setStyle(frame, 'background-size', `${this.spriteWidth}px ${this.spriteHeight}px`);
+  //     this.renderer.setStyle(frame, 'background-position', `${posX}px ${posY}px`);
+
+  //     container.appendChild(frame);
+  //   }
+  // }
+  setupFrames() {
+    const container = this.imageContainer.nativeElement;
     container.innerHTML = '';
 
-    for (let i = 1; i <= this.totalFrames; i++) {
-      const frame = this.renderer.createElement('div');
-      this.renderer.addClass(frame, 'frame');
-      const frameId = `frame-${i}-comp-${this.componentId}`;
-      frame.id = frameId;
+    const frame = this.renderer.createElement('div');
+    this.renderer.addClass(frame, 'sprite-frame');
 
-      const index = i - 1;
-      const row = Math.floor(index / this.framesPerRow);
-      const col = index % this.framesPerRow;
+    this.renderer.setStyle(frame, 'width', `${this.frameWidth}px`);
+    this.renderer.setStyle(frame, 'height', `${this.frameHeight}px`);
+    this.renderer.setStyle(frame, 'background-image', `url('${this.imageUrl}')`);
+    this.renderer.setStyle(frame, 'background-size', `${this.spriteWidth}px ${this.spriteHeight}px`);
 
-      const posX = -col * this.frameWidth;
-      const posY = -row * this.frameHeight;
-
-      this.renderer.setStyle(frame, 'background-image', `url('${this.imageUrl}')`);
-      this.renderer.setStyle(frame, 'background-size', `${this.spriteWidth}px ${this.spriteHeight}px`);
-      this.renderer.setStyle(frame, 'background-position', `${posX}px ${posY}px`);
-
-      container.appendChild(frame);
-    }
+    this.renderer.appendChild(container, frame);
   }
+
+
+
 
   setupScrollAnimation() {
     const container = this.imageContainer.nativeElement;
@@ -221,18 +238,32 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
 
   //   frame.classList.add('active');
   // }
-  showFrame(frameNumber: number) {
-    frameNumber = Math.max(1, Math.min(frameNumber, this.totalFrames));
-    const container = this.imageContainer?.nativeElement;
-    const frames = container.querySelectorAll('.frame');
-    frames.forEach((frame: HTMLElement) => frame.classList.remove('active'));
+  // showFrame(frameNumber: number) {
+  //   frameNumber = Math.max(1, Math.min(frameNumber, this.totalFrames));
+  //   const container = this.imageContainer?.nativeElement;
+  //   const frames = container.querySelectorAll('.frame');
+  //   frames.forEach((frame: HTMLElement) => frame.classList.remove('active'));
 
-    const frameId = `frame-${frameNumber}-comp-${this.componentId}`;
-    const frame = container.querySelector(`#${frameId}`);
+  //   const frameId = `frame-${frameNumber}-comp-${this.componentId}`;
+  //   const frame = container.querySelector(`#${frameId}`);
+  //   if (!frame) return;
+
+  //   frame.classList.add('active');
+  // }
+  showFrame(frameNumber: number) {
+    const frame = this.imageContainer.nativeElement.querySelector('.sprite-frame');
     if (!frame) return;
 
-    frame.classList.add('active');
+    const index = frameNumber - 1;
+    const row = Math.floor(index / this.framesPerRow);
+    const col = index % this.framesPerRow;
+
+    const posX = -col * this.frameWidth;
+    const posY = -row * this.frameHeight;
+
+    this.renderer.setStyle(frame, 'background-position', `${posX}px ${posY}px`);
   }
+
 
   playForwardAnimation() {
     this.renderer.addClass(this.imageContainer.nativeElement.parentElement, 'visible');
@@ -247,7 +278,7 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
       currentFrame++;
 
       if (currentFrame <= this.totalFrames) {
-        setTimeout(animate, 40);
+        setTimeout(animate, 45);
       } else {
         this.showFrame(this.totalFrames);
         this.isPlayingForward = false;
