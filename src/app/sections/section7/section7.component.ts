@@ -18,7 +18,8 @@ export class Section7Component {
   public section7Timeline!: GSAPTimeline;
   show = 0;
 
-  currentImageUrl1: string = '/website materials/products images/use this/ezgif-29a6e3a1f068d0.png';
+  // currentImageUrl1: string = '/website materials/products images/use this/ezgif-29a6e3a1f068d0.png';
+  currentImageUrl1: string = '/website materials/products images/use this/funtasy last.png';
 
   currentImageUrl2: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
   currentImageUrl3: string = '/website materials/products images/use this/ezgif-24f1a35741a66b.png';

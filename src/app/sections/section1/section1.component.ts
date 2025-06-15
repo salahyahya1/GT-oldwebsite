@@ -84,19 +84,19 @@ export class Section1Component {
         }
       });
 
-      masterTL.to("#section2", {
-        // yPercent: -100,
-        opacity: 1,
-        ease: 'none',
-        duration: 0.01,
-        onStart: () => {
-          gsap.set("#section2", { zIndex: 2 });
-        }, onReverseComplete: () => {
-          gsap.set("#section2", { zIndex: 1, opacity: 0 });
-        }
+      // masterTL.to("#section2", {
+      //   // yPercent: -100,
+      //   opacity: 1,
+      //   ease: 'none',
+      //   duration: 0.01,
+      //   onStart: () => {
+      //     gsap.set("#section2", { zIndex: 2 });
+      //   }, onReverseComplete: () => {
+      //     gsap.set("#section2", { zIndex: 1, opacity: 0 });
+      //   }
 
 
-      }, 0);
+      // }, 0);
 
       gsap.registerPlugin(SplitText);
 
@@ -160,15 +160,50 @@ export class Section1Component {
                 opacity: 1,
                 duration: 0.5,
                 delay: 1.5,
-                ease: "power2.out"
+                ease: "power2.out",
               });
             }
           });
 
           function animateDotsLoop() {
+            let repeatCount = 0;
             const tl = gsap.timeline({
-              repeat: -1, repeatDelay: 0
+              repeat: -1, repeatDelay: 0,
+              onRepeat: () => {
+                repeatCount++;
+                if (repeatCount === 2) {
+                  tl.pause(); // وقف اللوب
+                  gsap.to("#section2", {
+                    // yPercent: -100,
+                    opacity: 1,
+                    ease: 'none',
+                    duration: 0.01,
+                    onStart: () => {
+                      gsap.set("#section2", { zIndex: 2 });
+                    }, onReverseComplete: () => {
+                      gsap.set("#section2", { zIndex: 1, opacity: 0 });
+                    }
+                  })
+
+                  // شغّل الستارة
+                  gsap.to(".curtain-left", {
+                    x: "-100%",
+                    duration: 0.8,
+                    ease: "power2.inOut",
+                  });
+
+                  gsap.to(".curtain-right", {
+                    x: "100%",
+                    duration: 0.8,
+                    ease: "power2.inOut",
+                  });
+
+                  // this.animateTextSequence();
+                  // this.animationService.registerTimeline(this.sectionId, masterTL);
+                }
+              }
             });
+
 
             tl.to(dots[0], { opacity: 1, duration: 0.25 })
               .to(dots[0], { opacity: 0, duration: 0.25 }, "+=0.1")
@@ -183,17 +218,17 @@ export class Section1Component {
 
 
       });
-      masterTL.to(".curtain-left", {
-        x: "-100%",
-        duration: 0.8,
-        ease: "power2.inOut",
-      }, 0.01);
+      // masterTL.to(".curtain-left", {
+      //   x: "-100%",
+      //   duration: 0.8,
+      //   ease: "power2.inOut",
+      // }, 0.01);
 
-      masterTL.to(".curtain-right", {
-        x: "100%",
-        duration: 0.8,
-        ease: "power2.inOut",
-      }, 0.01);
+      // masterTL.to(".curtain-right", {
+      //   x: "100%",
+      //   duration: 0.8,
+      //   ease: "power2.inOut",
+      // }, 0.01);
 
 
       this.animateTextSequence();

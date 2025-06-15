@@ -46,7 +46,7 @@ export class Section6Component {
         id: 'section6Trigger',
         trigger: '#section6',
         start: 'top top',
-        end: '+=10000 bottom',
+        end: '+=9000 bottom',
         // end: () => `+=${this.section6Timeline.duration() * 1000}`,
         scrub: true,
         pin: true,
@@ -175,7 +175,7 @@ export class Section6Component {
       opacity: 1,
       clipPath: "inset(0 0% 0 0)",
       ease: 'none',
-      duration: 1
+      duration: 0.8
     }, '<1');
     // this.section6Timeline.set("#section6TextSvg", { yPercent: 0 })
     this.section6Timeline.fromTo(".svg-button-wrapper,#section6Text", {
@@ -196,7 +196,7 @@ export class Section6Component {
     //   yPercent: 120
     // }, {
     //   yPercent: 0,
-    //   duration: 1
+    //   duration: 0.8
     // }, '>');
 
     ///hide logos out of screen 
@@ -259,7 +259,7 @@ export class Section6Component {
     }, {
       yPercent: -350,
       opacity: 0.2,
-      duration: 1
+      duration: 0.8
     }, '>+0.8');
 
 
@@ -268,7 +268,7 @@ export class Section6Component {
       autoAlpha: 0
     }, {
       autoAlpha: 1,
-      duration: 1
+      duration: 0.7
     }, '>-0.67');
     this.section6Timeline.fromTo('.scroll-bg-section-text1', {
       yPercent: 0
@@ -297,7 +297,7 @@ export class Section6Component {
     }, {
       yPercent: -350,
       opacity: 0.2,
-      duration: 1
+      duration: 0.8
     }, '>+0.8');
 
 
@@ -305,7 +305,7 @@ export class Section6Component {
       autoAlpha: 0
     }, {
       autoAlpha: 1,
-      duration: 1
+      duration: 0.7
     }, '>-0.67');
     this.section6Timeline.fromTo('.scroll-bg-section-text2', {
       yPercent: 0
@@ -334,7 +334,7 @@ export class Section6Component {
     }, {
       yPercent: -350,
       opacity: 0.2,
-      duration: 1
+      duration: 0.8
     }, '>+0.8');
 
 
@@ -342,7 +342,7 @@ export class Section6Component {
       autoAlpha: 0
     }, {
       autoAlpha: 1,
-      duration: 1
+      duration: 0.7
     }, '>-0.67');
     this.section6Timeline.fromTo(`.scroll-bg-section-text3`, {
       yPercent: 0
@@ -371,7 +371,7 @@ export class Section6Component {
     }, {
       yPercent: -350,
       opacity: 0.2,
-      duration: 1
+      duration: 0.8
     }, '>+0.8');
 
 
@@ -379,7 +379,7 @@ export class Section6Component {
       autoAlpha: 0
     }, {
       autoAlpha: 1,
-      duration: 1
+      duration: 0.7
     }, '>-0.67');
     this.section6Timeline.fromTo(`.scroll-bg-section-text4`, {
       yPercent: 0
@@ -408,7 +408,7 @@ export class Section6Component {
     }, {
       yPercent: -350,
       opacity: 0.2,
-      duration: 1
+      duration: 0.8
     }, '>+0.8');
 
 
@@ -416,7 +416,7 @@ export class Section6Component {
       autoAlpha: 0
     }, {
       autoAlpha: 1,
-      duration: 1
+      duration: 0.7
     }, '>-0.67');
     this.section6Timeline.fromTo(`.scroll-bg-section-text5`, {
       yPercent: 0
@@ -445,7 +445,7 @@ export class Section6Component {
     }, {
       yPercent: -350,
       opacity: 0.2,
-      duration: 1
+      duration: 0.8
     }, '>+0.8');
 
 
@@ -453,7 +453,7 @@ export class Section6Component {
       autoAlpha: 0
     }, {
       autoAlpha: 1,
-      duration: 1
+      duration: 0.7
     }, '>-0.67');
     this.section6Timeline.fromTo(`.scroll-bg-section-text6`, {
       yPercent: 0
@@ -482,7 +482,7 @@ export class Section6Component {
     }, {
       yPercent: -350,
       opacity: 0.2,
-      duration: 1
+      duration: 0.8
     }, '>+0.8');
 
 
@@ -491,7 +491,7 @@ export class Section6Component {
       autoAlpha: 0
     }, {
       autoAlpha: 1,
-      duration: 1
+      duration: 0.7
     }, '>-0.67');
     this.section6Timeline.fromTo(`.scroll-bg-section-text7`, {
       yPercent: 0
@@ -520,7 +520,7 @@ export class Section6Component {
     }, {
       yPercent: -350,
       opacity: 0.2,
-      duration: 1
+      duration: 0.8
     }, '>+0.8');
     // for (let x = ; x < 8; x++) {
     //   this.section6Timeline.fromTo(`.scroll-bg-section4`, {
@@ -610,7 +610,7 @@ export class Section6Component {
     // }, {
     //   yPercent: -350,
     //   opacity: 0.2,
-    //   duration: 1
+    //   duration: 0.8
     // }, '>+0.8');
     // }
   }
