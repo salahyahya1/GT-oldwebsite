@@ -16,8 +16,6 @@ import { PlayComponent } from './pages/play/play.component';
 import { VideoContainerComponent } from './video-container/video-container.component';
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
-
-
 @Component({
   selector: 'app-root',
   imports: [RouterModule, VideoContainerComponent, PlayComponent, Section1Component, Section3Component, Section4Component, Section5Component, Section6Component, Section7Component, Section8Component, CommonModule],
@@ -51,6 +49,7 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   title = 'GrandTechnology';
   ngAfterViewInit(): void {
+
     ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
       content: "#smooth-content",

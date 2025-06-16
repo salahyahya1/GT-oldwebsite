@@ -41,7 +41,7 @@ export class Section7Component {
   @ViewChild('myIcon', { static: true }) myIcon!: ElementRef<SVGElement>;
 
   ngAfterViewInit(): void {
-    const [animated1, animated2, animated3, animated4, animated5, animated6] = this.animatedSequences.toArray();
+    const [animated1, animated2, animated3, animated4, animated5] = this.animatedSequences.toArray();
     gsap.registerPlugin(ScrollTrigger);
     this.section7Timeline = gsap.timeline({
       id: 'section7TL',
@@ -189,14 +189,14 @@ export class Section7Component {
       },
     }, '>');
     // }, '>-0.5');
-    this.section7Timeline.fromTo("#TextLogoContainer", {
-      yPercent: -10,
+    this.section7Timeline.fromTo("#productLogo", {
+      yPercent: -20,
       filter: 'blur(5px)',
       autoAlpha: 0
     }, {
       autoAlpha: 1,
       filter: 'blur(0px)',
-      yPercent: 50,
+      yPercent: -10,
       ease: 'none',
       duration: 0.8,
       onComplete: () => {
@@ -205,6 +205,53 @@ export class Section7Component {
       }
 
     }, '>+0.1');
+
+    // const spanOrder = ['text-3', 'text-4', 'text-2', 'text-5', 'text-1', 'text-6'];
+
+    // this.section7Timeline.fromTo("#productText", {
+    //   autoAlpha: 0
+    // }, {
+    //   autoAlpha: 1,
+    //   duration: 0.3,
+    //   ease: 'none'
+    // }, '>-0.1');
+
+    // // animate in desired order
+    // spanOrder.forEach((className, index) => {
+    //   const span = document.querySelector(`#productText .${className}`);
+    //   const isSpecial = className === 'text-3' || className === 'text-4';
+
+    //   if (span) {
+    //     this.section7Timeline.fromTo(span,
+    //       {
+    //         opacity: isSpecial ? 0.1 : 0
+    //       },
+    //       {
+    //         opacity: 1,
+    //         duration: 0.1,
+    //         ease: 'power1.out'
+    //       },
+    //       // `+=${index * 0.05}` // delay for center-to-outer effect
+    //     );
+    //   }
+    // });
+
+    this.section7Timeline.fromTo("#productText", {
+      // yPercent: -10,
+      // filter: 'blur(5px)',
+      autoAlpha: 0
+    }, {
+      autoAlpha: 1,
+      // filter: 'blur(0px)',
+      // yPercent: 50,
+      ease: 'none',
+      duration: 0.8,
+      onComplete: () => {
+      }, onReverseComplete: () => {
+        animated1.playReverseAnimation()
+      }
+
+    }, '>-0.1');
 
 
     this.section7Timeline.fromTo("#TextLogoContainer", {
@@ -234,12 +281,23 @@ export class Section7Component {
       onComplete: () => {
         animated1.hideproduct()
         animated1.playReverseAnimation()
+
+        gsap.fromTo("p .text-3,p .text-3", {
+          opacity: 0.1
+        }, {
+          opacity: 1
+        })
+        gsap.fromTo(".text-1,.text-2,.text-3,.text-5,.text-6", {
+          opacity: 0.1
+        }, {
+          opacity: 1
+        })
       }
       , onReverseComplete: () => {
         animated1.showproduct()
         animated1.playForwardAnimation()
       }
-    }, '>0.05');
+    }, '>0.2');
     // }, '>+0.7');
 
     // this.section7Timeline.call(() => {
