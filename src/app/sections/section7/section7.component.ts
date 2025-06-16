@@ -18,21 +18,21 @@ export class Section7Component {
   public section7Timeline!: GSAPTimeline;
   show = 0;
 
-  // currentImageUrl1: string = '/website materials/products images/use this/ezgif-29a6e3a1f068d0.png';
-  currentImageUrl1: string = '/website materials/products images/use this/funtasy last.png';
+  // currentImageUrl1: string = '/website materials/products images/ezgif-29a6e3a1f068d0.png';
+  currentImageUrl1: string = '/website materials/products images/funtasy last.png';
 
-  currentImageUrl2: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
-  currentImageUrl3: string = '/website materials/products images/use this/ezgif-24f1a35741a66b.png';
-  currentImageUrl4: string = '/website materials/products images/use this/Nested-Sequence.png';
-  // currentImageUrl5: string = '/website materials/products images/use this/ezgif-275d36edaea1f0.png';
-  // currentImageUrl5: string = '/website materials/products images/use this/spritesheet-sare3sar2-01.png';
-  currentImageUrl5: string = '/website materials/products images/use this/ss/spritesheet-sare4.png';
+  currentImageUrl2: string = '/website materials/products images/ezgif-2d2d592b3c242f.png';
+  currentImageUrl3: string = '/website materials/products images/ezgif-24f1a35741a66b.png';
+  currentImageUrl4: string = '/website materials/products images/Nested-Sequence.png';
+  // currentImageUrl5: string = '/website materials/products images/ezgif-275d36edaea1f0.png';
+  // currentImageUrl5: string = '/website materials/products images/spritesheet-sare3sar2-01.png';
+  currentImageUrl5: string = '/website materials/products images/spritesheet-sare4.png';
 
-  currentImageUrl6: string = '/website materials/products images/use this/Nested-Sequence-04-ezgif.com-gif-to-sprite-converter-01-02.png';
-  // currentImageUrl: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
-  // currentImageUrl1: string = '/website materials/products images/use this/ezgif-24f1a35741a66b.png';
-  // currentImageUrl2: string = '/website materials/products images/use this/ezgif-29a6e3a1f068d0.png';
-  // currentImageUrl3: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
+  currentImageUrl6: string = '/website materials/products images/Nested-Sequence-04-ezgif.com-gif-to-sprite-converter-01-02.png';
+  // currentImageUrl: string = '/website materials/products images/ezgif-2d2d592b3c242f.png';
+  // currentImageUrl1: string = '/website materials/products images/ezgif-24f1a35741a66b.png';
+  // currentImageUrl2: string = '/website materials/products images/ezgif-29a6e3a1f068d0.png';
+  // currentImageUrl3: string = '/website materials/products images/ezgif-2d2d592b3c242f.png';
   // @ViewChild(AnimatedSequenceComponent) animatedSequence!: AnimatedSequenceComponent;
   @ViewChildren(AnimatedSequenceComponent) animatedSequences!: QueryList<AnimatedSequenceComponent>;
 
