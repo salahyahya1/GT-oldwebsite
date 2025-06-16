@@ -85,7 +85,8 @@ export class Section7Component {
     }, {
       yPercent: 0,
       filter: 'blur(0px)',
-      ease: 'none',
+      // ease: 'none',
+      ease: 'power1.out',
       duration: buttonDuration
     });
 
@@ -95,7 +96,7 @@ export class Section7Component {
       strokeDashoffset: 500,
     }, {
       strokeDashoffset: 250,
-      ease: 'none',
+      ease: 'power1.out',
       duration: buttonDuration
     }, `<`);
 
@@ -115,7 +116,7 @@ export class Section7Component {
       strokeDashoffset: 0,
       ease: 'none',
       duration: 2
-    }, '>');
+    }, '>+0.1');
 
     this.section7Timeline.fromTo("#section7Text1", {
       opacity: 0,
@@ -181,11 +182,13 @@ export class Section7Component {
       onReverseComplete: () => {
         this.show = 0
         this.disableClickEvent();
+        animated1.hideproduct();
       },
       onComplete: () => {
         animated1.playForwardAnimation();
       },
-    }, '>-0.2');
+    }, '>');
+    // }, '>-0.5');
     this.section7Timeline.fromTo("#TextLogoContainer", {
       yPercent: -10,
       filter: 'blur(5px)',
@@ -195,12 +198,13 @@ export class Section7Component {
       filter: 'blur(0px)',
       yPercent: 50,
       ease: 'none',
-      duration: 1,
+      duration: 0.8,
       onComplete: () => {
       }, onReverseComplete: () => {
         animated1.playReverseAnimation()
       }
-    }, '<');
+
+    }, '>+0.1');
 
 
     this.section7Timeline.fromTo("#TextLogoContainer", {
@@ -213,6 +217,20 @@ export class Section7Component {
       yPercent: 150,
       ease: 'none',
       duration: 0.8,
+      // onStart: () => {
+      //   setTimeout(() => {
+      //     gsap.fromTo(".text-3,.text-4", {
+      //       opacity: 0.1
+      //     }, {
+      //       opacity: 1
+      //     })
+      //     gsap.fromTo(".text-1,.text-2,.text-3,.text-5,.text-6", {
+      //       opacity: 0.1
+      //     }, {
+      //       opacity: 1
+      //     })
+      //   }, 1);
+      // },
       onComplete: () => {
         animated1.hideproduct()
         animated1.playReverseAnimation()
@@ -221,7 +239,24 @@ export class Section7Component {
         animated1.showproduct()
         animated1.playForwardAnimation()
       }
-    }, '>+0.7');
+    }, '>0.05');
+    // }, '>+0.7');
+
+    // this.section7Timeline.call(() => {
+    //   animated2.showproduct();
+    //   animated2.playForwardAnimation();
+    // }, [], '>+0.2');
+    this.section7Timeline.fromTo("#Product2Container", {
+      backgroundColor: 'transparent'
+    }, {
+      backgroundColor: 'transparent',
+      onComplete: () => {
+        animated1.hideproduct()
+        animated2.playForwardAnimation();
+      }, onReverseComplete: () => {
+        animated2.hideproduct()
+      }
+    }, '>-0.3');
 
     this.section7Timeline.fromTo("#TextLogoContainer2", {
       yPercent: -10,
@@ -233,27 +268,25 @@ export class Section7Component {
       yPercent: 50,
       ease: 'none',
       duration: 0.8,
-      onStart: () => {
-        animated2.playForwardAnimation()
+      onComplete: () => {
       }, onReverseComplete: () => {
         animated2.playReverseAnimation()
       }
     }, '>+0.2');
 
 
+
     this.section7Timeline.fromTo("#TextLogoContainer2", {
-      backgroundColor: 'transparent',
-      autoAlpha: 1,
       yPercent: 50,
-      filter: 'blur(0px)'
+      filter: 'blur(0px)',
+      autoAlpha: 1
     }, {
-      backgroundColor: 'white',
-      autoAlpha: 0,
-      yPercent: 100,
       filter: 'blur(5px)',
+      autoAlpha: 0,
+      yPercent: 150,
+      ease: 'none',
       duration: 0.8,
-      ease: 'power2.out',
-      onStart: () => {
+      onComplete: () => {
         animated2.hideproduct()
         animated2.playReverseAnimation()
       }
@@ -261,8 +294,23 @@ export class Section7Component {
         animated2.showproduct()
         animated2.playForwardAnimation()
       }
-    }, '>+1');
+    }, '>+0.08');
 
+
+
+
+
+    this.section7Timeline.fromTo("#Product3Container", {
+      backgroundColor: 'transparent'
+    }, {
+      backgroundColor: 'transparent',
+      onComplete: () => {
+        animated2.hideproduct()
+        animated3.playForwardAnimation();
+      }, onReverseComplete: () => {
+        animated3.hideproduct()
+      }
+    }, '>-0.3');
 
     this.section7Timeline.fromTo("#TextLogoContainer3", {
       yPercent: -10,
@@ -273,28 +321,26 @@ export class Section7Component {
       filter: 'blur(0px)',
       yPercent: 50,
       ease: 'none',
-      duration: 0.6,
-      onStart: () => {
-        animated3.playForwardAnimation()
+      duration: 0.8,
+      onComplete: () => {
       }, onReverseComplete: () => {
         animated3.playReverseAnimation()
       }
-    }, '>+0.5');
+    }, '>+0.2');
+    // }, '>+0.9');
 
 
     this.section7Timeline.fromTo("#TextLogoContainer3", {
-      backgroundColor: 'transparent',
-      autoAlpha: 1,
       yPercent: 50,
-      filter: 'blur(0px)'
+      filter: 'blur(0px)',
+      autoAlpha: 1
     }, {
-      backgroundColor: 'white',
-      autoAlpha: 0,
-      yPercent: 100,
       filter: 'blur(5px)',
+      autoAlpha: 0,
+      yPercent: 150,
+      ease: 'none',
       duration: 0.8,
-      ease: 'power2.out',
-      onStart: () => {
+      onComplete: () => {
         animated3.hideproduct()
         animated3.playReverseAnimation()
       }
@@ -302,8 +348,20 @@ export class Section7Component {
         animated3.showproduct()
         animated3.playForwardAnimation()
       }
-    }, '>+1');
+    }, '>+0.08');
 
+
+    this.section7Timeline.fromTo("#Product4Container", {
+      backgroundColor: 'transparent'
+    }, {
+      backgroundColor: 'transparent',
+      onComplete: () => {
+        animated3.hideproduct()
+        animated4.playForwardAnimation();
+      }, onReverseComplete: () => {
+        animated4.hideproduct()
+      }
+    }, '>-0.3');
 
     this.section7Timeline.fromTo("#TextLogoContainer4", {
       yPercent: -10,
@@ -315,27 +373,25 @@ export class Section7Component {
       yPercent: 50,
       ease: 'none',
       duration: 0.8,
-      onStart: () => {
-        animated4.playForwardAnimation()
+      onComplete: () => {
       }, onReverseComplete: () => {
         animated4.playReverseAnimation()
       }
     }, '>+0.2');
 
 
+
     this.section7Timeline.fromTo("#TextLogoContainer4", {
-      backgroundColor: 'transparent',
-      autoAlpha: 1,
       yPercent: 50,
-      filter: 'blur(0px)'
+      filter: 'blur(0px)',
+      autoAlpha: 1
     }, {
-      backgroundColor: 'white',
-      autoAlpha: 0,
-      yPercent: 100,
       filter: 'blur(5px)',
+      autoAlpha: 0,
+      yPercent: 150,
+      ease: 'none',
       duration: 0.8,
-      ease: 'power2.out',
-      onStart: () => {
+      onComplete: () => {
         animated4.hideproduct()
         animated4.playReverseAnimation()
       }
@@ -343,10 +399,20 @@ export class Section7Component {
         animated4.showproduct()
         animated4.playForwardAnimation()
       }
-    }, '>+1');
+    }, '>+0.08');
 
 
-
+    this.section7Timeline.fromTo("#Product5Container", {
+      backgroundColor: 'transparent'
+    }, {
+      backgroundColor: 'transparent',
+      onComplete: () => {
+        animated4.hideproduct()
+        animated5.playForwardAnimation();
+      }, onReverseComplete: () => {
+        animated5.hideproduct()
+      }
+    }, '>-0.3');
 
     this.section7Timeline.fromTo("#TextLogoContainer5", {
       yPercent: -10,
@@ -358,27 +424,25 @@ export class Section7Component {
       yPercent: 50,
       ease: 'none',
       duration: 0.8,
-      onStart: () => {
-        animated5.playForwardAnimation()
+      onComplete: () => {
       }, onReverseComplete: () => {
         animated5.playReverseAnimation()
       }
     }, '>+0.2');
 
 
+
     this.section7Timeline.fromTo("#TextLogoContainer5", {
-      backgroundColor: 'transparent',
-      autoAlpha: 1,
       yPercent: 50,
-      filter: 'blur(0px)'
+      filter: 'blur(0px)',
+      autoAlpha: 1
     }, {
-      backgroundColor: 'white',
-      autoAlpha: 0,
-      yPercent: 100,
       filter: 'blur(5px)',
+      autoAlpha: 0,
+      yPercent: 150,
+      ease: 'none',
       duration: 0.8,
-      ease: 'power2.out',
-      onStart: () => {
+      onComplete: () => {
         animated5.hideproduct()
         animated5.playReverseAnimation()
       }
@@ -386,7 +450,171 @@ export class Section7Component {
         animated5.showproduct()
         animated5.playForwardAnimation()
       }
-    }, '>+1');
+    }, '>+0.08');
+    // this.section7Timeline.fromTo("#TextLogoContainer2", {
+    //   yPercent: -10,
+    //   filter: 'blur(5px)',
+    //   autoAlpha: 0
+    // }, {
+    //   autoAlpha: 1,
+    //   filter: 'blur(0px)',
+    //   yPercent: 50,
+    //   ease: 'none',
+    //   duration: 0.8,
+    //   onStart: () => {
+    //     animated2.playForwardAnimation()
+    //   }, onReverseComplete: () => {
+    //     animated2.playReverseAnimation()
+    //   }
+    // }, '>+0.2');
+
+
+    // this.section7Timeline.fromTo("#TextLogoContainer2", {
+    //   backgroundColor: 'transparent',
+    //   autoAlpha: 1,
+    //   yPercent: 50,
+    //   filter: 'blur(0px)'
+    // }, {
+    //   backgroundColor: 'white',
+    //   autoAlpha: 0,
+    //   yPercent: 100,
+    //   filter: 'blur(5px)',
+    //   duration: 0.8,
+    //   ease: 'power2.out',
+    //   onStart: () => {
+    //     animated2.hideproduct()
+    //     animated2.playReverseAnimation()
+    //   }
+    //   , onReverseComplete: () => {
+    //     animated2.showproduct()
+    //     animated2.playForwardAnimation()
+    //   }
+    // }, '>+1');
+
+
+    // this.section7Timeline.fromTo("#TextLogoContainer3", {
+    //   yPercent: -10,
+    //   filter: 'blur(5px)',
+    //   autoAlpha: 0
+    // }, {
+    //   autoAlpha: 1,
+    //   filter: 'blur(0px)',
+    //   yPercent: 50,
+    //   ease: 'none',
+    //   duration: 0.6,
+    //   onStart: () => {
+    //     animated3.playForwardAnimation()
+    //   }, onReverseComplete: () => {
+    //     animated3.playReverseAnimation()
+    //   }
+    // }, '>+0.5');
+
+
+    // this.section7Timeline.fromTo("#TextLogoContainer3", {
+    //   backgroundColor: 'transparent',
+    //   autoAlpha: 1,
+    //   yPercent: 50,
+    //   filter: 'blur(0px)'
+    // }, {
+    //   backgroundColor: 'white',
+    //   autoAlpha: 0,
+    //   yPercent: 100,
+    //   filter: 'blur(5px)',
+    //   duration: 0.8,
+    //   ease: 'power2.out',
+    //   onStart: () => {
+    //     animated3.hideproduct()
+    //     animated3.playReverseAnimation()
+    //   }
+    //   , onReverseComplete: () => {
+    //     animated3.showproduct()
+    //     animated3.playForwardAnimation()
+    //   }
+    // }, '>+1');
+
+
+    // this.section7Timeline.fromTo("#TextLogoContainer4", {
+    //   yPercent: -10,
+    //   filter: 'blur(5px)',
+    //   autoAlpha: 0
+    // }, {
+    //   autoAlpha: 1,
+    //   filter: 'blur(0px)',
+    //   yPercent: 50,
+    //   ease: 'none',
+    //   duration: 0.8,
+    //   onStart: () => {
+    //     animated4.playForwardAnimation()
+    //   }, onReverseComplete: () => {
+    //     animated4.playReverseAnimation()
+    //   }
+    // }, '>+0.2');
+
+
+    // this.section7Timeline.fromTo("#TextLogoContainer4", {
+    //   backgroundColor: 'transparent',
+    //   autoAlpha: 1,
+    //   yPercent: 50,
+    //   filter: 'blur(0px)'
+    // }, {
+    //   backgroundColor: 'white',
+    //   autoAlpha: 0,
+    //   yPercent: 100,
+    //   filter: 'blur(5px)',
+    //   duration: 0.8,
+    //   ease: 'power2.out',
+    //   onStart: () => {
+    //     animated4.hideproduct()
+    //     animated4.playReverseAnimation()
+    //   }
+    //   , onReverseComplete: () => {
+    //     animated4.showproduct()
+    //     animated4.playForwardAnimation()
+    //   }
+    // }, '>+1');
+
+
+
+
+    // this.section7Timeline.fromTo("#TextLogoContainer5", {
+    //   yPercent: -10,
+    //   filter: 'blur(5px)',
+    //   autoAlpha: 0
+    // }, {
+    //   autoAlpha: 1,
+    //   filter: 'blur(0px)',
+    //   yPercent: 50,
+    //   ease: 'none',
+    //   duration: 0.8,
+    //   onStart: () => {
+    //     animated5.playForwardAnimation()
+    //   }, onReverseComplete: () => {
+    //     animated5.playReverseAnimation()
+    //   }
+    // }, '>+0.2');
+
+
+    // this.section7Timeline.fromTo("#TextLogoContainer5", {
+    //   backgroundColor: 'transparent',
+    //   autoAlpha: 1,
+    //   yPercent: 50,
+    //   filter: 'blur(0px)'
+    // }, {
+    //   backgroundColor: 'white',
+    //   autoAlpha: 0,
+    //   yPercent: 100,
+    //   filter: 'blur(5px)',
+    //   duration: 0.8,
+    //   ease: 'power2.out',
+    //   onStart: () => {
+    //     animated5.hideproduct()
+    //     animated5.playReverseAnimation()
+    //   }
+    //   , onReverseComplete: () => {
+    //     animated5.showproduct()
+    //     animated5.playForwardAnimation()
+    //   }
+    // }, '>+1');
 
 
 
