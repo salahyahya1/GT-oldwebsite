@@ -206,19 +206,6 @@ export class Section6Component {
 
     ////////////////////////
 
-
-
-
-
-
-
-
-
-
-
-
-
-
     this.section6Timeline.set('#logoText', { autoAlpha: 0 })
     this.section6Timeline.fromTo('.scroll-bg-section', {
       autoAlpha: 0

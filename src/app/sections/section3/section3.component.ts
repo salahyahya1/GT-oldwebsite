@@ -24,7 +24,7 @@ export class Section3Component implements AfterViewInit {
     });
     gsap.to('#section3Text', {
       opacity: 1,
-      duration: 0.5,
+      duration: 0.2,
       yPercent: 0,
       filter: 'blur(0px)',
       ease: 'power2.inOut',
