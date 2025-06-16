@@ -212,7 +212,7 @@ export class Section7Component {
       autoAlpha: 0,
       yPercent: 150,
       ease: 'none',
-      duration: 1,
+      duration: 0.8,
       onComplete: () => {
         animated1.hideproduct()
         animated1.playReverseAnimation()
@@ -232,8 +232,8 @@ export class Section7Component {
       filter: 'blur(0px)',
       yPercent: 50,
       ease: 'none',
-      duration: 1,
-      onComplete: () => {
+      duration: 0.8,
+      onStart: () => {
         animated2.playForwardAnimation()
       }, onReverseComplete: () => {
         animated2.playReverseAnimation()
@@ -251,9 +251,9 @@ export class Section7Component {
       autoAlpha: 0,
       yPercent: 100,
       filter: 'blur(5px)',
-      duration: 1,
+      duration: 0.8,
       ease: 'power2.out',
-      onComplete: () => {
+      onStart: () => {
         animated2.hideproduct()
         animated2.playReverseAnimation()
       }
@@ -273,8 +273,8 @@ export class Section7Component {
       filter: 'blur(0px)',
       yPercent: 50,
       ease: 'none',
-      duration: 1,
-      onComplete: () => {
+      duration: 0.6,
+      onStart: () => {
         animated3.playForwardAnimation()
       }, onReverseComplete: () => {
         animated3.playReverseAnimation()
@@ -292,9 +292,9 @@ export class Section7Component {
       autoAlpha: 0,
       yPercent: 100,
       filter: 'blur(5px)',
-      duration: 1,
+      duration: 0.8,
       ease: 'power2.out',
-      onComplete: () => {
+      onStart: () => {
         animated3.hideproduct()
         animated3.playReverseAnimation()
       }
@@ -314,8 +314,8 @@ export class Section7Component {
       filter: 'blur(0px)',
       yPercent: 50,
       ease: 'none',
-      duration: 1,
-      onComplete: () => {
+      duration: 0.8,
+      onStart: () => {
         animated4.playForwardAnimation()
       }, onReverseComplete: () => {
         animated4.playReverseAnimation()
@@ -333,9 +333,9 @@ export class Section7Component {
       autoAlpha: 0,
       yPercent: 100,
       filter: 'blur(5px)',
-      duration: 1,
+      duration: 0.8,
       ease: 'power2.out',
-      onComplete: () => {
+      onStart: () => {
         animated4.hideproduct()
         animated4.playReverseAnimation()
       }
@@ -357,8 +357,8 @@ export class Section7Component {
       filter: 'blur(0px)',
       yPercent: 50,
       ease: 'none',
-      duration: 1,
-      onComplete: () => {
+      duration: 0.8,
+      onStart: () => {
         animated5.playForwardAnimation()
       }, onReverseComplete: () => {
         animated5.playReverseAnimation()
@@ -376,9 +376,9 @@ export class Section7Component {
       autoAlpha: 0,
       yPercent: 100,
       filter: 'blur(5px)',
-      duration: 1,
+      duration: 0.8,
       ease: 'power2.out',
-      onComplete: () => {
+      onStart: () => {
         animated5.hideproduct()
         animated5.playReverseAnimation()
       }
