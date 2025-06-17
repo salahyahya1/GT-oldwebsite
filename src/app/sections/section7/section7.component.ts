@@ -222,11 +222,12 @@ export class Section7Component {
         gsap.set('#productText',{autoAlpha:0})
       }
 
-    }, '<0.3');
+    }, '<0.2');
     this.section7Timeline.fromTo("#Product2Container", {
       backgroundColor: 'transparent'
     }, {
       backgroundColor: 'white',
+      duration:1,
       onStart: () => {
         this.show = 1
         this.enableClickEvent();
@@ -238,7 +239,7 @@ export class Section7Component {
         gsap.set('#productText2',{autoAlpha:0})
         animated2.hideproduct();
       },
-    }, '>1.2');
+    }, '>0.8');
 
     this.section7Timeline.fromTo("#productLogo2", {
       yPercent: -20,
@@ -266,7 +267,7 @@ export class Section7Component {
         gsap.set('#productText2',{autoAlpha:0})
       }
 
-    }, '<0.3');
+    }, '<');
 
     // this.section7Timeline.fromTo("#productText", {
     //   // yPercent: -10,
