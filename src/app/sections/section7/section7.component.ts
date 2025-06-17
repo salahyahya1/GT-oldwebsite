@@ -45,13 +45,21 @@ export class Section7Component {
     gsap.registerPlugin(ScrollTrigger);
     gsap.set('#productText',{autoAlpha:0})
     gsap.set('#productText2',{autoAlpha:0})
+    gsap.set('#productText3',{autoAlpha:0})
+    gsap.set('#productText4',{autoAlpha:0})
+    gsap.set('#productText5',{autoAlpha:0})
+    gsap.set('#productLogo',{autoAlpha:0})
+    gsap.set('#productLogo2',{autoAlpha:0})
+    gsap.set('#productLogo3',{autoAlpha:0})
+    gsap.set('#productLogo4',{autoAlpha:0})
+    gsap.set('#productLogo5',{autoAlpha:0})
     this.section7Timeline = gsap.timeline({
       id: 'section7TL',
       scrollTrigger: {
         id: 'section7Trigger',
         trigger: '#section7',
         start: 'top top',
-        end: '+=5000 bottom',
+        end: '+=7000 bottom',
         scrub: true,
         pin: true,
         // markers: true,
@@ -70,7 +78,7 @@ export class Section7Component {
     });
 
 
-    const buttonDuration = 1.5;
+    const buttonDuration = 1;
     const borderStartDuration = buttonDuration;
     const circleStartOffset = 0.15;
     const circleDuration = 0.75;
@@ -78,7 +86,7 @@ export class Section7Component {
       opacity: 1,
     }, {
       opacity: 0,
-      duration: 1,
+      duration: 0.2,
       ease: "power2.out"
     });
     this.section7Timeline.fromTo(".svg-button-wrapper2", {
@@ -116,7 +124,7 @@ export class Section7Component {
     }, {
       strokeDashoffset: 0,
       ease: 'none',
-      duration: 2
+      duration: 0.8
     }, '>+0.1');
 
     this.section7Timeline.fromTo("#section7Text1", {
@@ -155,60 +163,600 @@ export class Section7Component {
       duration: 1
     }, '<');
 
+    let logoDone = false;
+let forwardDone = false;
 
-    this.section7Timeline.fromTo("#Product1Container", {
-      backgroundColor: 'transparent'
-    }, {
-      backgroundColor: 'white',
-      onStart: () => {
-        this.show = 1
-        // ScrollTrigger.create({
-        //   trigger: '#Product1Container',
-        //   // start: '300% 50%',
-        //   // end: '400% 20%',
-        //   start: '280% 50%',
-        //   end: '1400% 20%',
-        //   onEnter: () => {
-        //     this.enableClickEvent();
-        //   },
-        //   onLeave: () => {
-        //     this.disableClickEvent();
-        //   },
-        //   onEnterBack: () => {
-        //     this.enableClickEvent();
-        //   },
-        //   onLeaveBack: () => {
-        //     this.disableClickEvent();
-        //   },
-        //   markers: true,
-        // });
-        this.enableClickEvent();
-      },
-      onReverseComplete: () => {
-        this.show = 0
-        this.disableClickEvent();
-        animated1.playReverseAnimation();
-        gsap.set('#productText',{autoAlpha:0})
-        animated1.hideproduct();
-      },
-      // onComplete: () => {
-      //   animated1.playForwardAnimation();
-      // },
-    // }, '>');
-    }, '>-0.8');
-    this.section7Timeline.fromTo("#productLogo", {
-      yPercent: -20,
-      filter: 'blur(5px)',
+const ShowText = () => {
+  if (logoDone && forwardDone ) {
+    gsap.fromTo("#productText", {
+      yPercent: 30,
       autoAlpha: 0
     }, {
+      yPercent: 20,
       autoAlpha: 1,
-      filter: 'blur(0px)',
+      duration: 0.5
+    });
+  }
+};
+
+this.section7Timeline
+  .fromTo("#Product1Container", {
+    backgroundColor: 'transparent'
+  }, {
+    backgroundColor: 'white',
+    onStart: () => {
+      this.show = 1;
+      this.enableClickEvent();
+
+      animated1.playForwardAnimation().then(() => {
+        forwardDone = true;
+        ShowText();
+      });
+
+
+      gsap.fromTo("#productLogo", {
+        yPercent: 0,
+        filter: 'blur(5px)',
+        autoAlpha: 0
+      }, {
+        autoAlpha: 1,
+        filter: 'blur(0px)',
+        yPercent: 30,
+        ease: 'none',
+        duration: 0.5,
+        delay: 1,
+        onComplete: () => {
+          logoDone = true;
+        }
+      });
+
+    },
+    onReverseComplete: () => {
+      // this.show = 0;
+      // this.disableClickEvent();
+      // animated1.playReverseAnimation();
+      // animated1.hideproduct();
+      // gsap.set('#productText', { autoAlpha: 0 });
+      // gsap.set('#productLogo', { autoAlpha: 0 });
+      // logoDone = false;
+      // forwardDone = false;
+
+        this.show = 0;
+        this.disableClickEvent();
+      
+        // Reverse animation
+        animated1.playReverseAnimation();
+        animated1.hideproduct();
+      
+        // Reset text and logo
+        gsap.to('#productText', { autoAlpha: 0 });
+        gsap.set('#productLogo', { autoAlpha: 0 });
+        // Animate logo back out
+        gsap.to('#productLogo', {
+          autoAlpha: 0,
+          yPercent: 0,
+          filter: 'blur(5px)',
+          duration: 0.3,
+          ease: 'none'
+        });
+      
+        // Reset flags
+        logoDone = false;
+        forwardDone = false;
+      
+    }
+  }, '>-0.7');
+
+    // let logoDone = false;
+    // let forwardDone = false;
+    
+    // const ShowText = () => {
+    //   if (logoDone && forwardDone && ScrollTrigger.getById('section7Trigger')?.direction === 1) {
+    //     gsap.fromTo("#productText", {
+    //       yPercent: 30,
+    //       autoAlpha: 0
+    //     }, {
+    //       yPercent: 20,
+    //       autoAlpha: 1,
+    //       duration: 0.5
+    //     });
+    //   }
+    // };
+    
+    // this.section7Timeline
+    //   .fromTo("#Product1Container", {
+    //     backgroundColor: 'transparent'
+    //   }, {
+    //     backgroundColor: 'white',
+    //     onStart: () => {
+    //       this.show = 1;
+    //       this.enableClickEvent();
+    
+    //       animated1.playForwardAnimation().then(() => {
+    //         forwardDone = true;
+    //         maybeShowText();
+    //       });
+    //     },
+    //     onReverseComplete: () => {
+    //       this.show = 0;
+    //       this.disableClickEvent();
+    //       animated1.playReverseAnimation();
+    //       animated1.hideproduct();
+    //       gsap.set('#productText', { autoAlpha: 0 });
+    //       logoDone = false;
+    //       forwardDone = false;
+    //     }
+    //   }, '>-0.7')
+    
+
+    //   .fromTo("#productLogo", {
+    //     yPercent: 0,
+    //     filter: 'blur(5px)',
+    //     autoAlpha: 0
+    //   }, {
+    //     autoAlpha: 1,
+    //     filter: 'blur(0px)',
+    //     yPercent: 30,
+    //     ease: 'none',
+    //     delay:1,
+    //     duration: 0.5,
+    //     onComplete: () => {
+    //       logoDone = true;
+    //       maybeShowText();
+    //     },
+    //     onReverseComplete: () => {
+    //       gsap.set('#productText', { autoAlpha: 0 });
+    //       logoDone = false;
+    //       forwardDone = false;
+    //       animated1.playReverseAnimation();
+    //     }
+    //   }, '<0.7');
+//     let logoDone = false;
+// let forwardDone = false;
+
+// const maybeShowText = () => {
+//   if (forwardDone && ScrollTrigger.getById('section7Trigger')?.direction === 1) {
+//     gsap.fromTo("#productText", {
+//       yPercent: 30,
+//       autoAlpha: 0
+//     }, {
+//       yPercent: 20,
+//       autoAlpha: 1,
+//       duration: 0.5
+//     });
+//   }
+// };
+
+// this.section7Timeline
+
+//   .fromTo("#Product1Container", {
+//     backgroundColor: 'transparent'
+//   }, {
+//     backgroundColor: 'white',
+//     onStart: () => {
+//       this.show = 1;
+//       this.enableClickEvent();
+//     },
+//     onReverseComplete: () => {
+//       this.show = 0;
+//       this.disableClickEvent();
+//       animated1.playReverseAnimation();
+//       gsap.set('#productText', { autoAlpha: 0 });
+//       animated1.hideproduct();
+//       logoDone = false;
+//       forwardDone = false;
+//     }
+//   }, '>-0.7')
+
+
+//   .fromTo("#productLogo", {
+//     yPercent: -20,
+//     filter: 'blur(5px)',
+//     autoAlpha: 0
+//   }, {
+//     autoAlpha: 1,
+//     filter: 'blur(0px)',
+//     yPercent: 30,
+//     ease: 'none',
+//     duration: 0.3,
+//     onStart: () => {
+//       animated1.playForwardAnimation().then(() => {
+//         forwardDone = true;
+//         maybeShowText();
+//       });
+//     },
+//     onComplete: () => {
+//       logoDone = true;
+//       maybeShowText();
+//     },
+//     onReverseComplete: () => {
+//       animated1.playReverseAnimation();
+//       gsap.set('#productText', { autoAlpha: 0 });
+//       logoDone = false;
+//       forwardDone = false;
+//     }
+//   }, '<1'); 
+
+    // this.section7Timeline.fromTo("#Product1Container", {
+    //   backgroundColor: 'transparent'
+    // }, {
+    //   backgroundColor: 'white',
+    //   onStart: () => {
+    //     this.show = 1
+    //     // ScrollTrigger.create({
+    //     //   trigger: '#Product1Container',
+    //     //   // start: '300% 50%',
+    //     //   // end: '400% 20%',
+    //     //   start: '280% 50%',
+    //     //   end: '1400% 20%',
+    //     //   onEnter: () => {
+    //     //     this.enableClickEvent();
+    //     //   },
+    //     //   onLeave: () => {
+    //     //     this.disableClickEvent();
+    //     //   },
+    //     //   onEnterBack: () => {
+    //     //     this.enableClickEvent();
+    //     //   },
+    //     //   onLeaveBack: () => {
+    //     //     this.disableClickEvent();
+    //     //   },
+    //     //   markers: true,
+    //     // });
+    //     this.enableClickEvent();
+    //   },
+    //   onReverseComplete: () => {
+    //     this.show = 0
+    //     this.disableClickEvent();
+    //     animated1.playReverseAnimation();
+    //     gsap.set('#productText',{autoAlpha:0})
+    //     animated1.hideproduct();
+    //   },
+    //   // onComplete: () => {
+    //   //   animated1.playForwardAnimation();
+    //   // },
+    // // }, '>');
+    // }, '>-0.7');
+
+    // this.section7Timeline.fromTo("#productLogo", {
+    //   yPercent: -20,
+    //   filter: 'blur(5px)',
+    //   autoAlpha: 0
+    // }, {
+    //   autoAlpha: 1,
+    //   filter: 'blur(0px)',
+    //   yPercent: 30,
+    //   ease: 'none',
+    //   duration: 0.3,
+    //   onStart: () => {
+    //     animated1.playForwardAnimation().then(() => {
+    //       // gsap.fromTo("#productText", {
+    //       //   yPercent: 30,
+    //       //   autoAlpha: 0
+    //       // }, {
+    //       //   yPercent: 20,
+    //       //   autoAlpha: 1,
+    //       //   duration: 0.5
+    //       // });
+    //       if (ScrollTrigger.getById('section7Trigger')?.direction === 1) {
+    //         gsap.fromTo("#productText", {
+    //           yPercent: 30,
+    //           autoAlpha: 0
+    //         }, {
+    //           yPercent: 20,
+    //           autoAlpha: 1,
+    //           duration: 0.5
+    //         });
+    //       }
+    //     });
+    //   }, onReverseComplete: () => {
+    //     animated1.playReverseAnimation()
+    //     gsap.set('#productText',{autoAlpha:0})
+    //   }
+
+    // }, '<1');
+    // this.section7Timeline.fromTo("#Product2Container", {
+    //   backgroundColor: 'transparent'
+    // }, {
+    //   backgroundColor: 'white',
+    //   duration:0.5,
+    //   onStart: () => {
+    //     this.show = 1
+    //     this.enableClickEvent();
+    //   },
+    //   onReverseComplete: () => {
+    //     this.show = 0
+    //     this.disableClickEvent();
+    //     animated2.playReverseAnimation();
+    //     gsap.set('#productText2',{autoAlpha:0})
+    //     animated2.hideproduct();
+    //   },
+    // }, '>1.5');
+
+    // this.section7Timeline.fromTo("#productLogo2", {
+    //   yPercent: -20,
+    //   filter: 'blur(5px)',
+    //   autoAlpha: 0
+    // }, {
+    //   autoAlpha: 1,
+    //   filter: 'blur(0px)',
+    //   yPercent: 40,
+    //   ease: 'none',
+    //   duration: 0.3,
+    //   onComplete: () => {
+    //     animated2.playForwardAnimation().then(() => {
+    //       if (ScrollTrigger.getById('section7Trigger')?.direction === 1) {
+    //       gsap.fromTo("#productText2", {
+    //         yPercent: 30,
+    //         autoAlpha: 0
+    //       }, {
+    //         yPercent: 15,
+    //         autoAlpha: 1,
+    //         duration: 0.5
+    //       });
+    //     }
+    //     });
+    //   }, onReverseComplete: () => {
+    //     animated2.playReverseAnimation()
+    //     gsap.set('#productText2',{autoAlpha:0})
+    //   }
+
+    // }, '<-0.2');
+
+    let logoDone2 = false;
+let forwardDone2 = false;
+
+const ShowText2 = () => {
+  if (logoDone2 && forwardDone2 && ScrollTrigger.getById('section7Trigger')?.direction === 1) {
+    gsap.fromTo("#productText2", {
       yPercent: 30,
-      ease: 'none',
-      duration: 0.5,
+      autoAlpha: 0
+    }, {
+      yPercent: 20,
+      autoAlpha: 1,
+      duration: 0.5
+    });
+  }
+};
+    this.section7Timeline
+  .fromTo("#Product2Container", {
+    backgroundColor: 'transparent'
+  }, {
+    duration:0.1,
+    backgroundColor: 'white',
+    onStart: () => {
+      animated2.playForwardAnimation().then(() => {
+        forwardDone2 = true;
+        ShowText2();
+      });
+
+
+      gsap.fromTo("#productLogo2", {
+        yPercent: 0,
+        filter: 'blur(5px)',
+        autoAlpha: 0
+      }, {
+        autoAlpha: 1,
+        filter: 'blur(0px)',
+        yPercent: 30,
+        ease: 'none',
+        duration: 0.5,
+        delay: 1,
+        onComplete: () => {
+          logoDone2 = true;
+        }
+      });
+
+    },
+    onReverseComplete: () => {
+      // this.show = 0;
+      // this.disableClickEvent();
+      // animated1.playReverseAnimation();
+      // animated1.hideproduct();
+      // gsap.set('#productText', { autoAlpha: 0 });
+      // gsap.set('#productLogo', { autoAlpha: 0 });
+      // logoDone = false;
+      // forwardDone = false;
+
+        this.show = 0;
+        this.disableClickEvent();
+      
+        // Reverse animation
+        animated2.playReverseAnimation();
+        animated2.hideproduct();
+      
+        // Reset text and logo
+        gsap.to('#productText2', { autoAlpha: 0 });
+        gsap.set('#productLogo2', { autoAlpha: 0 });
+        // Animate logo back out
+        gsap.to('#productLogo2', {
+          autoAlpha: 0,
+          yPercent: 0,
+          filter: 'blur(5px)',
+          duration: 0.3,
+          ease: 'none'
+        });
+      
+        // Reset flags
+        logoDone2 = false;
+        forwardDone2 = false;
+      
+    }
+  }, '>+1.1');
+
+
+
+  let logoDone3 = false;
+  let forwardDone3 = false;
+  
+  const ShowText3 = () => {
+    if (logoDone3 && forwardDone3 && ScrollTrigger.getById('section7Trigger')?.direction === 1) {
+      gsap.fromTo("#productText3", {
+        yPercent: 30,
+        autoAlpha: 0
+      }, {
+        yPercent: 20,
+        autoAlpha: 1,
+        duration: 0.5
+      });
+    }
+  };
+      this.section7Timeline
+    .fromTo("#Product3Container", {
+      backgroundColor: 'transparent'
+    }, {
+      duration:0.1,
+      backgroundColor: 'white',
       onStart: () => {
-        animated1.playForwardAnimation().then(() => {
-          gsap.fromTo("#productText", {
+        animated3.playForwardAnimation().then(() => {
+          forwardDone3 = true;
+          ShowText3();
+        });
+  
+  
+        gsap.fromTo("#productLogo3", {
+          yPercent: 0,
+          filter: 'blur(5px)',
+          autoAlpha: 0
+        }, {
+          autoAlpha: 1,
+          filter: 'blur(0px)',
+          yPercent: 30,
+          ease: 'none',
+          duration: 0.5,
+          delay: 1,
+          onComplete: () => {
+            logoDone3 = true;
+          }
+        });
+  
+      },
+      onReverseComplete: () => {
+        // this.show = 0;
+        // this.disableClickEvent();
+        // animated1.playReverseAnimation();
+        // animated1.hideproduct();
+        // gsap.set('#productText', { autoAlpha: 0 });
+        // gsap.set('#productLogo', { autoAlpha: 0 });
+        // logoDone = false;
+        // forwardDone = false;
+  
+          this.show = 0;
+          this.disableClickEvent();
+        
+          // Reverse animation
+          animated3.playReverseAnimation();
+          animated3.hideproduct();
+        
+          // Reset text and logo
+          gsap.to('#productText3', { autoAlpha: 0 });
+          gsap.set('#productLogo3', { autoAlpha: 0 });
+          // Animate logo back out
+          gsap.to('#productLogo3', {
+            autoAlpha: 0,
+            yPercent: 0,
+            filter: 'blur(5px)',
+            duration: 0.3,
+            ease: 'none'
+          });
+        
+          // Reset flags
+          logoDone3 = false;
+          forwardDone3 = false;
+        
+      }
+    }, '>+1.1');
+
+
+    let logoDone4 = false;
+    let forwardDone4 = false;
+    
+    const ShowText4 = () => {
+      if (logoDone4 && forwardDone4 && ScrollTrigger.getById('section7Trigger')?.direction === 1) {
+        gsap.fromTo("#productText4", {
+          yPercent: 30,
+          autoAlpha: 0
+        }, {
+          yPercent: 20,
+          autoAlpha: 1,
+          duration: 0.5
+        });
+      }
+    };
+        this.section7Timeline
+      .fromTo("#Product4Container", {
+        backgroundColor: 'transparent'
+      }, {
+        duration:0.1,
+        backgroundColor: 'white',
+        onStart: () => {
+          animated4.playForwardAnimation().then(() => {
+            forwardDone4 = true;
+            ShowText4();
+          });
+    
+    
+          gsap.fromTo("#productLogo4", {
+            yPercent: 0,
+            filter: 'blur(5px)',
+            autoAlpha: 0
+          }, {
+            autoAlpha: 1,
+            filter: 'blur(0px)',
+            yPercent: 30,
+            ease: 'none',
+            duration: 0.5,
+            delay: 1,
+            onComplete: () => {
+              logoDone4 = true;
+            }
+          });
+    
+        },
+        onReverseComplete: () => {
+          // this.show = 0;
+          // this.disableClickEvent();
+          // animated1.playReverseAnimation();
+          // animated1.hideproduct();
+          // gsap.set('#productText', { autoAlpha: 0 });
+          // gsap.set('#productLogo', { autoAlpha: 0 });
+          // logoDone = false;
+          // forwardDone = false;
+    
+            this.show = 0;
+            this.disableClickEvent();
+          
+            // Reverse animation
+            animated4.playReverseAnimation();
+            animated4.hideproduct();
+          
+            // Reset text and logo
+            gsap.to('#productText4', { autoAlpha: 0 });
+            gsap.set('#productLogo4', { autoAlpha: 0 });
+            // Animate logo back out
+            gsap.to('#productLogo4', {
+              autoAlpha: 0,
+              yPercent: 0,
+              filter: 'blur(5px)',
+              duration: 0.3,
+              ease: 'none'
+            });
+          
+            // Reset flags
+            logoDone4 = false;
+            forwardDone4 = false;
+          
+        }
+      }, '>+1.1');
+
+
+
+      let logoDone5 = false;
+      let forwardDone5 = false;
+      
+      const ShowText5 = () => {
+        if (logoDone5 && forwardDone5 && ScrollTrigger.getById('section7Trigger')?.direction === 1) {
+          gsap.fromTo("#productText5", {
             yPercent: 30,
             autoAlpha: 0
           }, {
@@ -216,59 +764,66 @@ export class Section7Component {
             autoAlpha: 1,
             duration: 0.5
           });
-        });
-      }, onReverseComplete: () => {
-        animated1.playReverseAnimation()
-        gsap.set('#productText',{autoAlpha:0})
-      }
+        }
+      };
+          this.section7Timeline
+        .fromTo("#Product5Container", {
+          backgroundColor: 'transparent'
+        }, {
+          duration:0.1,
+          backgroundColor: 'white',
+          onStart: () => {
+            animated5.playForwardAnimation().then(() => {
+              forwardDone5 = true;
+              ShowText5();
+            });
+      
+      
+            gsap.fromTo("#productLogo5", {
+              yPercent: 0,
+              filter: 'blur(5px)',
+              autoAlpha: 0
+            }, {
+              autoAlpha: 1,
+              filter: 'blur(0px)',
+              yPercent: 30,
+              ease: 'none',
+              duration: 0.5,
+              delay: 1.5,
+              onComplete: () => {
+                logoDone5 = true;
+              }
+            });
+      
+          },
+          onReverseComplete: () => {
 
-    }, '<0.2');
-    this.section7Timeline.fromTo("#Product2Container", {
-      backgroundColor: 'transparent'
-    }, {
-      backgroundColor: 'white',
-      duration:1,
-      onStart: () => {
-        this.show = 1
-        this.enableClickEvent();
-      },
-      onReverseComplete: () => {
-        this.show = 0
-        this.disableClickEvent();
-        animated2.playReverseAnimation();
-        gsap.set('#productText2',{autoAlpha:0})
-        animated2.hideproduct();
-      },
-    }, '>0.8');
-
-    this.section7Timeline.fromTo("#productLogo2", {
-      yPercent: -20,
-      filter: 'blur(5px)',
-      autoAlpha: 0
-    }, {
-      autoAlpha: 1,
-      filter: 'blur(0px)',
-      yPercent: 40,
-      ease: 'none',
-      duration: 0.5,
-      onStart: () => {
-        animated2.playForwardAnimation().then(() => {
-          gsap.fromTo("#productText2", {
-            yPercent: 30,
-            autoAlpha: 0
-          }, {
-            yPercent: 15,
-            autoAlpha: 1,
-            duration: 0.5
-          });
-        });
-      }, onReverseComplete: () => {
-        animated2.playReverseAnimation()
-        gsap.set('#productText2',{autoAlpha:0})
-      }
-
-    }, '<');
-
+      
+              this.show = 0;
+              this.disableClickEvent();
+            
+              // Reverse animation
+              animated5.playReverseAnimation();
+              animated5.hideproduct();
+            
+              // Reset text and logo
+              gsap.to('#productText5', { autoAlpha: 0 });
+              gsap.set('#productLogo5', { autoAlpha: 0 });
+              // Animate logo back out
+              gsap.to('#productLogo5', {
+                autoAlpha: 0,
+                yPercent: 0,
+                filter: 'blur(5px)',
+                duration: 0.3,
+                ease: 'none'
+              });
+            
+              // Reset flags
+              logoDone5 = false;
+              forwardDone5 = false;
+            
+          }
+        }, '>+1.1');
     // this.section7Timeline.fromTo("#productText", {
     //   // yPercent: -10,
     //   // filter: 'blur(5px)',
