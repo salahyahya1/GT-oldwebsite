@@ -85,8 +85,7 @@ export class Section7Component {
     }, {
       yPercent: 0,
       filter: 'blur(0px)',
-      // ease: 'none',
-      ease: 'power1.out',
+      ease: 'none',
       duration: buttonDuration
     });
 
@@ -96,19 +95,19 @@ export class Section7Component {
       strokeDashoffset: 500,
     }, {
       strokeDashoffset: 250,
-      ease: 'power1.out',
+      ease: 'none',
       duration: buttonDuration
     }, `<`);
 
-    // this.section7Timeline.fromTo("#CircleButton2", {
-    //   opacity: 0,
-    //   clipPath: 'inset(0 100% 0 0)',
-    // }, {
-    //   opacity: 1,
-    //   clipPath: "inset(0 0% 0 0)",
-    //   ease: 'none',
-    //   duration: circleDuration
-    // }, `<+${circleStartOffset}`);
+    this.section7Timeline.fromTo("#CircleButton2", {
+      opacity: 0,
+      clipPath: 'inset(0 100% 0 0)',
+    }, {
+      opacity: 1,
+      clipPath: "inset(0 0% 0 0)",
+      ease: 'none',
+      duration: circleDuration
+    }, `<+${circleStartOffset}`);
 
     this.section7Timeline.fromTo("#svgBorderRect2", {
       strokeDashoffset: 250,
@@ -126,7 +125,7 @@ export class Section7Component {
       clipPath: "inset(0 0% 0 0)",
       ease: 'none',
       duration: 1
-    }, '<1');
+    }, '<');
     this.section7Timeline.fromTo("#section7Text2", {
       opacity: 0,
       clipPath: 'inset(0 100% 0 0)',
@@ -143,6 +142,7 @@ export class Section7Component {
       filter: 'blur(10px)',
       ease: 'none',
     }, '>');
+
     this.section7Timeline.fromTo("#section7Text", {
       yPercent: 0
     }, {
@@ -206,35 +206,6 @@ export class Section7Component {
 
     }, '>+0.1');
 
-    // const spanOrder = ['text-3', 'text-4', 'text-2', 'text-5', 'text-1', 'text-6'];
-
-    // this.section7Timeline.fromTo("#productText", {
-    //   autoAlpha: 0
-    // }, {
-    //   autoAlpha: 1,
-    //   duration: 0.3,
-    //   ease: 'none'
-    // }, '>-0.1');
-
-    // // animate in desired order
-    // spanOrder.forEach((className, index) => {
-    //   const span = document.querySelector(`#productText .${className}`);
-    //   const isSpecial = className === 'text-3' || className === 'text-4';
-
-    //   if (span) {
-    //     this.section7Timeline.fromTo(span,
-    //       {
-    //         opacity: isSpecial ? 0.1 : 0
-    //       },
-    //       {
-    //         opacity: 1,
-    //         duration: 0.1,
-    //         ease: 'power1.out'
-    //       },
-    //       // `+=${index * 0.05}` // delay for center-to-outer effect
-    //     );
-    //   }
-    // });
 
     this.section7Timeline.fromTo("#productText", {
       // yPercent: -10,
@@ -509,6 +480,66 @@ export class Section7Component {
         animated5.playForwardAnimation()
       }
     }, '>+0.08');
+
+
+  }
+
+
+
+  private handleClick = (event: Event) => {
+    window.open('/play', '_blank');
+  };
+
+  enableClickEvent() {
+    document.body.addEventListener('click', this.handleClick);
+
+
+  }
+
+  disableClickEvent() {
+    document.body.removeEventListener('click', this.handleClick);
+
+
+  }
+
+}
+
+
+
+    // const spanOrder = ['text-3', 'text-4', 'text-2', 'text-5', 'text-1', 'text-6'];
+
+    // this.section7Timeline.fromTo("#productText", {
+    //   autoAlpha: 0
+    // }, {
+    //   autoAlpha: 1,
+    //   duration: 0.3,
+    //   ease: 'none'
+    // }, '>-0.1');
+
+    // // animate in desired order
+    // spanOrder.forEach((className, index) => {
+    //   const span = document.querySelector(`#productText .${className}`);
+    //   const isSpecial = className === 'text-3' || className === 'text-4';
+
+    //   if (span) {
+    //     this.section7Timeline.fromTo(span,
+    //       {
+    //         opacity: isSpecial ? 0.1 : 0
+    //       },
+    //       {
+    //         opacity: 1,
+    //         duration: 0.1,
+    //         ease: 'power1.out'
+    //       },
+    //       // `+=${index * 0.05}` // delay for center-to-outer effect
+    //     );
+    //   }
+    // });
+
+
+
+
+    
     // this.section7Timeline.fromTo("#TextLogoContainer2", {
     //   yPercent: -10,
     //   filter: 'blur(5px)',
@@ -725,26 +756,3 @@ export class Section7Component {
 
 
 
-
-
-  }
-
-
-
-  private handleClick = (event: Event) => {
-    window.open('/play', '_blank');
-  };
-
-  enableClickEvent() {
-    document.body.addEventListener('click', this.handleClick);
-
-
-  }
-
-  disableClickEvent() {
-    document.body.removeEventListener('click', this.handleClick);
-
-
-  }
-
-}
