@@ -30,7 +30,7 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
   @Input() spriteHeight: number = 4834;
   currentImageUrl: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
 
-
+  lastfram!: number
 
   private scrollTrigger!: ScrollTrigger;
 
@@ -265,28 +265,101 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
   }
 
 
-  playForwardAnimation() {
+  // playForwardAnimation() {
+  //   this.renderer.addClass(this.imageContainer.nativeElement.parentElement, 'visible');
+  //   let currentFrame = 1;
+  //   this.isPlayingForward = true;
+  //   this.isPlayingReverse = false;
+
+  //   const animate = () => {
+  //     if (!this.isPlayingForward) return;
+
+  //     this.showFrame(currentFrame);
+  //     currentFrame++;
+  //     this.lastfram = 0;
+
+  //     if (currentFrame <= this.totalFrames) {
+  //       setTimeout(animate, 45);
+  //       return 0;
+  //     } else {
+  //       this.showFrame(this.totalFrames);
+  //       this.isPlayingForward = false;
+  //       this.lastfram = currentFrame
+  //       console.log(this.lastfram);
+  //       return this.lastfram = currentFrame;
+
+
+  //     }
+
+  //   };
+
+  //   animate();
+  //   return 1
+  // }
+
+  // playForwardAnimation(): Promise<void> {
+  //   this.renderer.addClass(this.imageContainer.nativeElement.parentElement, 'visible');
+  //   let currentFrame = 1;
+  //   this.isPlayingForward = true;
+  //   this.isPlayingReverse = false;
+
+  //   return new Promise((resolve) => {
+  //     const animate = () => {
+  //       if (!this.isPlayingForward) {
+  //         resolve();
+  //         return;
+  //       }
+
+  //       this.showFrame(currentFrame);
+  //       currentFrame++;
+
+  //       if (currentFrame <= this.totalFrames) {
+  //         requestAnimationFrame(animate); 
+  //       } else {
+  //         this.showFrame(this.totalFrames);
+  //         this.isPlayingForward = false;
+  //         resolve();
+  //       }
+  //     };
+
+  //     requestAnimationFrame(animate);
+  //   });
+  // }
+
+  playForwardAnimation(): Promise<void> {
     this.renderer.addClass(this.imageContainer.nativeElement.parentElement, 'visible');
     let currentFrame = 1;
+    const frameDuration = 45; // بالميلي ثانية
+
     this.isPlayingForward = true;
     this.isPlayingReverse = false;
 
-    const animate = () => {
-      if (!this.isPlayingForward) return;
+    return new Promise((resolve) => {
+      let lastTime = performance.now();
 
-      this.showFrame(currentFrame);
-      currentFrame++;
+      const animate = (time: number) => {
+        if (!this.isPlayingForward) {
+          resolve();
+          return;
+        }
 
-      if (currentFrame <= this.totalFrames) {
-        setTimeout(animate, 45);
-      } else {
-        this.showFrame(this.totalFrames);
-        this.isPlayingForward = false;
+        if (time - lastTime >= frameDuration) {
+          this.showFrame(currentFrame);
+          currentFrame++;
+          lastTime = time;
+        }
 
-      }
-    };
+        if (currentFrame <= this.totalFrames) {
+          requestAnimationFrame(animate);
+        } else {
+          this.showFrame(this.totalFrames);
+          this.isPlayingForward = false;
+          resolve();
+        }
+      };
 
-    animate();
+      requestAnimationFrame(animate);
+    });
   }
 
   playReverseAnimation() {
@@ -301,7 +374,7 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
       currentFrame--;
 
       if (currentFrame >= 1) {
-        setTimeout(animate, 30);
+        setTimeout(animate, 40);
         this.renderer.removeClass(this.imageContainer.nativeElement.parentElement, 'visible');
       } else {
         this.showFrame(1);

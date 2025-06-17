@@ -11,6 +11,7 @@ export class ReadButtonComponent implements AfterViewInit {
   @ViewChild('buttonRef', { static: true }) buttonRef!: ElementRef<HTMLDivElement>;
   @Input() opacity: number = 1
   @Input() textColor!: string
+  @Input() btnLabel: string = 'Read More'
   constructor(private router: Router) { }
 
   ngAfterViewInit() {

@@ -30,14 +30,20 @@ video {
     z-index: 1;
 }
 
-@media (max-width: 768px) {
-    video {
-        top: 50%;
-    }
-}
+
 
 @media (max-width: 991px) {
     video {
-        top: 50%;
+        top: 0%;
+        object-position: 50% 60%;
     }
+}
+
+
+@media (max-width: 768px) {
+    video {
+        top: 0%;
+        object-position: 50% 30%;
+    }
+
 }
