@@ -1,35 +1,43 @@
-<div id="section4" class="relative  bg-[#282828] grid grid-cols-12 grid-rows-12 gap-0.5 gy-2 w-full h-[200vh]">
+<div id="section4" class="relative  ">
+  <div class="content ">
     <app-video-background class="col-span-12 col-start-1 row-start-1 row-end-12"
-        videoPath="./website materials/footages/Nested Sequence 082 (1).mp4" [videoNumber]="videoid">
-        <p id="section4Text" class="text-white text-6xl ps-2 row-start-3 col-span-4 col-start-4">We believe<span
-                id="fourth" class="relative inline-block">&nbsp;—
-            </span>
-        </p>
-        <!-- <svg id="circleContainer" class="absolute left-[50.7%] top-[18%] z-[5] -translate-x-1/2 overflow-visible"
+      videoPath="./website materials/footages/Nested Sequence 082 (1).mp4" [videoNumber]="videoid">
+      <p id="section4Text" class="text-white text-6xl ps-2 row-start-3 col-span-4 col-start-4">We believe<span
+          id="fourth" class="relative inline-block">&nbsp;—
+        </span>
+      </p>
+      <!-- <svg id="circleContainer" class="absolute left-[50.7%] top-[18%] z-[5] -translate-x-1/2 overflow-visible"
             width="550" height="550">
             <circle id="circle" cx="270" cy="260" r="230" fill="none" stroke="#f5a633" stroke-width="5"
                 style="transform: rotate(-90deg); transform-origin: center;" />
         </svg> -->
 
-        <p id="section4Text2" class="text-white text-3xl row-start-6 col-span-4 col-start-7">anything is possible with
-            proper dedication and planning. Our team is trained to help clients reach their goals.
-        </p>
-        <div class="text-white text-center row-start-6 col-span-5 col-start-5 pe-4 z-[5]">
-            <div id="CircleText1">
-                <h1 class="w-full h-full text-5xl font-bold pb-[10px]">
-                    <span #charSpan2 class="char" *ngFor="let char of characters2">{{ char }}</span>
-                </h1>
-            </div>
-            <div id="CircleText2">
-                <h2 class="w-full h-full pb-2 text-3xl">
-                    discover how Grand Technology is reshaping the future of digital solutions.</h2>
-            </div>
+      <p id="section4Text2" class="text-white text-3xl row-start-6 col-span-4 col-start-7">anything is possible with
+        proper dedication and planning. Our team is trained to help clients reach their goals.
+      </p>
+      <div class="text-white text-center row-start-6 col-span-5 col-start-5 pe-4 z-[5]">
+        <div id="CircleText1">
+          <h1 class="w-full h-full text-5xl font-bold pb-[10px]">
+            <span #charSpan2 class="char" *ngFor="let char of characters2">{{ char }}</span>
+          </h1>
         </div>
+        <div id="CircleText2">
+          <h2 class="w-full h-full pb-2 text-3xl">
+            discover how Grand Technology is reshaping the future of digital solutions.</h2>
+        </div>
+      </div>
     </app-video-background>
-    <div #readButtonTrigger class="h-[120vh] col-span-12 col-start-1 row-start-1 row-end-12 w-full translate-y-176">
-        <img src="/website materials/About us.jpg" class="h-[100vh] w-full">
-        <app-read-button [textColor]="'text-white'"></app-read-button>
+
+
+  </div>
+  <div class="image ">
+
+    <div #readButtonTrigger class="h-[120vh] col-span-12 col-start-1 row-start-1 row-end-12 w-full ">
+      <img src="/website materials/About us.jpg" class="h-[100vh] w-full">
+      <app-read-button [textColor]="'text-white'"></app-read-button>
     </div>
+    <!-- bg-[#282828] grid grid-cols-12 grid-rows-12 gap-0.5 gy-2 w-full h-[200vh] -->
+  </div>
 
 </div>
 <!-- <div class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 gy-2 w-full">
