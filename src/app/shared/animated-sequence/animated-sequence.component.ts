@@ -375,11 +375,11 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
 
       if (currentFrame >= 1) {
         setTimeout(animate, 40);
-        this.renderer.removeClass(this.imageContainer.nativeElement.parentElement, 'visible');
+        // this.renderer.removeClass(this.imageContainer.nativeElement.parentElement, 'visible');
       } else {
         this.showFrame(1);
         this.isPlayingReverse = false;
-        this.renderer.removeClass(this.imageContainer.nativeElement.parentElement, 'visible');
+        // this.renderer.removeClass(this.imageContainer.nativeElement.parentElement, 'visible');
       }
     };
 

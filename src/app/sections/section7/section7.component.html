@@ -25,7 +25,7 @@
     <ng-container>
         <div id="Product1Container"
             class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-1 relative">
-            <div class="col-start-2 row-start-3 pt-5">
+            <div class=" productContainer col-start-2 row-start-3 pt-5">
                 <!-- <app-animated-sequence id="sequence1" #sequence1 [imageUrl]="currentImageUrl" [totalFrames]="33"
             [frameWidth]="400" [frameHeight]="400" [framesPerRow]="5" [spriteWidth]="2000" [spriteHeight]="2800">
         </app-animated-sequence> -->
@@ -66,7 +66,7 @@
         </div>
         <div id="Product2Container"
             class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
-            <div class="col-start-3 row-start-3">
+            <div id="productContainer2" class=" col-start-3 row-start-3">
 
                 <app-animated-sequence componentId="comp2" [imageUrl]="currentImageUrl2" [totalFrames]="34"
                     [frameWidth]="558.9" [frameHeight]="525.55" [framesPerRow]="5" [spriteWidth]="2794.5"
@@ -86,7 +86,7 @@
         </div>
         <div id="Product3Container"
             class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
-            <div class="col-start-3 row-start-2">
+            <div class="productContainer3 col-start-3 row-start-2">
 
                 <app-animated-sequence componentId="comp3" [imageUrl]="currentImageUrl3" [totalFrames]="48"
                     [frameWidth]="575" [frameHeight]="575" [framesPerRow]="5" [spriteWidth]="2875"
@@ -106,7 +106,7 @@
 
         <div id="Product4Container"
             class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
-            <div class="col-start-3 row-start-1">
+            <div class="productContainer4 col-start-3 row-start-1">
                 <app-animated-sequence componentId="comp4" [imageUrl]="currentImageUrl4" [totalFrames]="33"
                     [frameWidth]="600" [frameHeight]="600" [framesPerRow]="5" [spriteWidth]="3000"
                     [spriteHeight]="4200">
@@ -122,7 +122,7 @@
         </div>
         <div id="Product5Container"
             class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
-            <div class="col-start-3 row-start-4">
+            <div class="productContainer5 col-start-3 row-start-4">
 
 
                 <app-animated-sequence class="mt-18" componentId="comp5" [imageUrl]="currentImageUrl5"
@@ -143,7 +143,8 @@
                 </p>
             </div>
         </div>
-        <div class="w-full h-[12vh]"></div>
+        <div class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative ">
+        </div>
 
 
         <app-read-button id="readButton" [opacity]="show" [textColor]="'text-black'"

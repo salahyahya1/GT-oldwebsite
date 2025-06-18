@@ -59,7 +59,7 @@ export class Section7Component {
         id: 'section7Trigger',
         trigger: '#section7',
         start: 'top top',
-        end: '+=7000 bottom',
+        end: '+=7500 bottom',
         scrub: true,
         pin: true,
         // markers: true,
@@ -522,7 +522,7 @@ const ShowText2 = () => {
   .fromTo("#Product2Container", {
     backgroundColor: 'transparent'
   }, {
-    duration:0.1,
+    duration:0.05,
     backgroundColor: 'white',
     onStart: () => {
       animated2.playForwardAnimation().then(() => {
@@ -582,8 +582,58 @@ const ShowText2 = () => {
         forwardDone2 = false;
       
     }
-  }, '>+1.1');
+  }, '>0.75');
+    this.section7Timeline.fromTo("#Product2Container",{},{
+      onStart:()=>{
+        // gsap.set("#productContainer2",{autoAlpha:1})
+        // animated2.playReverseAnimation()
+        gsap.fromTo("#productLogo2", {
+          yPercent: 30,
+          autoAlpha: 1
+        }, {
+          yPercent: 50,
+          autoAlpha: 0,
+          duration:1
+        });
+        gsap.fromTo("#productText2", {
+          yPercent: 20,
+          autoAlpha: 1
+        }, {
+          yPercent: 50,
+          autoAlpha: 0,
+          duration: 1,
+          ease:"none"
+        });
+        // gsap.set("#productContainer2",{autoAlpha:0})
+        animated2.playReverseAnimation()
+        setTimeout(() => {
+          gsap.set("#productContainer2",{autoAlpha:0})
+        }, 100);
+      },
+      onReverseComplete:()=>{
+        gsap.fromTo("#productLogo2", {
+          yPercent: 50,
+          autoAlpha: 0
+        }, {
+          yPercent: 30,
+          autoAlpha: 1,
+          duration: 1,
+          ease:"none"
+        });
+        gsap.fromTo("#productText2", {
+          yPercent: 50,
+          autoAlpha: 0
+        }, {
+          yPercent: 20,
+          autoAlpha: 1,
+          duration: 1,
+          ease:"none"
+        });
+        gsap.set("#productContainer2",{autoAlpha:1})
+        animated2.playForwardAnimation()
 
+      }
+    },'>0.65')
 
 
   let logoDone3 = false;
@@ -601,11 +651,10 @@ const ShowText2 = () => {
       });
     }
   };
-      this.section7Timeline
-    .fromTo("#Product3Container", {
+  this.section7Timeline.fromTo("#Product3Container", {
       backgroundColor: 'transparent'
     }, {
-      duration:0.1,
+      duration:0.05,
       backgroundColor: 'white',
       onStart: () => {
         animated3.playForwardAnimation().then(() => {
@@ -665,13 +714,13 @@ const ShowText2 = () => {
           forwardDone3 = false;
         
       }
-    }, '>+1.1');
+  }, '<0.3');
 
 
-    let logoDone4 = false;
-    let forwardDone4 = false;
-    
-    const ShowText4 = () => {
+  let logoDone4 = false;
+  let forwardDone4 = false;
+  
+  const ShowText4 = () => {
       if (logoDone4 && forwardDone4 && ScrollTrigger.getById('section7Trigger')?.direction === 1) {
         gsap.fromTo("#productText4", {
           yPercent: 30,
@@ -682,9 +731,8 @@ const ShowText2 = () => {
           duration: 0.5
         });
       }
-    };
-        this.section7Timeline
-      .fromTo("#Product4Container", {
+  };
+  this.section7Timeline.fromTo("#Product4Container", {
         backgroundColor: 'transparent'
       }, {
         duration:0.1,
@@ -747,14 +795,14 @@ const ShowText2 = () => {
             forwardDone4 = false;
           
         }
-      }, '>+1.1');
+}, '>0.8');
 
 
 
-      let logoDone5 = false;
-      let forwardDone5 = false;
-      
-      const ShowText5 = () => {
+let logoDone5 = false;
+let forwardDone5 = false;
+
+const ShowText5 = () => {
         if (logoDone5 && forwardDone5 && ScrollTrigger.getById('section7Trigger')?.direction === 1) {
           gsap.fromTo("#productText5", {
             yPercent: 30,
@@ -765,9 +813,8 @@ const ShowText2 = () => {
             duration: 0.5
           });
         }
-      };
-          this.section7Timeline
-        .fromTo("#Product5Container", {
+};
+this.section7Timeline.fromTo("#Product5Container", {
           backgroundColor: 'transparent'
         }, {
           duration:0.1,
@@ -788,8 +835,8 @@ const ShowText2 = () => {
               filter: 'blur(0px)',
               yPercent: 30,
               ease: 'none',
-              duration: 0.5,
-              delay: 1.5,
+              duration: 0.3,
+              // delay: 1.5,
               onComplete: () => {
                 logoDone5 = true;
               }
@@ -823,7 +870,7 @@ const ShowText2 = () => {
               forwardDone5 = false;
             
           }
-        }, '>+1.1');
+}, '>0.8');
     // this.section7Timeline.fromTo("#productText", {
     //   // yPercent: -10,
     //   // filter: 'blur(5px)',
