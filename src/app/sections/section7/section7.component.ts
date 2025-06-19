@@ -62,7 +62,7 @@
 //         end: '+=6500 bottom',
 //         scrub: true,
 //         pin: true,
-//         // markers: true,
+// markers: true,
 //         pinType: 'transform',
 //         scroller: "#smooth-wrapper",
 //         onLeave: () => {
@@ -449,7 +449,7 @@
 //     //     //   onLeaveBack: () => {
 //     //     //     this.disableClickEvent();
 //     //     //   },
-//     //     //   markers: true,
+//     //   markers: true,
 //     //     // });
 //     //     this.enableClickEvent();
 //     //   },
@@ -1146,7 +1146,7 @@
 //     //     //   onLeaveBack: () => {
 //     //     //     this.disableClickEvent();
 //     //     //   },
-//     //     //   markers: true,
+//     //   markers: true,
 //     //     // });
 //     //     this.enableClickEvent();
 //     //   },
@@ -2205,6 +2205,8 @@ export class Section7Component {
           autoAlpha: 1,
           duration: 0.5
         });
+        console.log("sssssss");
+
       }
     };
 
@@ -2214,7 +2216,7 @@ export class Section7Component {
       start: () => {
         return "+=2200";
       },
-      end: "bottom center",
+      end: "570% center",
       scrub: false,
       scroller: "#smooth-wrapper",
       // markers: true,
@@ -2258,7 +2260,7 @@ export class Section7Component {
           ease: 'none',
           onComplete: () => {
             logoDone2 = true;
-            // ShowText2();
+            ShowText2();
           }
         });
       },
@@ -2308,6 +2310,310 @@ export class Section7Component {
       }
     });
 
+    let logoDone3 = false;
+    let forwardDone3 = false;
+
+    const ShowText3 = () => {
+      const trigger3 = ScrollTrigger.getById('product3Trigger');
+      if (logoDone3 && forwardDone3 && trigger3?.isActive) {
+        gsap.fromTo("#productText3", {
+          yPercent: 30,
+          autoAlpha: 0
+        }, {
+          yPercent: 20,
+          autoAlpha: 1,
+          duration: 0.5
+        });
+      }
+    };
+
+    ScrollTrigger.create({
+      id: 'product3Trigger',
+      trigger: "#Product3Container",
+      start: "+=2500",
+      end: "770% center",
+      scrub: false,
+      scroller: "#smooth-wrapper",
+      // markers: true,
+      onEnter: () => {
+        hideAllProductVisuals();
+
+        animated2.playReverseAnimation();
+        animated2.hideproduct();
+
+        logoDone3 = false;
+        forwardDone3 = false;
+
+        animated3.playForwardAnimation().then(() => {
+          forwardDone3 = true;
+          ShowText3();
+        });
+
+        gsap.fromTo("#productLogo3", {
+          yPercent: 0,
+          filter: 'blur(5px)',
+          autoAlpha: 0
+        }, {
+          autoAlpha: 1,
+          filter: 'blur(0px)',
+          yPercent: 30,
+          duration: 0.5,
+          delay: 0.5,
+          ease: 'none',
+          onComplete: () => {
+            logoDone3 = true;
+            ShowText3();
+          }
+        });
+      },
+      onLeaveBack: () => {
+        hideAllProductVisuals();
+        animated3.playReverseAnimation();
+        animated3.hideproduct();
+
+        gsap.to('#productText3', {
+          yPercent: 50,
+          autoAlpha: 0,
+          duration: 0.5
+        });
+
+        gsap.to('#productLogo3', {
+          autoAlpha: 0,
+          yPercent: 0,
+          filter: 'blur(5px)',
+          duration: 0.3,
+          ease: 'none'
+        });
+
+        logoDone3 = false;
+        forwardDone3 = false;
+
+        animated2.playForwardAnimation().then(() => {
+          forwardDone2 = true;
+          ShowText2();
+        });
+
+        gsap.fromTo("#productLogo2", {
+          yPercent: 0,
+          filter: 'blur(5px)',
+          autoAlpha: 0
+        }, {
+          autoAlpha: 1,
+          filter: 'blur(0px)',
+          yPercent: 30,
+          duration: 0.5,
+          delay: 0.5,
+          ease: 'none',
+          onComplete: () => {
+            logoDone2 = true;
+          }
+        });
+      }
+    });
+
+
+    let logoDone4 = false;
+    let forwardDone4 = false;
+
+    const ShowText4 = () => {
+      const trigger4 = ScrollTrigger.getById('product4Trigger');
+      if (logoDone4 && forwardDone4 && trigger4?.isActive) {
+        gsap.fromTo("#productText4", {
+          yPercent: 30,
+          autoAlpha: 0
+        }, {
+          yPercent: 20,
+          autoAlpha: 1,
+          duration: 0.5
+        });
+      }
+    };
+
+    ScrollTrigger.create({
+      id: 'product4Trigger',
+      trigger: "#Product4Container",
+      start: "+=2700",
+      end: "980% center",
+      scrub: false,
+      scroller: "#smooth-wrapper",
+      // markers: true,
+      onEnter: () => {
+        hideAllProductVisuals();
+
+        animated3.playReverseAnimation();
+        animated3.hideproduct();
+
+        logoDone4 = false;
+        forwardDone4 = false;
+
+        animated4.playForwardAnimation().then(() => {
+          forwardDone4 = true;
+          ShowText4();
+        });
+
+        gsap.fromTo("#productLogo4", {
+          yPercent: 0,
+          filter: 'blur(5px)',
+          autoAlpha: 0
+        }, {
+          autoAlpha: 1,
+          filter: 'blur(0px)',
+          yPercent: 30,
+          duration: 0.5,
+          delay: 0.5,
+          ease: 'none',
+          onComplete: () => {
+            logoDone4 = true;
+            ShowText4();
+          }
+        });
+      },
+      onLeaveBack: () => {
+        hideAllProductVisuals();
+        animated4.playReverseAnimation();
+        animated4.hideproduct();
+
+        gsap.to('#productText4', {
+          yPercent: 50,
+          autoAlpha: 0,
+          duration: 0.5
+        });
+
+        gsap.to('#productLogo4', {
+          autoAlpha: 0,
+          yPercent: 0,
+          filter: 'blur(5px)',
+          duration: 0.3,
+          ease: 'none'
+        });
+
+        logoDone4 = false;
+        forwardDone4 = false;
+
+        animated3.playForwardAnimation().then(() => {
+          forwardDone3 = true;
+          ShowText3();
+        });
+
+        gsap.fromTo("#productLogo3", {
+          yPercent: 0,
+          filter: 'blur(5px)',
+          autoAlpha: 0
+        }, {
+          autoAlpha: 1,
+          filter: 'blur(0px)',
+          yPercent: 30,
+          duration: 0.5,
+          delay: 0.5,
+          ease: 'none',
+          onComplete: () => {
+            logoDone3 = true;
+          }
+        });
+      }
+    });
+
+
+    let logoDone5 = false;
+    let forwardDone5 = false;
+
+    const ShowText5 = () => {
+      const trigger5 = ScrollTrigger.getById('product5Trigger');
+      if (logoDone5 && forwardDone5 && trigger5?.isActive) {
+        gsap.fromTo("#productText5", {
+          yPercent: 30,
+          autoAlpha: 0
+        }, {
+          yPercent: 20,
+          autoAlpha: 1,
+          duration: 0.5
+        });
+      }
+    };
+
+    ScrollTrigger.create({
+      id: 'product5Trigger',
+      trigger: "#Product5Container",
+      start: "+=2900",
+      end: "1150% center",
+      scrub: false,
+      scroller: "#smooth-wrapper",
+      // markers: true,
+      onEnter: () => {
+        hideAllProductVisuals();
+
+        animated4.playReverseAnimation();
+        animated4.hideproduct();
+
+        logoDone5 = false;
+        forwardDone5 = false;
+
+        animated5.playForwardAnimation().then(() => {
+          forwardDone5 = true;
+          ShowText5();
+        });
+
+        gsap.fromTo("#productLogo5", {
+          yPercent: 0,
+          filter: 'blur(5px)',
+          autoAlpha: 0
+        }, {
+          autoAlpha: 1,
+          filter: 'blur(0px)',
+          yPercent: 30,
+          duration: 0.5,
+          delay: 0.5,
+          ease: 'none',
+          onComplete: () => {
+            logoDone5 = true;
+            ShowText5();
+          }
+        });
+      },
+      onLeaveBack: () => {
+        hideAllProductVisuals();
+        animated5.playReverseAnimation();
+        animated5.hideproduct();
+
+        gsap.to('#productText5', {
+          yPercent: 50,
+          autoAlpha: 0,
+          duration: 0.5
+        });
+
+        gsap.to('#productLogo5', {
+          autoAlpha: 0,
+          yPercent: 0,
+          filter: 'blur(5px)',
+          duration: 0.3,
+          ease: 'none'
+        });
+
+        logoDone5 = false;
+        forwardDone5 = false;
+
+        animated4.playForwardAnimation().then(() => {
+          forwardDone4 = true;
+          ShowText4();
+        });
+
+        gsap.fromTo("#productLogo4", {
+          yPercent: 0,
+          filter: 'blur(5px)',
+          autoAlpha: 0
+        }, {
+          autoAlpha: 1,
+          filter: 'blur(0px)',
+          yPercent: 30,
+          duration: 0.5,
+          delay: 0.5,
+          ease: 'none',
+          onComplete: () => {
+            logoDone4 = true;
+          }
+        });
+      }
+    });
 
 
 
