@@ -38,7 +38,7 @@ export class Section6Component {
   ];
 
   ngAfterViewInit(): void {
-
+    const finalTextScrollDuration = 1.5;
     //main timeLine
     this.section6Timeline = gsap.timeline({
       id: 'section6TL',
@@ -46,7 +46,7 @@ export class Section6Component {
         id: 'section6Trigger',
         trigger: '#section6',
         start: 'top top',
-        end: '+=9000 bottom',
+        end: '+=8400 bottom',
         // end: () => `+=${this.section6Timeline.duration() * 1000}`,
         scrub: true,
         pin: true,
@@ -246,7 +246,7 @@ export class Section6Component {
     }, {
       yPercent: -350,
       opacity: 0.2,
-      duration: 0.8
+      duration: finalTextScrollDuration
     }, '>+0.8');
 
 
@@ -284,7 +284,7 @@ export class Section6Component {
     }, {
       yPercent: -350,
       opacity: 0.2,
-      duration: 0.8
+      duration: finalTextScrollDuration
     }, '>+0.8');
 
 
@@ -321,7 +321,7 @@ export class Section6Component {
     }, {
       yPercent: -350,
       opacity: 0.2,
-      duration: 0.8
+      duration: finalTextScrollDuration
     }, '>+0.8');
 
 
@@ -358,7 +358,7 @@ export class Section6Component {
     }, {
       yPercent: -350,
       opacity: 0.2,
-      duration: 0.8
+      duration: finalTextScrollDuration
     }, '>+0.8');
 
 
@@ -395,7 +395,7 @@ export class Section6Component {
     }, {
       yPercent: -350,
       opacity: 0.2,
-      duration: 0.8
+      duration: finalTextScrollDuration
     }, '>+0.8');
 
 
@@ -432,7 +432,7 @@ export class Section6Component {
     }, {
       yPercent: -350,
       opacity: 0.2,
-      duration: 0.8
+      duration: finalTextScrollDuration
     }, '>+0.8');
 
 
@@ -469,7 +469,7 @@ export class Section6Component {
     }, {
       yPercent: -350,
       opacity: 0.2,
-      duration: 0.8
+      duration: finalTextScrollDuration
     }, '>+0.8');
 
 
@@ -506,8 +506,16 @@ export class Section6Component {
       opacity: 1
     }, {
       yPercent: -350,
-      opacity: 0.2,
-      duration: 0.8
+      opacity: 0.1,
+      duration: finalTextScrollDuration,
+      onComplete: () => {
+        this.disableClickEvent(this.DivisionId);
+        this.show = 0
+      },
+      onReverseComplete: () => {
+        this.enableClickEvent(this.DivisionId);
+        this.show = 1
+      }
     }, '>+0.8');
     // for (let x = ; x < 8; x++) {
     //   this.section6Timeline.fromTo(`.scroll-bg-section4`, {

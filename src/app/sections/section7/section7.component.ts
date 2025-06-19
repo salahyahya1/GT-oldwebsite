@@ -2096,21 +2096,21 @@ export class Section7Component {
         start: () => {
           return "-=1";
         },
-        end: '+=4000',
+        end: '+=3350',
         scrub: true,
         pin: true,
         // markers: true,
         pinType: 'transform',
         scroller: "#smooth-wrapper",
-        // onLeave: () => {
-        //   this.disableClickEvent();
-        // },
-        // onEnterBack: () => {
-        //   this.enableClickEvent();
-        // },
-        // onLeaveBack: () => {
-        //   this.disableClickEvent();
-        // },
+        onLeave: () => {
+          this.disableClickEvent();
+        },
+        onEnterBack: () => {
+          this.enableClickEvent();
+        },
+        onLeaveBack: () => {
+          this.disableClickEvent();
+        },
       }
     });
     let logoDone1 = false;
@@ -2139,6 +2139,8 @@ export class Section7Component {
       scroller: "#smooth-wrapper",
       // markers: true,
       onEnter: () => {
+        this.show = 1;
+        this.enableClickEvent();
         hideAllProductVisuals();
         logoDone1 = false;
         forwardDone1 = false;
@@ -2186,7 +2188,10 @@ export class Section7Component {
 
         logoDone1 = false;
         forwardDone1 = false;
+        this.show = 0
+        this.disableClickEvent()
       }
+
     });
 
 
@@ -2216,7 +2221,7 @@ export class Section7Component {
       start: () => {
         return "+=2200";
       },
-      end: "570% center",
+      end: "355% 20%",
       scrub: false,
       scroller: "#smooth-wrapper",
       // markers: true,
@@ -2330,8 +2335,8 @@ export class Section7Component {
     ScrollTrigger.create({
       id: 'product3Trigger',
       trigger: "#Product3Container",
-      start: "+=2500",
-      end: "770% center",
+      start: "+=2550",
+      end: "400% 20%",
       scrub: false,
       scroller: "#smooth-wrapper",
       // markers: true,
@@ -2366,6 +2371,7 @@ export class Section7Component {
           }
         });
       },
+
       onLeaveBack: () => {
         hideAllProductVisuals();
         animated3.playReverseAnimation();
@@ -2432,8 +2438,8 @@ export class Section7Component {
     ScrollTrigger.create({
       id: 'product4Trigger',
       trigger: "#Product4Container",
-      start: "+=2700",
-      end: "980% center",
+      start: "+=2800",
+      end: "455% 30%",
       scrub: false,
       scroller: "#smooth-wrapper",
       // markers: true,
@@ -2534,8 +2540,8 @@ export class Section7Component {
     ScrollTrigger.create({
       id: 'product5Trigger',
       trigger: "#Product5Container",
-      start: "+=2900",
-      end: "1150% center",
+      start: "+=3100",
+      end: "510% 20%",
       scrub: false,
       scroller: "#smooth-wrapper",
       // markers: true,
@@ -2612,7 +2618,15 @@ export class Section7Component {
             logoDone4 = true;
           }
         });
+      },
+      onLeave: () => {
+        this.show = 0;
+        this.disableClickEvent();
+      }, onEnterBack: () => {
+        this.show = 1;
+        this.enableClickEvent();
       }
+
     });
 
 
@@ -2631,9 +2645,29 @@ export class Section7Component {
         yPercent: 0,
       });
     };
+    const hideAllTexts = () => {
+      gsap.set([
+        '#productText', '#productText2', '#productText3', '#productText4', '#productText5'
+      ], {
+        autoAlpha: 0
+      });
+    };
+  }
+  private handleClick = (event: Event) => {
+    window.open('/play', '_blank');
+  };
+
+  enableClickEvent() {
+    document.body.addEventListener('click', this.handleClick);
+
 
   }
 
+  disableClickEvent() {
+    document.body.removeEventListener('click', this.handleClick);
+
+
+  }
 }
 
 
