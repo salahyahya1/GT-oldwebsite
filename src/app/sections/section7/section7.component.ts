@@ -2117,7 +2117,8 @@ export class Section7Component {
     let forwardDone1 = false;
 
     const ShowText1 = () => {
-      if (logoDone1 && forwardDone1 && ScrollTrigger.getById('product1Trigger')?.direction === 1) {
+      const trigger1 = ScrollTrigger.getById('product1Trigger');
+      if (logoDone1 && forwardDone1 && trigger1?.isActive) {
         gsap.fromTo("#productText", {
           yPercent: 30,
           autoAlpha: 0
@@ -2133,7 +2134,7 @@ export class Section7Component {
       id: 'product1Trigger',
       trigger: "#Product1Container",
       start: "300% center",
-      end: "bottom center",
+      end: "360% center",
       scrub: false,
       scroller: "#smooth-wrapper",
       // markers: true,
@@ -2160,7 +2161,7 @@ export class Section7Component {
           ease: 'none',
           onComplete: () => {
             logoDone1 = true;
-            // ShowText1();
+            ShowText1();
           }
         });
       },
@@ -2194,7 +2195,8 @@ export class Section7Component {
     let forwardDone2 = false;
 
     const ShowText2 = () => {
-      if (logoDone2 && forwardDone2 && ScrollTrigger.getById('product2Trigger')?.direction === 1) {
+      const trigger2 = ScrollTrigger.getById('product2Trigger');
+      if (logoDone2 && forwardDone2 && trigger2?.isActive) {
         gsap.fromTo("#productText2", {
           yPercent: 30,
           autoAlpha: 0
@@ -2221,18 +2223,18 @@ export class Section7Component {
         // 1. Reverse previous (product1)
         animated1.playReverseAnimation();
         animated1.hideproduct();
-        gsap.to('#productText', {
-          yPercent: 50,
-          autoAlpha: 0,
-          duration: 0.5
-        });
-        gsap.to('#productLogo', {
-          autoAlpha: 0,
-          yPercent: 0,
-          filter: 'blur(5px)',
-          duration: 0.3,
-          ease: 'none'
-        });
+        // gsap.to('#productText', {
+        //   yPercent: 50,
+        //   autoAlpha: 0,
+        //   duration: 0.5
+        // });
+        // gsap.to('#productLogo', {
+        //   autoAlpha: 0,
+        //   yPercent: 0,
+        //   filter: 'blur(5px)',
+        //   duration: 0.3,
+        //   ease: 'none'
+        // });
 
         // 2. Play current (product2)
         logoDone2 = false;
@@ -2301,7 +2303,6 @@ export class Section7Component {
           ease: 'none',
           onComplete: () => {
             logoDone1 = true;
-            // ShowText1();
           }
         });
       }
