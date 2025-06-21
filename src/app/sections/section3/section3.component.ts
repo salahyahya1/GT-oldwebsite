@@ -15,6 +15,8 @@ gsap.registerPlugin(ScrollTrigger);
 })
 export class Section3Component implements AfterViewInit {
   @Output() showVideoContainer = new EventEmitter<void>();
+  private section3Timeline!: GSAPTimeline;
+  visiblty: number = 0;
   ngAfterViewInit(): void {
     gsap.set('#section3Text', {
       opacity: 0,
@@ -22,36 +24,70 @@ export class Section3Component implements AfterViewInit {
       filter: 'blur(20px)',
       zIndex: 8,
     });
+
+    this.section3Timeline = gsap.timeline({
+      id: 'section3TL',
+      scrollTrigger: {
+        id: 'section3Trigger',
+        trigger: '#section3',
+        start: 'top top',
+        end: '+=1300',
+        scrub: true,
+        pin: true,
+        // markers: true,
+        pinType: 'transform',
+        scroller: "#smooth-wrapper",
+        onLeave: () => {
+          this.removeClickListener();
+          this.visiblty = 0
+        },
+        onLeaveBack: () => {
+          this.removeClickListener();
+          this.visiblty = 0
+        },
+        onEnterBack: () => {
+          this.addClickListener();
+          this.visiblty = 1
+        },
+      },
+    });
     gsap.to('#section3Text', {
       opacity: 1,
-      duration: 0.2,
+      duration: 2,
       yPercent: 0,
       filter: 'blur(0px)',
       ease: 'power2.inOut',
       scrollTrigger: {
         trigger: '#section3',
-        start: 'top top',
-        end: 'bottom+=50% top',
+        start: 'top',
+        end: 'bottom top',
         scrub: true,
         // markers: true,
-        pin: true,
-        pinType: "transform",
+        // pinType: "transform",
         // pinSpacing: false,
-        scroller: "#smooth-wrapper",
-        onEnter: () => {
-          this.addClickListener();
-        },
-        onEnterBack: () => {
-          this.addClickListener();
-        },
+        // scroller: "#smooth-wrapper",
+        // onEnter: () => {
+        //   this.addClickListener();
+        // },
+        // onEnterBack: () => {
+        //   this.addClickListener();
+        // },
         onLeave: () => {
           this.removeClickListener();
         },
-        onLeaveBack: () => {
-          this.removeClickListener();
-        }
+        // onLeaveBack: () => {
+        //   this.removeClickListener();
+        // }
+      },
+      onComplete: () => {
+        this.addClickListener();
+        console.log("complete");
+        this.visiblty = 1
       },
       onReverseComplete: () => {
+        // this.addClickListener();
+        // this.visiblty = 1
+        // this.removeClickListener();
         gsap.set('#section3Text', {
           opacity: 0,
           yPercent: 350,

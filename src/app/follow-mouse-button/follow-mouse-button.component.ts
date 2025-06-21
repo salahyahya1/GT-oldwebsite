@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild, AfterViewInit, Input } from '@angular/core';
 import { RouterModule, Router } from '@angular/router';
 
 @Component({
@@ -10,7 +10,7 @@ import { RouterModule, Router } from '@angular/router';
 })
 export class FollowMouseButtonComponent implements AfterViewInit {
   @ViewChild('buttonRef', { static: true }) buttonRef!: ElementRef<HTMLDivElement>;
-
+  @Input() opacity: number = 1
   constructor(private router: Router) { }
 
   ngAfterViewInit() {
