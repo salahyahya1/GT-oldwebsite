@@ -323,8 +323,8 @@ export class Section4Component {
       trigger: this.readButtonTrigger.nativeElement,
       // start: '464% top',
       // end: '550% 80%',
-      start: '200% top',
-      end: '310% 80%',
+      start: '470% top',
+      end: '580% 80%',
       // pin: true,
       onEnter: () => {
         this.enableClickEvent()

@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, ViewChild, AfterViewInit, Input } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild, AfterViewInit, Input, Output, EventEmitter } from '@angular/core';
 import { RouterModule, Router } from '@angular/router';
 
 @Component({
@@ -11,6 +11,8 @@ import { RouterModule, Router } from '@angular/router';
 export class FollowMouseButtonComponent implements AfterViewInit {
   @ViewChild('buttonRef', { static: true }) buttonRef!: ElementRef<HTMLDivElement>;
   @Input() opacity: number = 1
+
+  @Output() playClicked = new EventEmitter<void>();
   constructor(private router: Router) { }
 
   ngAfterViewInit() {
@@ -33,6 +35,7 @@ export class FollowMouseButtonComponent implements AfterViewInit {
 
   @HostListener('click')
   onClick() {
-    this.router.navigate(['/play']);
+    this.playClicked.emit();
+    // this.router.navigate(['/play']);
   }
 }

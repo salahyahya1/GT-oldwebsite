@@ -1,10 +1,9 @@
-import { Component, AfterViewInit, Output, EventEmitter } from '@angular/core';
+import { Component, AfterViewInit, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { ReadMoreButtonComponent } from '../../read-more-button/read-more-button.component';
 import { FollowMouseButtonComponent } from '../../follow-mouse-button/follow-mouse-button.component';
 import { CommonModule } from '@angular/common';
-
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
@@ -15,6 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
 })
 export class Section3Component implements AfterViewInit {
   @Output() showVideoContainer = new EventEmitter<void>();
+  @ViewChild('section3') section3!: ElementRef;
   private section3Timeline!: GSAPTimeline;
   visiblty: number = 0;
   ngAfterViewInit(): void {
@@ -72,9 +72,9 @@ export class Section3Component implements AfterViewInit {
         // onEnterBack: () => {
         //   this.addClickListener();
         // },
-        onLeave: () => {
-          this.removeClickListener();
-        },
+        // onLeave: () => {
+        //   this.removeClickListener();
+        // },
         // onLeaveBack: () => {
         //   this.removeClickListener();
         // }
@@ -128,9 +128,8 @@ export class Section3Component implements AfterViewInit {
   // }
 
   destroy() {
-    const body = document.body;
     const logoImage = document.getElementById('mainLogo') as HTMLImageElement | null;
-    console.log('Logo Image:', logoImage);
+    // console.log('Logo Image:', logoImage);
     if (logoImage) {
       logoImage.classList.remove('!hidden');
     }
@@ -141,26 +140,33 @@ export class Section3Component implements AfterViewInit {
 
 
   clickHandler = (event: Event) => {
-    const body = document.body;
-    if (body.contains(event.target as Node)) {
-      this.show = true;
-      const logoImage = document.getElementById('mainLogo') as HTMLImageElement | null;
-      if (logoImage) {
-        logoImage.classList.add('!hidden');
-        this.showVideoContainer.emit();
-      }
+    // if (this.section3.nativeElement.contains(event.target)) {
+    this.show = true;
+    const logoImage = document.getElementById('mainLogo') as HTMLImageElement | null;
+    if (logoImage) {
+      logoImage.classList.add('!hidden');
+      this.showVideoContainer.emit();
     }
+    // }
   };
 
   addClickListener() {
-    document.body.addEventListener('click', this.clickHandler);
+    this.section3.nativeElement.addEventListener('click', this.clickHandler);
     console.log('Click listener added');
   }
 
   removeClickListener() {
-    document.body.removeEventListener('click', this.clickHandler);
+    this.section3.nativeElement.removeEventListener('click', this.clickHandler);
     console.log('Click listener removed');
-    this.destroy(); // رجع الوضع زي ما كان
+    this.destroy();
+  }
+  onPlayClick() {
+    this.show = true;
+    const logoImage = document.getElementById('mainLogo') as HTMLImageElement | null;
+    if (logoImage) {
+      logoImage.classList.add('!hidden');
+    }
+    this.showVideoContainer.emit();
   }
 
 }

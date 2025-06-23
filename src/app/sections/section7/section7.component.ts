@@ -1963,7 +1963,8 @@ export class Section7Component {
   // currentImageUrl5: string = '/website materials/products images/spritesheet-sare3sar2-01.png';
   currentImageUrl5: string = '/website materials/products images/spritesheet-sare4.png';
 
-  currentImageUrl6: string = '/website materials/products images/Nested-Sequence-04-ezgif.com-gif-to-sprite-converter-01-02.png';
+  currentImageUrl6: string = '/website materials/products images/PLAYIT2-red.png';
+  currentImageUrl7: string = '/website materials/products images/etmn-ss.png';
   // currentImageUrl: string = '/website materials/products images/ezgif-2d2d592b3c242f.png';
   // currentImageUrl1: string = '/website materials/products images/ezgif-24f1a35741a66b.png';
   // currentImageUrl2: string = '/website materials/products images/ezgif-29a6e3a1f068d0.png';
@@ -1975,19 +1976,24 @@ export class Section7Component {
   @ViewChild('sequence1', { static: true }) sequence1!: ElementRef;
   @ViewChild('myIcon', { static: true }) myIcon!: ElementRef<SVGElement>;
 
+  @ViewChild('section7') section7!: ElementRef;
   ngAfterViewInit(): void {
-    const [animated1, animated2, animated3, animated4, animated5] = this.animatedSequences.toArray();
+    const [animated1, animated2, animated3, animated4, animated5, animated6] = this.animatedSequences.toArray();
     gsap.registerPlugin(ScrollTrigger);
     gsap.set('#productText', { autoAlpha: 0 })
     gsap.set('#productText2', { autoAlpha: 0 })
     gsap.set('#productText3', { autoAlpha: 0 })
     gsap.set('#productText4', { autoAlpha: 0 })
     gsap.set('#productText5', { autoAlpha: 0 })
+    gsap.set('#productText6', { autoAlpha: 0 })
+    gsap.set('#productText7', { autoAlpha: 0 })
     gsap.set('#productLogo', { autoAlpha: 0 })
     gsap.set('#productLogo2', { autoAlpha: 0 })
     gsap.set('#productLogo3', { autoAlpha: 0 })
     gsap.set('#productLogo4', { autoAlpha: 0 })
     gsap.set('#productLogo5', { autoAlpha: 0 })
+    gsap.set('#productLogo6', { autoAlpha: 0 })
+    gsap.set('#productLogo7', { autoAlpha: 0 })
 
     const buttonDuration = 1;
     const borderStartDuration = buttonDuration;
@@ -2096,7 +2102,7 @@ export class Section7Component {
         start: () => {
           return "-=1";
         },
-        end: '+=3350',
+        end: '+=4000',
         scrub: true,
         pin: true,
         // markers: true,
@@ -2619,27 +2625,238 @@ export class Section7Component {
           }
         });
       },
-      onLeave: () => {
-        this.show = 0;
-        this.disableClickEvent();
-      }, onEnterBack: () => {
-        this.show = 1;
-        this.enableClickEvent();
-      }
-
     });
+
+
+
+    let logoDone6 = false;
+    let forwardDone6 = false;
+
+    const ShowText6 = () => {
+      const trigger6 = ScrollTrigger.getById('product6Trigger');
+      if (logoDone6 && forwardDone6 && trigger6?.isActive) {
+        hideAllTexts();
+        gsap.fromTo("#productText6", {
+          yPercent: 30,
+          autoAlpha: 0
+        }, {
+          yPercent: 20,
+          autoAlpha: 1,
+          duration: 0.5
+        });
+      }
+    };
+
+
+    ScrollTrigger.create({
+      id: 'product6Trigger',
+      trigger: "#Product6Container",
+      start: "+=3400",
+      end: "565% 20%",
+      scrub: false,
+      scroller: "#smooth-wrapper",
+      // markers: true,
+      onEnter: () => {
+        hideAllProductVisuals();
+
+        animated5.playReverseAnimation();
+        animated5.hideproduct();
+
+        logoDone6 = false;
+        forwardDone6 = false;
+
+        const animated6 = this.animatedSequences.toArray()[5]; // تأكد إن ده هو السادس
+
+        animated6.playForwardAnimation().then(() => {
+          forwardDone6 = true;
+          ShowText6();
+        });
+
+        gsap.fromTo("#productLogo6", {
+          yPercent: 0,
+          filter: 'blur(5px)',
+          autoAlpha: 0
+        }, {
+          autoAlpha: 1,
+          filter: 'blur(0px)',
+          yPercent: 30,
+          duration: 0.5,
+          delay: 0.5,
+          ease: 'none',
+          onComplete: () => {
+            logoDone6 = true;
+            ShowText6();
+          }
+        });
+      },
+      onLeaveBack: () => {
+        hideAllProductVisuals();
+        const animated6 = this.animatedSequences.toArray()[5];
+        animated6.playReverseAnimation();
+        animated6.hideproduct();
+
+        gsap.to('#productText6', {
+          yPercent: 50,
+          autoAlpha: 0,
+          duration: 0.5
+        });
+
+        gsap.to('#productLogo6', {
+          autoAlpha: 0,
+          yPercent: 0,
+          filter: 'blur(5px)',
+          duration: 0.3,
+          ease: 'none'
+        });
+
+        logoDone6 = false;
+        forwardDone6 = false;
+
+        animated5.playForwardAnimation().then(() => {
+          forwardDone5 = true;
+          ShowText5();
+        });
+
+        gsap.fromTo("#productLogo5", {
+          yPercent: 0,
+          filter: 'blur(5px)',
+          autoAlpha: 0
+        }, {
+          autoAlpha: 1,
+          filter: 'blur(0px)',
+          yPercent: 30,
+          duration: 0.5,
+          delay: 0.5,
+          ease: 'none',
+          onComplete: () => {
+            logoDone5 = true;
+          }
+        });
+      }
+    });
+
+
+    let logoDone7 = false;
+    let forwardDone7 = false;
+
+    const ShowText7 = () => {
+      const trigger7 = ScrollTrigger.getById('product7Trigger');
+      if (logoDone7 && forwardDone7 && trigger7?.isActive) {
+        hideAllTexts();
+        gsap.fromTo("#productText7", {
+          yPercent: 30,
+          autoAlpha: 0
+        }, {
+          yPercent: 20,
+          autoAlpha: 1,
+          duration: 0.5
+        });
+      }
+    };
+
+    ScrollTrigger.create({
+      id: 'product7Trigger',
+      trigger: "#Product7Container",
+      start: "+=3700",
+      end: "615% center",
+      scrub: false,
+      scroller: "#smooth-wrapper",
+      // markers: true,
+      onEnter: () => {
+        hideAllProductVisuals();
+
+        const animated6 = this.animatedSequences.toArray()[5];
+        animated6.playReverseAnimation();
+        animated6.hideproduct();
+
+        logoDone7 = false;
+        forwardDone7 = false;
+
+        const animated7 = this.animatedSequences.toArray()[6]; // animated7
+
+        animated7.playForwardAnimation().then(() => {
+          forwardDone7 = true;
+          ShowText7();
+        });
+
+        gsap.fromTo("#productLogo7", {
+          yPercent: 0,
+          filter: 'blur(5px)',
+          autoAlpha: 0
+        }, {
+          autoAlpha: 1,
+          filter: 'blur(0px)',
+          yPercent: 30,
+          duration: 0.5,
+          delay: 0.5,
+          ease: 'none',
+          onComplete: () => {
+            logoDone7 = true;
+            ShowText7();
+          }
+        });
+      },
+
+      onLeaveBack: () => {
+        hideAllProductVisuals();
+
+        const animated7 = this.animatedSequences.toArray()[6];
+        animated7.playReverseAnimation();
+        animated7.hideproduct();
+
+        gsap.to('#productText7', {
+          yPercent: 50,
+          autoAlpha: 0,
+          duration: 0.5
+        });
+
+        gsap.to('#productLogo7', {
+          autoAlpha: 0,
+          yPercent: 0,
+          filter: 'blur(5px)',
+          duration: 0.3,
+          ease: 'none'
+        });
+
+        logoDone7 = false;
+        forwardDone7 = false;
+
+        const animated6 = this.animatedSequences.toArray()[5];
+        animated6.playForwardAnimation().then(() => {
+          forwardDone6 = true;
+          ShowText6();
+        });
+
+        gsap.fromTo("#productLogo6", {
+          yPercent: 0,
+          filter: 'blur(5px)',
+          autoAlpha: 0
+        }, {
+          autoAlpha: 1,
+          filter: 'blur(0px)',
+          yPercent: 30,
+          duration: 0.5,
+          delay: 0.5,
+          ease: 'none',
+          onComplete: () => {
+            logoDone6 = true;
+          }
+        });
+      }
+    });
+
 
 
 
     const hideAllProductVisuals = () => {
       gsap.killTweensOf([
-        '#productText', '#productText2', '#productText3', '#productText4', '#productText5',
-        '#productLogo', '#productLogo2', '#productLogo3', '#productLogo4', '#productLogo5'
+        '#productText', '#productText2', '#productText3', '#productText4', '#productText5', '#productText6', '#productText7',
+        '#productLogo', '#productLogo2', '#productLogo3', '#productLogo4', '#productLogo5', '#productLogo6', '#productLogo7',
       ]);
 
       gsap.set([
-        '#productText', '#productText2', '#productText3', '#productText4', '#productText5',
-        '#productLogo', '#productLogo2', '#productLogo3', '#productLogo4', '#productLogo5'
+        '#productText', '#productText2', '#productText3', '#productText4', '#productText5', '#productText6', '#productText7',
+        '#productLogo', '#productLogo2', '#productLogo3', '#productLogo4', '#productLogo5', '#productLogo6', '#productLogo7',
       ], {
         autoAlpha: 0,
         yPercent: 0,
@@ -2647,7 +2864,7 @@ export class Section7Component {
     };
     const hideAllTexts = () => {
       gsap.set([
-        '#productText', '#productText2', '#productText3', '#productText4', '#productText5'
+        '#productText', '#productText2', '#productText3', '#productText4', '#productText5', '#productText6', '#productText7'
       ], {
         autoAlpha: 0
       });
@@ -2658,13 +2875,13 @@ export class Section7Component {
   };
 
   enableClickEvent() {
-    document.body.addEventListener('click', this.handleClick);
+    this.section7.nativeElement.addEventListener('click', this.handleClick);
 
 
   }
 
   disableClickEvent() {
-    document.body.removeEventListener('click', this.handleClick);
+    this.section7.nativeElement.removeEventListener('click', this.handleClick);
 
 
   }

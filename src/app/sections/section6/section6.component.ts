@@ -19,11 +19,12 @@ export class Section6Component {
   show = 0;
   // @ViewChildren(Section6bgChangerComponent) bgChangers!: QueryList<Section6bgChangerComponent>;
   @ViewChild('DivisionsTrigger', { static: true }) DivisionsTrigger!: ElementRef
+  @ViewChild('section6') section6!: ElementRef
 
 
   public sections = [
     { bgUrl: './website materials/Divisions/divisions-01.jpg', text: 'Delivering complete telecom and IT solutions from design to support, empowering clients to stay ahead with optimized solutions', logo: './website materials/logos/GT LOGOS All Divisions (2)-01.png' },
-    { bgUrl: './website materials/Divisions/divisions-02.jpg', text: 'Your trusted partner in managing content and growing your digital presence', logo: './website materials/logos/GT LOGOS All Divisions (2)-02.png' },
+    { bgUrl: './website materials/Divisions/divisions-02.jpg', text: 'Your trusted partner in managing content and growing your digital presence', logo: './website materials/logos/grand networks.png' },
     { bgUrl: './website materials/Divisions/divisions-03.jpg', text: 'Empowering businesses with tailored outsourcing solutions across IT, finance, HR, and more  ', logo: './website materials/logos/GT LOGOS All Divisions (2)-03.png' },
 
     { bgUrl: './website materials/Divisions/divisions-04.jpg', text: 'anything is possible with the proper dedication and planning.Our team is trained to help clients reach their ultimate goals and full potential', logo: './website materials/logos/GT LOGOS All Divisions (2)-04.png' },
@@ -614,16 +615,15 @@ export class Section6Component {
   };
 
   enableClickEvent(Id: number) {
-    document.body.addEventListener('click', this.handleClick);
+    this.section6.nativeElement.addEventListener('click', this.handleClick);
     console.log(Id);
     console.log("clicked");
 
   }
 
   disableClickEvent(Id: number) {
-    document.body.removeEventListener('click', this.handleClick);
+    this.section6.nativeElement.removeEventListener('click', this.handleClick);
     console.log(Id);
-
   }
 
 }

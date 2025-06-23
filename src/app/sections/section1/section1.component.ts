@@ -301,7 +301,7 @@ const tl = gsap.timeline({
     // });
 
     gsap.set(elements, {
-      opacity: 0,
+      opacity: 0, 
       y: 80,
       scale: 0.6,
       letterSpacing: "0.5em", // تباعد الحروف
@@ -333,7 +333,7 @@ const tl = gsap.timeline({
         duration: 1,
         stagger: 0.15,
         ease: "back.out(1.7)",
-        toggleActions: "play none none reverse",
+        // toggleActions: "play none none reverse",
       });
     });
 
