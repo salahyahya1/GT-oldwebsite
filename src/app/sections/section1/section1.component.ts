@@ -5,9 +5,10 @@ import ScrollTrigger from 'gsap/ScrollTrigger';
 import SplitText from 'gsap/SplitText';
 import { TextPlugin } from 'gsap/TextPlugin';
 import { CommonModule } from '@angular/common';
-
+import { RobotControlService } from '../../shared/robot-container/service/robot-control.service';
 import ScrollSmoother from 'gsap/ScrollSmoother';
 import { AnimationControlService } from '../../shared/section-manager.service';
+// import * as THREE from 'three';
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 // gsap.registerPlugin(ScrollTrigger);
 
@@ -68,6 +69,27 @@ export class Section1Component {
                 trigger.disable();
               }
             });
+
+
+            // const robotService = this.robotControlService;
+// robotService.playAnimation();
+// let t2 = gsap.to({}, {
+//   duration: 1.5,
+//   onUpdate: () => {
+//     const progress = t2.progress(); 
+//     robotService.moveToProgress(progress, [
+//       new THREE.Vector3(-2, 0.5, 0),
+//       new THREE.Vector3(3, 1, 0),
+
+//       // new THREE.Vector3(2, -5, 0),
+//       // new THREE.Vector3(5, -5, 5),
+//     ]);
+//   },
+//   onStart: () => {
+//     // robotService.playAnimation();
+//   }
+  
+// });
           },
           onEnterBack: () => {
             // نعيد تشغيل الأنيميشنز
@@ -190,6 +212,37 @@ export class Section1Component {
                   const curtainTL = gsap.timeline({
                     onComplete: () => {
                       this.animateTextSequence();
+
+// const robotService = this.robotControlService;
+// // robotService.playAnimation();
+// let tl = gsap.to({}, {
+//   duration: 1.5,
+//   onStart:()=>{
+//         // robotService.rotateRobotY(30);
+//         // robotService.rotateRobotX(30);
+//         // robotService.rotateRobotY(-90);
+//         // robotService.rotateRobotZ(30);
+//         // robotService.rotateRobotY(Math.PI); // يدور 180 درجة
+//         // robotService.rotateRobotZ(Math.PI / 2); // يدور حول Z
+//         // robotService.rotateRobotX(-Math.PI / 2); // يدور 90 درجة حول X ليبقى أفقي
+
+//   },
+//   onUpdate: () => {
+//     const progress = tl.progress(); 
+//     robotService.moveToProgress(progress, [
+//       new THREE.Vector3(-7, 1, 0),
+//       new THREE.Vector3(-2, 0.5, 0),
+//       // new THREE.Vector3(2, -5, 0),
+//       // new THREE.Vector3(5, -5, 5),
+//     ]);
+//   },
+//   onComplete: () => {
+//             // robotService.rotateRobotY(Math.PI / 4);
+//         // // robotService.rotateRobotZ(0); // يدور حول Z
+//         // robotService.rotateRobotX(-Math.PI / 2); // يدور 90 درجة حول X ليبقى أفقي
+//     robotService.playAnimation();
+  // }
+// });
                     }
                   });
 

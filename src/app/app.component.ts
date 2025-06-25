@@ -14,7 +14,8 @@ import ScrollTrigger from 'gsap/ScrollTrigger';
 import ScrollSmoother from 'gsap/ScrollSmoother';
 import { PlayComponent } from './pages/play/play.component';
 import { VideoContainerComponent } from './video-container/video-container.component';
-
+// import { RobotContainerComponent } from './shared/robot-container/robot-container.component';
+// import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 @Component({
   selector: 'app-root',
@@ -82,6 +83,8 @@ export class AppComponent implements OnInit, AfterViewInit {
       duration: 0.8,
       ease: "power2.inOut",
     });
+
+
 
     // gsap.config({
     //   force3D: true,

@@ -18,9 +18,10 @@
   pointer-events: auto;
   text-decoration: none;
   cursor: pointer;
-  left: 0;
-  top: 0;
+  left: -50px;
+  top: -45px;
   z-index: 10000;
+  transform: translate(-50%, -50%);
 
 }
 
