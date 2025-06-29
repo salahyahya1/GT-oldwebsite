@@ -23,7 +23,7 @@ export class Section3Component implements AfterViewInit {
     const [animated1] = this.animatedSequences.toArray();
     gsap.set('#section3Text', {
       opacity: 0,
-      yPercent: 350,
+      yPercent: 400,
       filter: 'blur(20px)',
       zIndex: 8,
     });
@@ -42,7 +42,7 @@ export class Section3Component implements AfterViewInit {
         scroller: "#smooth-wrapper",
         onEnter: () => {
           gsap.to("#robot_container2", { autoAlpha: 1 })
-          // animated1.playForwardAnimation3();
+          animated1.playForwardAnimation3();
         },
         onLeave: () => {
           this.removeClickListener();
@@ -55,56 +55,89 @@ export class Section3Component implements AfterViewInit {
         onEnterBack: () => {
           this.addClickListener();
           this.visiblty = 1
-        },
-      },
-    });
-    gsap.to('#section3Text', {
-      opacity: 1,
-      duration: 2,
-      yPercent: 0,
-      filter: 'blur(0px)',
-      ease: 'power2.inOut',
-      scrollTrigger: {
-        trigger: '#section3',
-        start: 'top',
-        end: 'bottom top',
-        scrub: true,
-        // markers: true,
-        // pinType: "transform",
-        // pinSpacing: false,
-        // scroller: "#smooth-wrapper",
-        // onEnter: () => {
-        //   this.addClickListener();
-        // },
-        // onEnterBack: () => {
-        //   this.addClickListener();
-        // },
-        onLeave: () => {
           gsap.set("robot_container2", { autoAlpha: 0 })
+          animated1.playReverseAnimation3()
+
         },
-        // onLeaveBack: () => {
-        //   this.removeClickListener();
-        // }
       },
-      onStart: () => {
-        animated1.playForwardAnimation3();
-      },
-      onComplete: () => {
-        this.addClickListener();
-        console.log("complete");
-        this.visiblty = 1
-      },
-      onReverseComplete: () => {
-        // this.addClickListener();
-        // this.visiblty = 1
-        // this.removeClickListener();
-        gsap.set('#section3Text', {
-          opacity: 0,
-          yPercent: 350,
-          filter: 'blur(20px)',
-        });
-      }
     });
+    console.log(animated1.showText);
+
+    // if (animated1.showText == 1) {
+    //   console.log("kjsfjksbfkbfs");
+
+    //   gsap.to('#section3Text', {
+    //     opacity: 1,
+    //     duration: 10,
+    //     yPercent: 0,
+    //     filter: 'blur(0px)',
+    //     ease: 'power2.inOut',
+    //     // scrollTrigger: {
+    //     //   trigger: '#section3',
+    //     //   start: 'top',
+    //     //   end: 'bottom 25%',
+    //     //   scrub: true,
+    //     //   markers: true,
+    //     //   // pinType: "transform",
+    //     //   // pinSpacing: false,
+    //     //   // scroller: "#smooth-wrapper",
+    //     //   // onEnter: () => {
+    //     //   //   this.addClickListener();
+    //     //   // },
+    //     //   // onEnterBack: () => {
+    //     //   //   gsap.set("robot_container2", { autoAlpha: 0 })
+    //     //   //   animated1.playReverseAnimation()
+    //     //   // },
+    //     //   onLeave: () => {
+    //     //     gsap.set("robot_container2", { autoAlpha: 0 })
+    //     //   },
+    //     //   // onLeaveBack: () => {
+    //     //   //   this.removeClickListener();
+    //     //   // }
+    //     // },
+    //     onStart: () => {
+    //       // animated1.playForwardAnimation3();
+    //     },
+    //     onComplete: () => {
+    //       this.addClickListener();
+    //       console.log("complete");
+    //       this.visiblty = 1
+    //     },
+    //     onReverseComplete: () => {
+    //       // this.addClickListener();
+    //       // this.visiblty = 1
+    //       // this.removeClickListener();
+    //       gsap.set('#section3Text', {
+    //         opacity: 0,
+    //         yPercent: 350,
+    //         filter: 'blur(20px)',
+    //       });
+    //     }
+    //   });
+    // }
+    animated1.playForwardAnimation3(() => {
+      console.log("وصل للفريم 36");
+
+      gsap.to('#section3Text', {
+        opacity: 1,
+        duration: 2,
+        yPercent: 0,
+        filter: 'blur(0px)',
+        ease: 'power2.inOut',
+        onComplete: () => {
+          this.addClickListener();
+          this.visiblty = 1;
+        },
+        onReverseComplete: () => {
+          gsap.set('#section3Text', {
+            opacity: 0,
+            yPercent: 350,
+            filter: 'blur(20px)',
+          });
+        }
+      });
+    });
+
 
   }
 

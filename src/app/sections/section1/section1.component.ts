@@ -222,7 +222,7 @@ export class Section1Component {
                         y: '17px',
                         duration: 0.7,
                         onStart: () => {
-                          animated1.playForwardAnimation2();
+                          animated1.playForwardAnimation2(3);
                         }
                       })
                     },

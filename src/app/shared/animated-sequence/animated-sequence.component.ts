@@ -32,7 +32,7 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
   @Input() spriteWidth: number = 3302;
   @Input() spriteHeight: number = 4834;
   currentImageUrl: string = '/website materials/products images/use this/ezgif-2d2d592b3c242f.png';
-
+  showText = 0
   lastfram!: number
 
   private scrollTrigger!: ScrollTrigger;
@@ -372,16 +372,63 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
     });
   }
 
-  playForwardAnimation2(): Promise<void> {
-    this.renderer.addClass(this.imageContainer.nativeElement.parentElement, 'visible');
-    let currentFrame = 13;
-    const frameDuration = 35; // بالميلي ثانية
+  // playForwardAnimation2(): Promise<void> {
+  //   this.renderer.addClass(this.imageContainer.nativeElement.parentElement, 'visible');
+  //   let currentFrame = 13;
+  //   const frameDuration = 35; // بالميلي ثانية
 
+  //   this.isPlayingForward = true;
+  //   this.isPlayingReverse = false;
+
+  //   return new Promise((resolve) => {
+  //     let lastTime = performance.now();
+
+  //     const animate = (time: number) => {
+  //       if (!this.isPlayingForward) {
+  //         resolve();
+  //         return;
+  //       }
+
+  //       if (time - lastTime >= frameDuration) {
+  //         this.showFrame(currentFrame);
+  //         currentFrame++;
+  //         lastTime = time;
+  //       }
+
+  //       if (currentFrame < this.totalFrames) {
+  //         requestAnimationFrame(animate);
+  //       } else {
+  //         if (currentFrame == this.totalFrames) {
+  //           this.currentFrame = 36;
+  //           requestAnimationFrame(animate);
+  //         } else {
+  //           this.showFrame(this.totalFrames);
+  //           this.isPlayingForward = false;
+  //           resolve();
+  //         }
+  //       }
+  //     };
+
+  //     requestAnimationFrame(animate);
+  //   });
+  // }
+  playForwardAnimation2(loopTimes: number = 1): Promise<void> {
+    this.renderer.addClass(this.imageContainer.nativeElement.parentElement, 'visible');
+    let startFrameFirstTime: number = 13;
+    let startFrameLoop: number = 52;
+    const frameDuration = 35; // بالميلي ثانية
+    // const endFrame = this.totalFrames;
+    const endFrame = 64;
+    const endFrameLoop: number = 64;
     this.isPlayingForward = true;
     this.isPlayingReverse = false;
 
     return new Promise((resolve) => {
       let lastTime = performance.now();
+      let currentFrame = startFrameFirstTime;
+      let loopsDone = 0;
+      let isFirstRun = true;
+      let currentEndFrame = this.totalFrames;
 
       const animate = (time: number) => {
         if (!this.isPlayingForward) {
@@ -395,28 +442,79 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
           lastTime = time;
         }
 
-        if (currentFrame <= this.totalFrames) {
-          requestAnimationFrame(animate);
-        } else {
-          this.showFrame(this.totalFrames);
-          this.isPlayingForward = false;
-          resolve();
+        if (currentFrame > endFrame) {
+          loopsDone++;
+
+          if (loopsDone >= loopTimes) {
+            this.isPlayingForward = false;
+            resolve();
+            return;
+          } else {
+            isFirstRun = false;
+            currentFrame = startFrameLoop;
+            currentEndFrame = endFrameLoop;
+          }
         }
+
+        requestAnimationFrame(animate);
       };
 
       requestAnimationFrame(animate);
     });
   }
-  playForwardAnimation3(): Promise<void> {
+
+
+  // playForwardAnimation3(): Promise<void> {
+  //   this.renderer.addClass(this.imageContainer.nativeElement.parentElement, 'visible');
+  //   let currentFrame = 1;
+  //   const frameDuration = 30; // بالميلي ثانية
+
+  //   this.isPlayingForward = true;
+  //   this.isPlayingReverse = false;
+
+  //   return new Promise((resolve) => {
+  //     let lastTime = performance.now();
+
+  //     const animate = (time: number) => {
+  //       if (!this.isPlayingForward) {
+  //         resolve();
+  //         return;
+  //       }
+
+  //       if (time - lastTime >= frameDuration) {
+  //         this.showFrame(currentFrame);
+  //         currentFrame++;
+  //         lastTime = time;
+  //       }
+
+  //       if (currentFrame <= this.totalFrames) {
+  //         if (currentFrame == 36) {
+  //           this.showText = 1;
+  //           // requestAnimationFrame(animate);
+  //         }
+
+  //         requestAnimationFrame(animate);
+  //       } else {
+  //         this.showFrame(this.totalFrames);
+  //         this.isPlayingForward = false;
+  //         resolve();
+  //       }
+  //     };
+
+  //     requestAnimationFrame(animate);
+  //   });
+  // }
+  playForwardAnimation3(onReachFrame32?: () => void): Promise<void> {
     this.renderer.addClass(this.imageContainer.nativeElement.parentElement, 'visible');
     let currentFrame = 1;
-    const frameDuration = 35; // بالميلي ثانية
+    const frameDuration = 30;
 
     this.isPlayingForward = true;
     this.isPlayingReverse = false;
 
     return new Promise((resolve) => {
       let lastTime = performance.now();
+      let flagTriggered = false;
 
       const animate = (time: number) => {
         if (!this.isPlayingForward) {
@@ -426,6 +524,16 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
 
         if (time - lastTime >= frameDuration) {
           this.showFrame(currentFrame);
+
+          if (currentFrame === 22 && !flagTriggered) {
+            this.showText = 1;
+            flagTriggered = true;
+
+            if (onReachFrame32) {
+              onReachFrame32(); // استدعِ الكولباك هنا
+            }
+          }
+
           currentFrame++;
           lastTime = time;
         }
@@ -442,6 +550,7 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
       requestAnimationFrame(animate);
     });
   }
+
   playReverseAnimation() {
     let currentFrame = this.totalFrames;
     this.isPlayingForward = false;
@@ -458,6 +567,29 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
         // this.renderer.removeClass(this.imageContainer.nativeElement.parentElement, 'visible');
       } else {
         this.showFrame(1);
+        this.isPlayingReverse = false;
+        // this.renderer.removeClass(this.imageContainer.nativeElement.parentElement, 'visible');
+      }
+    };
+
+    animate();
+  }
+  playReverseAnimation3() {
+    let currentFrame = this.totalFrames;
+    this.isPlayingForward = false;
+    this.isPlayingReverse = true;
+
+    const animate = () => {
+      if (!this.isPlayingReverse) return;
+
+      this.showFrame(currentFrame);
+      currentFrame--;
+
+      if (currentFrame >= 28) {
+        setTimeout(animate, 40);
+        // this.renderer.removeClass(this.imageContainer.nativeElement.parentElement, 'visible');
+      } else {
+        this.showFrame(28);
         this.isPlayingReverse = false;
         // this.renderer.removeClass(this.imageContainer.nativeElement.parentElement, 'visible');
       }
@@ -500,4 +632,5 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
   //   });
   // }
 }
+
 
