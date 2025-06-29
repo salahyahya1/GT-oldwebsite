@@ -1,30 +1,33 @@
-import { Component, AfterViewInit, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
+import { Component, AfterViewInit, Output, EventEmitter, ViewChild, ElementRef, ViewChildren, QueryList } from '@angular/core';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { ReadMoreButtonComponent } from '../../read-more-button/read-more-button.component';
 import { FollowMouseButtonComponent } from '../../follow-mouse-button/follow-mouse-button.component';
 import { CommonModule } from '@angular/common';
+import { AnimatedSequenceComponent } from '../../shared/animated-sequence/animated-sequence.component'
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-section3',
-  imports: [FollowMouseButtonComponent, CommonModule],
+  imports: [FollowMouseButtonComponent, CommonModule, AnimatedSequenceComponent],
   templateUrl: './section3.component.html',
   styleUrl: './section3.component.scss'
 })
 export class Section3Component implements AfterViewInit {
   @Output() showVideoContainer = new EventEmitter<void>();
   @ViewChild('section3') section3!: ElementRef;
+  @ViewChildren(AnimatedSequenceComponent) animatedSequences!: QueryList<AnimatedSequenceComponent>;
   private section3Timeline!: GSAPTimeline;
   visiblty: number = 0;
   ngAfterViewInit(): void {
+    const [animated1] = this.animatedSequences.toArray();
     gsap.set('#section3Text', {
       opacity: 0,
       yPercent: 350,
       filter: 'blur(20px)',
       zIndex: 8,
     });
-
+    gsap.set("#robot_container2", { autoAlpha: 0 })
     this.section3Timeline = gsap.timeline({
       id: 'section3TL',
       scrollTrigger: {
@@ -37,6 +40,10 @@ export class Section3Component implements AfterViewInit {
         // markers: true,
         pinType: 'transform',
         scroller: "#smooth-wrapper",
+        onEnter: () => {
+          gsap.to("#robot_container2", { autoAlpha: 1 })
+          // animated1.playForwardAnimation3();
+        },
         onLeave: () => {
           this.removeClickListener();
           this.visiblty = 0
@@ -72,12 +79,15 @@ export class Section3Component implements AfterViewInit {
         // onEnterBack: () => {
         //   this.addClickListener();
         // },
-        // onLeave: () => {
-        //   this.removeClickListener();
-        // },
+        onLeave: () => {
+          gsap.set("robot_container2", { autoAlpha: 0 })
+        },
         // onLeaveBack: () => {
         //   this.removeClickListener();
         // }
+      },
+      onStart: () => {
+        animated1.playForwardAnimation3();
       },
       onComplete: () => {
         this.addClickListener();

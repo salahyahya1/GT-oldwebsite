@@ -1965,6 +1965,7 @@ export class Section7Component {
 
   currentImageUrl6: string = '/website materials/products images/PLAYIT2-red.png';
   currentImageUrl7: string = '/website materials/products images/etmn-ss.png';
+  // currentImageUrl7: string = '/website materials/products images/etmn-ss - Copy.png';
   // currentImageUrl: string = '/website materials/products images/ezgif-2d2d592b3c242f.png';
   // currentImageUrl1: string = '/website materials/products images/ezgif-24f1a35741a66b.png';
   // currentImageUrl2: string = '/website materials/products images/ezgif-29a6e3a1f068d0.png';

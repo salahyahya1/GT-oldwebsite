@@ -10,16 +10,19 @@ import {
 } from '@angular/core';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-animated-sequence',
   templateUrl: './animated-sequence.component.html',
   styleUrls: ['./animated-sequence.component.scss'],
+  imports: [CommonModule]
 })
 export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('imageContainer', { static: true }) imageContainer!: ElementRef;
 
   @Input() componentId: string = 'default';
+  @Input() overFlow: string = 'overflow-visible';
   @Input() totalFrames = 57;
   @Input() currentFrame = 0;
   @Input() frameWidth = 400;
@@ -195,6 +198,13 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
   //     container.appendChild(frame);
   //   }
   // }
+
+  public updateFrameFromScroll(progress: number) {
+    const frameIndex = Math.floor(progress * (this.totalFrames - 1)) + 1;
+    this.showFrame(frameIndex);
+  }
+
+
   setupFrames() {
     const container = this.imageContainer.nativeElement;
     container.innerHTML = '';
@@ -362,6 +372,76 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
     });
   }
 
+  playForwardAnimation2(): Promise<void> {
+    this.renderer.addClass(this.imageContainer.nativeElement.parentElement, 'visible');
+    let currentFrame = 13;
+    const frameDuration = 35; // بالميلي ثانية
+
+    this.isPlayingForward = true;
+    this.isPlayingReverse = false;
+
+    return new Promise((resolve) => {
+      let lastTime = performance.now();
+
+      const animate = (time: number) => {
+        if (!this.isPlayingForward) {
+          resolve();
+          return;
+        }
+
+        if (time - lastTime >= frameDuration) {
+          this.showFrame(currentFrame);
+          currentFrame++;
+          lastTime = time;
+        }
+
+        if (currentFrame <= this.totalFrames) {
+          requestAnimationFrame(animate);
+        } else {
+          this.showFrame(this.totalFrames);
+          this.isPlayingForward = false;
+          resolve();
+        }
+      };
+
+      requestAnimationFrame(animate);
+    });
+  }
+  playForwardAnimation3(): Promise<void> {
+    this.renderer.addClass(this.imageContainer.nativeElement.parentElement, 'visible');
+    let currentFrame = 1;
+    const frameDuration = 35; // بالميلي ثانية
+
+    this.isPlayingForward = true;
+    this.isPlayingReverse = false;
+
+    return new Promise((resolve) => {
+      let lastTime = performance.now();
+
+      const animate = (time: number) => {
+        if (!this.isPlayingForward) {
+          resolve();
+          return;
+        }
+
+        if (time - lastTime >= frameDuration) {
+          this.showFrame(currentFrame);
+          currentFrame++;
+          lastTime = time;
+        }
+
+        if (currentFrame <= this.totalFrames) {
+          requestAnimationFrame(animate);
+        } else {
+          this.showFrame(this.totalFrames);
+          this.isPlayingForward = false;
+          resolve();
+        }
+      };
+
+      requestAnimationFrame(animate);
+    });
+  }
   playReverseAnimation() {
     let currentFrame = this.totalFrames;
     this.isPlayingForward = false;
@@ -391,53 +471,7 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
   showproduct() {
     this.renderer.addClass(this.imageContainer.nativeElement.parentElement, 'visible');
   }
-  playForwardAnimation2() {
-    this.renderer.addClass(this.imageContainer.nativeElement.parentElement, 'visible');
-    let currentFrame = 1;
-    this.isPlayingForward = true;
-    this.isPlayingReverse = false;
 
-    const animate = () => {
-      if (!this.isPlayingForward) return;
-
-      this.showFrame(currentFrame);
-      currentFrame++;
-
-      if (currentFrame <= this.totalFrames) {
-        setTimeout(animate, 40);
-      } else {
-        this.showFrame(this.totalFrames);
-        this.isPlayingForward = false;
-
-      }
-    };
-
-    animate();
-  }
-
-  playReverseAnimation2() {
-    let currentFrame = this.totalFrames;
-    this.isPlayingForward = false;
-    this.isPlayingReverse = true;
-
-    const animate = () => {
-      if (!this.isPlayingReverse) return;
-
-      this.showFrame(currentFrame);
-      currentFrame--;
-
-      if (currentFrame >= 1) {
-        setTimeout(animate, 30);
-        this.renderer.removeClass(this.imageContainer.nativeElement.parentElement, 'visible');
-      } else {
-        this.showFrame(1);
-        this.isPlayingReverse = false;
-        this.renderer.removeClass(this.imageContainer.nativeElement.parentElement, 'visible');
-      }
-    };
-
-    animate();
-  }
   // playReverseAnimation(): Promise<void> {
   //   return new Promise((resolve) => {
   //     let currentFrame = this.totalFrames;
