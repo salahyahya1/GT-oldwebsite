@@ -2144,7 +2144,7 @@ export class Section7Component {
       end: "360% center",
       scrub: false,
       scroller: "#smooth-wrapper",
-      markers: true,
+      // markers: true,
       onEnter: () => {
         this.show = 1;
         this.enableClickEvent();
@@ -2228,10 +2228,10 @@ export class Section7Component {
       start: () => {
         return "+=2200";
       },
-      end: "355% 10%",
+      end: "355% -5%",
       scrub: false,
       scroller: "#smooth-wrapper",
-      markers: true,
+      // markers: true,
       onEnter: () => {
         hideAllProductVisuals();
         // 1. Reverse previous (product1)
@@ -2343,10 +2343,10 @@ export class Section7Component {
       id: 'product3Trigger',
       trigger: "#Product3Container",
       start: "+=2550",
-      end: "400% 10%",
+      end: "400% -5%",
       scrub: false,
       scroller: "#smooth-wrapper",
-      markers: true,
+      // markers: true,
       onEnter: () => {
         hideAllProductVisuals();
 
@@ -2445,11 +2445,11 @@ export class Section7Component {
     ScrollTrigger.create({
       id: 'product4Trigger',
       trigger: "#Product4Container",
-      start: "+=2800",
-      end: "455% 5%",
+      start: "+=2850",
+      end: "455% 10%",
       scrub: false,
       scroller: "#smooth-wrapper",
-      markers: true,
+      // markers: true,
       onEnter: () => {
         hideAllProductVisuals();
 
@@ -2548,10 +2548,10 @@ export class Section7Component {
       id: 'product5Trigger',
       trigger: "#Product5Container",
       start: "+=3200",
-      end: "510% 10%",
+      end: "510% -5%",
       scrub: false,
       scroller: "#smooth-wrapper",
-      markers: true,
+      // markers: true,
       onEnter: () => {
         hideAllProductVisuals();
 
@@ -2653,10 +2653,10 @@ export class Section7Component {
       id: 'product6Trigger',
       trigger: "#Product6Container",
       start: "+=3600",
-      end: "565% 20%",
+      end: "565% 5%",
       scrub: false,
       scroller: "#smooth-wrapper",
-      markers: true,
+      // markers: true,
       onEnter: () => {
         hideAllProductVisuals();
 
@@ -2758,11 +2758,11 @@ export class Section7Component {
     ScrollTrigger.create({
       id: 'product7Trigger',
       trigger: "#Product7Container",
-      start: "+=3800",
-      end: "615% 10%",
+      start: "+=4000",
+      end: "615% -5%",
       scrub: false,
       scroller: "#smooth-wrapper",
-      markers: true,
+      // markers: true,
       onEnter: () => {
         hideAllProductVisuals();
 
