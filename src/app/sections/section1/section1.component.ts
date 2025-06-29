@@ -195,7 +195,8 @@ export class Section1Component {
           const animateDotsLoop = () => {
             let repeatCount = 0;
             const tl = gsap.timeline({
-              repeat: -1, repeatDelay: 0,
+              repeat: -1,
+              repeatDelay: 0,
               onRepeat: () => {
                 repeatCount++;
                 if (repeatCount === 2) {

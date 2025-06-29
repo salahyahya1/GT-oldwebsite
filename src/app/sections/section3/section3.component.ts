@@ -42,7 +42,29 @@ export class Section3Component implements AfterViewInit {
         scroller: "#smooth-wrapper",
         onEnter: () => {
           gsap.to("#robot_container2", { autoAlpha: 1 })
-          animated1.playForwardAnimation3();
+          // animated1.playForwardAnimation3();
+          animated1.playForwardAnimation3(() => {
+            console.log("وصل للفريم 36");
+
+            gsap.to('#section3Text', {
+              opacity: 1,
+              duration: 2,
+              yPercent: 0,
+              filter: 'blur(0px)',
+              ease: 'power2.inOut',
+              onComplete: () => {
+                this.addClickListener();
+                this.visiblty = 1;
+              },
+              onReverseComplete: () => {
+                gsap.set('#section3Text', {
+                  opacity: 0,
+                  yPercent: 350,
+                  filter: 'blur(20px)',
+                });
+              }
+            });
+          });
         },
         onLeave: () => {
           this.removeClickListener();
@@ -115,28 +137,7 @@ export class Section3Component implements AfterViewInit {
     //     }
     //   });
     // }
-    animated1.playForwardAnimation3(() => {
-      console.log("وصل للفريم 36");
 
-      gsap.to('#section3Text', {
-        opacity: 1,
-        duration: 2,
-        yPercent: 0,
-        filter: 'blur(0px)',
-        ease: 'power2.inOut',
-        onComplete: () => {
-          this.addClickListener();
-          this.visiblty = 1;
-        },
-        onReverseComplete: () => {
-          gsap.set('#section3Text', {
-            opacity: 0,
-            yPercent: 350,
-            filter: 'blur(20px)',
-          });
-        }
-      });
-    });
 
 
   }
