@@ -12,7 +12,7 @@ import * as THREE from 'three';
 import { AnimatedSequenceComponent } from '../../shared/animated-sequence/animated-sequence.component'
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 // gsap.registerPlugin(ScrollTrigger);
-
+import { timer } from 'rxjs';
 @Component({
   selector: 'app-section1',
   imports: [CommonModule, VideoBackgroundComponent, AnimatedSequenceComponent],
@@ -33,6 +33,7 @@ export class Section1Component {
     this.characters = this.fullText.split('')
     gsap.set("#Section1H2Text", { opacity: 0 });
     gsap.set(".hero-line h1", { opacity: 0 });
+
   }
 
   ngAfterViewInit(): void {
@@ -222,13 +223,24 @@ export class Section1Component {
                         y: '17px',
                         duration: 0.7,
                         onStart: () => {
-                          animated1.playForwardAnimation2(3);
+                          //   setTimeout(() => {
+                          //     // animated1.playForwardAnimation2(3);
+                          //     animated1.playForwardAnimation2();
+                          //   }, 2000);
+                          gsap.delayedCall(2.6, () => {
+                            animated1.playForwardAnimation2();
+                          });
+                          // timer(20).subscribe(() => {
+                          //   animated1.playForwardAnimation2();
+                          // })
+
                         }
                       })
                     },
                     onComplete: () => {
                       this.animateTextSequence();
-
+                      // const [animated1] = this.animatedSequences.toArray();
+                      // animated1.playForwardAnimation2();
                       // animated1.hideproduct();
                       // animated1.playForwardAnimation();
                       // gsap.set("#robot_container", { backgroundColor: 'red' })

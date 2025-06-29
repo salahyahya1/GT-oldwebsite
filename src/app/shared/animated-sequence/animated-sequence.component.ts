@@ -417,8 +417,8 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
     let startFrameFirstTime: number = 13;
     let startFrameLoop: number = 52;
     const frameDuration = 35; // بالميلي ثانية
-    // const endFrame = this.totalFrames;
-    const endFrame = 64;
+    const endFrame = this.totalFrames;
+    // const endFrame = 64;
     const endFrameLoop: number = 64;
     this.isPlayingForward = true;
     this.isPlayingReverse = false;
@@ -463,6 +463,52 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
     });
   }
 
+
+
+
+  // playForwardAnimation2(): Promise<void> {
+  //   return new Promise((resolve) => {
+  //     // Delay 2 ثانية في البداية
+  //     setTimeout(() => {
+  //       this.renderer.addClass(this.imageContainer.nativeElement.parentElement, 'visible');
+  //       let currentFrame = 13;
+  //       const frameDuration = 35;
+
+  //       this.isPlayingForward = true;
+  //       this.isPlayingReverse = false;
+
+  //       let lastTime = performance.now();
+
+  //       const animate = (time: number) => {
+  //         if (!this.isPlayingForward) {
+  //           resolve();
+  //           return;
+  //         }
+
+  //         if (time - lastTime >= frameDuration) {
+  //           this.showFrame(currentFrame);
+  //           currentFrame++;
+  //           lastTime = time;
+  //         }
+
+  //         if (currentFrame < this.totalFrames) {
+  //           requestAnimationFrame(animate);
+  //         } else {
+  //           if (currentFrame == this.totalFrames) {
+  //             this.currentFrame = 36;
+  //             requestAnimationFrame(animate);
+  //           } else {
+  //             this.showFrame(this.totalFrames);
+  //             this.isPlayingForward = false;
+  //             resolve();
+  //           }
+  //         }
+  //       };
+
+  //       requestAnimationFrame(animate);
+  //     }, 2000);
+  //   });
+  // }
 
   // playForwardAnimation3(): Promise<void> {
   //   this.renderer.addClass(this.imageContainer.nativeElement.parentElement, 'visible');
