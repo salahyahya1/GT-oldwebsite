@@ -30,3 +30,22 @@
 // #readButton {
 //     opacity: 0;
 // }
+
+@media (min-width: 1550px) {
+
+    // -translate-x-[142px]
+    // transform: ;
+    #section6Text {
+        transform: translateX(-131px);
+    }
+}
+
+
+@media (max-width: 1550px) {
+
+    // -translate-x-[142px]
+    // transform: ;
+    #section6Text {
+        transform: translateX(-185px);
+    }
+}

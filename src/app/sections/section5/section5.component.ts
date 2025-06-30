@@ -69,9 +69,10 @@ export class Section5Component {
       }, {
         yPercent: 0,
         opacity: 1,
-        duration: 1,
+        // duration: 1,
+        duration: 0.7,
         ease: 'power2.inOut',
-      });
+      }, '<+0.1');
       this.section5Timeline.fromTo('#section5TextContainer', {
         yPercent: 0
       }, {
