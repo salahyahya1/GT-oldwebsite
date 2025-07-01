@@ -1,0 +1,19 @@
+// #logosRow1>*:hover {
+//     transform: scale(1.14, 1.3);
+//     transition: transform 0.7s;
+// }
+.partner-container:hover .partner-logo {
+    transform: scale(0.85);
+    transition: transform 0.3s ease;
+}
+
+.partner-container .partner-logo:hover {
+    transform: scale(1.14, 1.3);
+    z-index: 10;
+    transition: transform 0.3s ease;
+}
+
+// #logosRow1 *:not(:hover) {
+//     // transform: scaleZ(-0.5);
+//     transform: scale(0.7, 0.8);
+// }

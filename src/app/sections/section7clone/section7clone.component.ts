@@ -47,7 +47,7 @@ export class Section7cloneComponent implements AfterViewInit {
   currentImageUrl5: string = '/website materials/products images/spritesheet-sare4.png';
 
   currentImageUrl6: string = '/website materials/products images/PLAYIT2-red.png';
-  currentImageUrl7: string = '/website materials/products images/etmn-ss.png';
+  currentImageUrl7: string = '/website materials/products images/etmn-ss2-01.png';
 
   ngAfterViewInit(): void {
     const [animated1, animated2, animated3, animated4, animated5, animated6, animated7] = this.animatedSequences.toArray();
@@ -63,7 +63,7 @@ export class Section7cloneComponent implements AfterViewInit {
           id: 'section7Trigger',
           trigger: '#section7',
           start: 'top top',
-          end: '+=8400 bottom',
+          end: '+=8450 bottom',
           scrub: true,
           pin: true,
           pinType: 'transform',
@@ -437,14 +437,14 @@ export class Section7cloneComponent implements AfterViewInit {
       filter: 'blur(0px)',
 
     }, '<+0.01');
-    this.section7Timeline.fromTo(`.scroll-bg-product-text7`, {
-      yPercent: -155,
-      opacity: 1
-    }, {
-      yPercent: -350,
-      opacity: 0.2,
-      duration: finalTextScrollDuration
-    }, '>+0.8');
+    // this.section7Timeline.fromTo(`.scroll-bg-product-text7`, {
+    //   yPercent: -155,
+    //   opacity: 1
+    // }, {
+    //   yPercent: -350,
+    //   opacity: 0.2,
+    //   duration: finalTextScrollDuration
+    // }, '>+0.8');
 
   }
 
