@@ -75,10 +75,10 @@ export class Section7cloneComponent implements AfterViewInit {
         trigger: '.scroll-bg-product',
         start: '250% 50%',
         end: '1230% 20%',
-        onEnter: () => this.enableClickEvent(this.ProductId),
-        onLeave: () => this.disableClickEvent(this.ProductId),
-        onEnterBack: () => this.enableClickEvent(this.ProductId),
-        onLeaveBack: () => this.disableClickEvent(this.ProductId),
+        // onEnter: () => this.enableClickEvent(this.ProductId),
+        // onLeave: () => this.disableClickEvent(this.ProductId),
+        // onEnterBack: () => this.enableClickEvent(this.ProductId),
+        // onLeaveBack: () => this.disableClickEvent(this.ProductId),
       });
       this.section7Timeline.fromTo("#whiteOverlay", {
         opacity: 1,
@@ -168,13 +168,13 @@ export class Section7cloneComponent implements AfterViewInit {
       }, {
         autoAlpha: 1,
         onStart: () => {
-          this.show = 1;
-          this.ProductId = 1;
+          // this.show = 1;
+          // this.ProductId = 1;
           // animated1?.playReverseAnimation()
 
         },
         onReverseComplete: () => {
-          this.show = 0;
+          // this.show = 0;
         }
       }, '>-0.2');
 
@@ -202,7 +202,7 @@ export class Section7cloneComponent implements AfterViewInit {
         opacity: 1
       }, {
         yPercent: -350,
-        opacity: 0.2,
+        opacity: 0,
         duration: finalTextScrollDuration
       }, '>+0.8');
 
@@ -238,7 +238,7 @@ export class Section7cloneComponent implements AfterViewInit {
         opacity: 1
       }, {
         yPercent: -370,
-        opacity: 0.2,
+        opacity: 0,
         duration: finalTextScrollDuration
       }, '>+0.8');
 
@@ -277,7 +277,7 @@ export class Section7cloneComponent implements AfterViewInit {
         opacity: 1
       }, {
         yPercent: -370,
-        opacity: 0.2,
+        opacity: 0,
         duration: finalTextScrollDuration
       }, '>+0.8');
 
@@ -291,7 +291,7 @@ export class Section7cloneComponent implements AfterViewInit {
       this.section7Timeline.fromTo(`.scroll-bg-product-text3`, {
         yPercent: 0
       }, {
-        yPercent: -175,
+        yPercent: -205,
         onStart: () => { animated4?.playForwardAnimation() }
       }, '<');
 
@@ -311,11 +311,11 @@ export class Section7cloneComponent implements AfterViewInit {
 
       }, '<+0.01');
       this.section7Timeline.fromTo(`.scroll-bg-product-text3`, {
-        yPercent: -175,
+        yPercent: -205,
         opacity: 1
       }, {
-        yPercent: -370,
-        opacity: 0.2,
+        yPercent: -400,
+        opacity: 0,
         duration: finalTextScrollDuration
       }, '>+0.8');
 
@@ -332,7 +332,7 @@ export class Section7cloneComponent implements AfterViewInit {
     this.section7Timeline.fromTo(`.scroll-bg-product-text4`, {
       yPercent: 0
     }, {
-      yPercent: -165,
+      yPercent: -195,
       onStart: () => { animated5?.playForwardAnimation() }
     }, '<');
 
@@ -352,11 +352,11 @@ export class Section7cloneComponent implements AfterViewInit {
 
     }, '<+0.01');
     this.section7Timeline.fromTo(`.scroll-bg-product-text4`, {
-      yPercent: -180,
+      yPercent: -195,
       opacity: 1
     }, {
-      yPercent: -370,
-      opacity: 0.2,
+      yPercent: -400,
+      opacity: 0,
       duration: finalTextScrollDuration
     }, '>+0.8');
 
@@ -371,7 +371,7 @@ export class Section7cloneComponent implements AfterViewInit {
     this.section7Timeline.fromTo(`.scroll-bg-product-text5`, {
       yPercent: 0
     }, {
-      yPercent: -155,
+      yPercent: -168,
       onStart: () => { animated6?.playForwardAnimation() }
     }, '<');
 
@@ -391,11 +391,11 @@ export class Section7cloneComponent implements AfterViewInit {
 
     }, '<+0.01');
     this.section7Timeline.fromTo(`.scroll-bg-product-text5`, {
-      yPercent: -155,
+      yPercent: -168,
       opacity: 1
     }, {
-      yPercent: -370,
-      opacity: 0.2,
+      yPercent: -400,
+      opacity: 0,
       duration: finalTextScrollDuration
     }, '>+0.8');
 
@@ -418,8 +418,8 @@ export class Section7cloneComponent implements AfterViewInit {
     this.section7Timeline.fromTo(`.scroll-bg-product-text7`, {
       yPercent: 0
     }, {
-      yPercent: -155,
-      onStart: () => { animated7?.playForwardAnimation() }
+      yPercent: -213,
+      onStart: () => { animated7?.playForwardAnimationiTEM() }
     }, '<');
 
     this.section7Timeline.fromTo(`#logoText6`, {
@@ -437,14 +437,14 @@ export class Section7cloneComponent implements AfterViewInit {
       filter: 'blur(0px)',
 
     }, '<+0.01');
-    // this.section7Timeline.fromTo(`.scroll-bg-product-text7`, {
-    //   yPercent: -155,
-    //   opacity: 1
-    // }, {
-    //   yPercent: -350,
-    //   opacity: 0.2,
-    //   duration: finalTextScrollDuration
-    // }, '>+0.8');
+    this.section7Timeline.fromTo(`.scroll-bg-product-text7`, {
+      yPercent: -213,
+      opacity: 1
+    }, {
+      yPercent: -400,
+      opacity: 0.2,
+      duration: finalTextScrollDuration
+    }, '>+0.8');
 
   }
 

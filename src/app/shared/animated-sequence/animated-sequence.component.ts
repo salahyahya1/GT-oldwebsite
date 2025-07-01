@@ -339,6 +339,41 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
   playForwardAnimation(): Promise<void> {
     this.renderer.addClass(this.imageContainer.nativeElement.parentElement, 'visible');
     let currentFrame = 1;
+    const frameDuration = 35; // بالميلي ثانية
+
+    this.isPlayingForward = true;
+    this.isPlayingReverse = false;
+
+    return new Promise((resolve) => {
+      let lastTime = performance.now();
+
+      const animate = (time: number) => {
+        if (!this.isPlayingForward) {
+          resolve();
+          return;
+        }
+
+        if (time - lastTime >= frameDuration) {
+          this.showFrame(currentFrame);
+          currentFrame++;
+          lastTime = time;
+        }
+
+        if (currentFrame <= this.totalFrames) {
+          requestAnimationFrame(animate);
+        } else {
+          this.showFrame(this.totalFrames);
+          this.isPlayingForward = false;
+          resolve();
+        }
+      };
+
+      requestAnimationFrame(animate);
+    });
+  }
+  playForwardAnimationiTEM(): Promise<void> {
+    this.renderer.addClass(this.imageContainer.nativeElement.parentElement, 'visible');
+    let currentFrame = 1;
     const frameDuration = 45; // بالميلي ثانية
 
     this.isPlayingForward = true;
