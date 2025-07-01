@@ -601,7 +601,7 @@ export class Section6Component {
         yPercent: -216,
         opacity: 1
       }, {
-        yPercent: -550,
+        yPercent: -350,
         opacity: 0.2,
         duration: finalTextScrollDuration
       }, '>+0.8');

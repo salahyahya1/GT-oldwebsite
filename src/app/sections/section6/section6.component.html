@@ -1,5 +1,4 @@
-<div id="section6" #section6
-    class="bg-[#282828] grid grid-cols-12 grid-rows-12 gap-0.5 w-full text-white h-[100vh] relative ">
+<div id="section6" #section6 class="grid grid-cols-12 grid-rows-12 gap-0.5 w-full text-white h-[100vh] relative ">
     <div class="contents" id="section6TextSvg">
         <div class="svg-button-wrapper row-start-4 col-span-3 -translate-x-12 row-span-1 col-start-6 relative">
             <svg class="svg-border" viewBox="0 0 160 40" preserveAspectRatio="none">
@@ -228,4 +227,138 @@
 
     </div>
 
+
+
+    <!-- <div #DivisionsTrigger class="contents">
+        <div class="contents relative">
+            <div class="scroll-bg-section h-screen  w-full col-start-1 row-start-1 row-span-12 col-span-12 inset-0 bg-cover bg-center z-[-2]"
+                [ngStyle]="{ 'background-image': `url('${sections[9].bgUrl}')` }">
+                <div class="translate-y-[140px] translate-x-[50px]">
+                    <app-animated-sequence class="" componentId="comp1" [imageUrl]="currentImageUrl1" [totalFrames]="56"
+                        [frameWidth]="875" [frameHeight]="540" [framesPerRow]="4" [spriteWidth]="3500"
+                        [spriteHeight]="7550">
+                    </app-animated-sequence>
+                </div>
+            </div>
+            <div id="Image-logo"
+                class="absolute scroll-bg-section-text flex col-start-7 ms-[170px]  row-start-13 row-span-3 col-span-4 justify-center items-center flex-col">
+                <img id="logoimage" src="/website materials/product logos final/image.png" class="ms-7 h-35 w-60"
+                    alt="ss">
+                <div id="logoText" class="text-black text-2xl  text-center text-xl pe-2 font-semibold">
+                    <span class="text-1">Experience fantasy football like</span>
+                    <span class="text-2">never before with Funtasy! Build</span>
+                    <span class="text-3">your dream team, make real-time</span>
+                    <span class="text-4">game decisions, and earn rewards</span>
+                    <span class="text-5">—all in a single match with our</span>
+                    <span class="text-6">unique 'One Game Glory' mode.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="contents relative">
+            <div class="scroll-bg-section1 h-screen  w-full col-start-1 row-start-1 row-span-12 col-span-12 inset-0 bg-cover bg-center z-[-2]"
+                [ngStyle]="{ 'background-image': `url('${sections[9].bgUrl}')` }">
+                <div class="translate-y-[150px] translate-x-[100px]">
+                    <app-animated-sequence componentId="comp2" [imageUrl]="currentImageUrl2" [totalFrames]="34"
+                        [frameWidth]="558.9" [frameHeight]="525.55" [framesPerRow]="5" [spriteWidth]="2794.5"
+                        [spriteHeight]="3680">
+                    </app-animated-sequence>
+                </div>
+            </div>
+
+            <div id="Image-logo"
+                class="absolute  scroll-bg-section-text1 flex col-start-7 row-start-13 row-span-3 col-span-4 justify-center items-center flex-col">
+                <img id="logoimage" src="/website materials/product logos final/logo.svg" class="ms-7 h-35 w-60"
+                    alt="ss">
+                <div id="logoText1" class="text-black text-2xl  text-center text-xl pe-2 font-semibold">incentify text
+                </div>
+            </div>
+        </div>
+
+        <div class="contents relative">
+            <div class="scroll-bg-section2 h-screen  w-full col-start-1 row-start-1 row-span-12 col-span-12 inset-0 bg-cover bg-center z-[-2]"
+                [ngStyle]="{ 'background-image': `url('${sections[2].bgUrl}')` }">
+            </div>
+
+            <div id="Image-logo"
+                class="absolute  scroll-bg-section-text2 flex col-start-2 row-start-13 row-span-3 col-span-4 justify-center items-center flex-col">
+                <img id="logoimage2" [src]="sections[2].logo"
+                    class="w-[125px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:w-[280px] xl:h-[180px] mt-8">
+                <div id="logoText2" class="text-white text-2xl px-7 text-center ">{{ sections[2].text }}
+                </div>
+            </div>
+        </div>
+
+        <div class="contents relative">
+            <div class="scroll-bg-section3 h-screen  w-full col-start-1 row-start-1 row-span-12 col-span-12 inset-0 bg-cover bg-center z-[-2]"
+                [ngStyle]="{ 'background-image': `url('${sections[3].bgUrl}')` }">
+            </div>
+
+            <div id="Image-logo"
+                class="absolute  scroll-bg-section-text3 flex col-start-2 row-start-13 row-span-3 col-span-4 justify-center items-center flex-col">
+                <img id="logoimage3" [src]="sections[3].logo"
+                    class="w-[125px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:w-[280px] xl:h-[180px] mt-8">
+                <div id="logoText3" class="text-white text-2xl px-7 text-center ">{{ sections[3].text }}
+                </div>
+            </div>
+        </div>
+
+        <div class="contents relative">
+            <div class="scroll-bg-section4 h-screen  w-full col-start-1 row-start-1 row-span-12 col-span-12 inset-0 bg-cover bg-center z-[-2]"
+                [ngStyle]="{ 'background-image': `url('${sections[4].bgUrl}')` }">
+            </div>
+
+            <div id="Image-logo"
+                class="absolute  scroll-bg-section-text4 flex col-start-2 row-start-13 row-span-3 col-span-4 justify-center items-center flex-col">
+                <img id="logoimage4" [src]="sections[4].logo"
+                    class="w-[125px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:w-[280px] xl:h-[180px] mt-8">
+                <div id="logoText4" class="text-white text-2xl px-7 text-center ">{{ sections[4].text }}
+                </div>
+            </div>
+        </div>
+
+        <div class="contents relative">
+            <div class="scroll-bg-section5 h-screen  w-full col-start-1 row-start-1 row-span-12 col-span-12 inset-0 bg-cover bg-center z-[-2]"
+                [ngStyle]="{ 'background-image': `url('${sections[5].bgUrl}')` }">
+            </div>
+
+            <div id="Image-logo"
+                class="absolute  scroll-bg-section-text5 flex col-start-2 row-start-13 row-span-3 col-span-4 justify-center items-center flex-col">
+                <img id="logoimage5" [src]="sections[5].logo"
+                    class="w-[125px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:w-[280px] xl:h-[180px] mt-8">
+                <div id="logoText5" class="text-white text-2xl px-7 text-center ">{{ sections[5].text }}
+                </div>
+            </div>
+        </div>
+
+        <div class="contents relative">
+            <div class="scroll-bg-section6 h-screen  w-full col-start-1 row-start-1 row-span-12 col-span-12 inset-0 bg-cover bg-center z-[-2]"
+                [ngStyle]="{ 'background-image': `url('${sections[6].bgUrl}')` }">
+            </div>
+
+            <div id="Image-logo"
+                class="absolute  scroll-bg-section-text6 flex col-start-2 row-start-13 row-span-3 col-span-4 justify-center items-center flex-col">
+                <img id="logoimage6" [src]="sections[6].logo"
+                    class="w-[125px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:w-[280px] xl:h-[180px] mt-8">
+                <div id="logoText6" class="text-white text-2xl px-7 text-center ">{{ sections[6].text }}
+                </div>
+            </div>
+        </div>
+
+        <div class="contents relative">
+            <div class="scroll-bg-section7 h-screen  w-full col-start-1 row-start-1 row-span-12 col-span-12 inset-0 bg-cover bg-center z-[-2]"
+                [ngStyle]="{ 'background-image': `url('${sections[7].bgUrl}')` }">
+            </div>
+
+            <div id="Image-logo"
+                class="absolute  scroll-bg-section-text7 flex col-start-2 row-start-13 row-span-3 col-span-4 justify-center items-center flex-col">
+                <img id="logoimage7" [src]="sections[7].logo"
+                    class="w-[125px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:w-[280px] xl:h-[180px] mt-8">
+                <div id="logoText7" class="text-white text-2xl px-7 text-center ">{{ sections[7].text }}
+                </div>
+            </div>
+        </div>
+        <app-read-button id="readButton" [opacity]="show" [textColor]="'text-black'"></app-read-button>
+
+    </div> -->
 </div>
