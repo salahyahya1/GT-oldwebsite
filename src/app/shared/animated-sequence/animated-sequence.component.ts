@@ -620,6 +620,29 @@ export class AnimatedSequenceComponent implements OnInit, AfterViewInit, OnDestr
 
     animate();
   }
+  playReverseAnimationfantay() {
+    let currentFrame = this.totalFrames;
+    this.isPlayingForward = false;
+    this.isPlayingReverse = true;
+
+    const animate = () => {
+      if (!this.isPlayingReverse) return;
+
+      this.showFrame(currentFrame);
+      currentFrame--;
+
+      if (currentFrame >= 1) {
+        setTimeout(animate, 20);
+        // this.renderer.removeClass(this.imageContainer.nativeElement.parentElement, 'visible');
+      } else {
+        this.showFrame(0);
+        this.isPlayingReverse = false;
+        // this.renderer.removeClass(this.imageContainer.nativeElement.parentElement, 'visible');
+      }
+    };
+
+    animate();
+  }
   playReverseAnimation3() {
     let currentFrame = this.totalFrames;
     this.isPlayingForward = false;
