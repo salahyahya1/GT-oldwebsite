@@ -74,8 +74,20 @@
     }
   }
 
-  .hero-line + h2 {
+  .hero-line+h2 {
     font-size: 2.6rem;
+  }
+}
+
+@media (max-width: 1500px) {
+  #Section1H2Text {
+    // padding-right: 42px;
+  }
+}
+
+@media (max-width: 1400px) {
+  #Section1H2Text {
+    padding-right: 42px;
   }
 }
 
@@ -99,7 +111,7 @@
     }
   }
 
-  .hero-line + h2 {
+  .hero-line+h2 {
     font-size: 1.9rem;
   }
 }
@@ -130,7 +142,7 @@
     }
   }
 
-  .hero-line + h2 {
+  .hero-line+h2 {
     font-size: 1.5rem;
   }
 
@@ -162,7 +174,7 @@
     }
   }
 
-  .hero-line + h2 {
+  .hero-line+h2 {
     font-size: 1rem;
   }
 
@@ -194,7 +206,7 @@
   }
 }
 
-.hero-line + h2 {
+.hero-line+h2 {
   flex-wrap: wrap;
   justify-content: start;
   color: white;

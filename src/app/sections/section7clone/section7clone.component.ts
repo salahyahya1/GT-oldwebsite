@@ -237,7 +237,7 @@ export class Section7cloneComponent implements AfterViewInit {
         yPercent: -180,
         opacity: 1
       }, {
-        yPercent: -350,
+        yPercent: -370,
         opacity: 0.2,
         duration: finalTextScrollDuration
       }, '>+0.8');
@@ -276,7 +276,7 @@ export class Section7cloneComponent implements AfterViewInit {
         yPercent: -180,
         opacity: 1
       }, {
-        yPercent: -350,
+        yPercent: -370,
         opacity: 0.2,
         duration: finalTextScrollDuration
       }, '>+0.8');
@@ -314,7 +314,7 @@ export class Section7cloneComponent implements AfterViewInit {
         yPercent: -175,
         opacity: 1
       }, {
-        yPercent: -360,
+        yPercent: -370,
         opacity: 0.2,
         duration: finalTextScrollDuration
       }, '>+0.8');
@@ -355,7 +355,7 @@ export class Section7cloneComponent implements AfterViewInit {
       yPercent: -180,
       opacity: 1
     }, {
-      yPercent: -350,
+      yPercent: -370,
       opacity: 0.2,
       duration: finalTextScrollDuration
     }, '>+0.8');
@@ -394,7 +394,7 @@ export class Section7cloneComponent implements AfterViewInit {
       yPercent: -155,
       opacity: 1
     }, {
-      yPercent: -360,
+      yPercent: -370,
       opacity: 0.2,
       duration: finalTextScrollDuration
     }, '>+0.8');
