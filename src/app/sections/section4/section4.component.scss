@@ -30,6 +30,29 @@
     z-index: 1;
 }
 
+// #section4Text2 {
+//     grid-column-start: 7;
+//     grid-column: ;
+// }
+
+@media (max-width: 1400px) {
+    #section4Text2 {
+        grid-column-start: 8 !important;
+        grid-column: span 5 /span 5;
+        padding-right: 25px;
+    }
+
+    #section4Text {
+        grid-column-start: 3 !important;
+        padding-left: 56px;
+        // grid-column: span 5 /span 5;
+    }
+
+    #CircleText2 {
+        padding-top: 10px;
+    }
+}
+
 // #CircleButton {
 //     border: solid 3.5px white;
 //     padding: 8px 12px;
