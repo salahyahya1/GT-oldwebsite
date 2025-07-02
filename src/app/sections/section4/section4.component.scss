@@ -37,20 +37,33 @@
 
 @media (max-width: 1400px) {
     #section4Text2 {
-        grid-column-start: 8 !important;
+        grid-column-start: 7 !important;
         grid-column: span 5 /span 5;
         padding-right: 25px;
+        margin-left: 29px;
     }
 
     #section4Text {
         grid-column-start: 3 !important;
         padding-left: 56px;
+        padding-top: 26px;
         // grid-column: span 5 /span 5;
     }
 
     #CircleText2 {
         padding-top: 10px;
     }
+
+    #CircleTextContainer {
+        // grid-column-start: 4 !important;
+        // grid-column: span 7 /span 7;
+        // margin-right: 20px;
+        grid-column-start: 4 !important;
+        grid-column: span 6 / span 6;
+        margin-right: 20px;
+        padding: 0px 13px 0px 0px;
+    }
+
 }
 
 // #CircleButton {

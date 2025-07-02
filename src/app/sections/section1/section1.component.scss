@@ -89,6 +89,14 @@
   #Section1H2Text {
     padding-right: 24px;
   }
+
+  .hero-line {
+    grid-row-start: 4 !important;
+  }
+
+  .hero-line+h2 {
+    padding-top: 48px;
+  }
 }
 
 @media (max-width: 991px) {

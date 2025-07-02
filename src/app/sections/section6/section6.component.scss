@@ -50,6 +50,13 @@
     }
 }
 
+@media (max-width: 1400px) {
+    #section6Text {
+        grid-column-start: 6 !important;
+    }
+}
+
+
 // #section6>* {
 //     background: white;
-// }
+// } 

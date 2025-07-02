@@ -452,10 +452,10 @@ export class Section4Component {
 
     document.fonts.ready.then(() => {
       const split = new SplitText('#CircleText2 h2', {
-        type: 'lines,words,chars',
-        // charsClass: 'char',
+        type: 'words,chars',
+        charsClass: 'char',
         wordsClass: 'word',
-        // linesClass: 'line',
+        linesClass: 'line',
         preserveSpaces: true
       });
       tl.fromTo(

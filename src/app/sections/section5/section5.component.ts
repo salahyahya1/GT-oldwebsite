@@ -19,9 +19,9 @@ export class Section5Component {
   private completedBlocksCount = 0;
   experienceBlocks = [
     { title: '', count: "+20", unit: 'Years of Experience', postionOfnumber: 160, lastSlide: false },
-    { title: '', count: '+20', unit: 'Countries', postionOfnumber: 48, lastSlide: false },
     { title: '', count: '+100', unit: 'Partners', postionOfnumber: 48, lastSlide: false },
     { title: '', count: '+40K', unit: 'Development Hours', postionOfnumber: 55, lastSlide: false },
+    { title: '', count: '+20', unit: 'Countries', postionOfnumber: 48, lastSlide: false },
     { title: '', count: '+100', unit: 'Million transactions', postionOfnumber: 48, lastSlide: true },
   ];
   ngAfterViewInit(): void {
@@ -42,7 +42,7 @@ export class Section5Component {
           id: 'section5Trigger',
           trigger: '#section5',
           start: 'top top',
-          end: '+=5000 60%',
+          end: '+=5000 400%',
           scrub: true,
           pin: true,
           // markers: true,
