@@ -51,7 +51,7 @@ export class AppComponent implements OnInit, AfterViewInit {
   title = 'GrandTechnology';
   ngAfterViewInit(): void {
 
-    ScrollSmoother.create({
+    const smoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
       content: "#smooth-content",
       smooth: 1.2,
@@ -91,6 +91,24 @@ export class AppComponent implements OnInit, AfterViewInit {
     //   autoSleep: 60,
     //   nullTargetWarn: false
     // });
+
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
+    const scrollToSection1 = () => {
+      const smootherInstance = ScrollSmoother.get();
+      const section = document.querySelector('#section12container');
+
+      if (smootherInstance && section) {
+        smootherInstance.scrollTo('#section12container', true);
+      } else {
+        setTimeout(scrollToSection1, 100);
+      }
+    };
+
+    scrollToSection1();
+
   }
 
   showVideoContainerHandler() {
