@@ -88,7 +88,8 @@
 <div class="fixed top-1/2 right-10 transform -translate-y-1/2 z-50 flex flex-col items-center">
 
 
-  <div class="relative h-[420px] w-[2px] bg-[#fca61f]">
+  <div class="relative h-[420px] w-[2px] bg-[#F5A605]"
+    style="box-shadow: 2px 2px 10px 2px #ffc043, -2px 3px 10px 2px #ffc043;">
 
     <ng-container *ngFor="let section of sections; let i = index">
       <div class="group absolute left-1/2 -translate-x-1/2 cursor-pointer"
@@ -175,7 +176,8 @@
 </button>
 
 <!-- الأوفرلاي والخلفية -->
-<div *ngIf="formVisible" class="fixed inset-0 z-40 bg-black/30 backdrop-blur-md bg-opacity-40" (click)="closeForm()">
+<form [formGroup]="contactForm" (ngSubmit)="onSubmit($event)" *ngIf="formVisible"
+  class="fixed inset-0 z-40 bg-black/30 backdrop-blur-md bg-opacity-40" (click)="closeForm()">
 
 
   <div (click)="$event.stopPropagation()"
@@ -194,23 +196,25 @@
     <div class="px-6 py-6 text-black overflow-y-hidden h-[90vh]">
       <h2 class="text-2xl font-bold mb-6">Let's Talk</h2>
 
-      <form class="space-y-4">
-        <input type="text" placeholder="Lorem ipsum dolor sit amet, consectetur" required
+      <div class="space-y-4">
+        <input type="text" formControlName="input1" placeholder="Lorem ipsum dolor sit amet, consectetur" required
           class="w-full px-4 py-3 rounded border border-black text-black focus:outline-none focus:ring-2 focus:ring-black" />
 
-        <input type="text" placeholder="Lorem ipsum dolor sit" required
+        <input type="text" formControlName="input2" placeholder="Lorem ipsum dolor sit" required
           class="w-full px-4 py-3 rounded border border-black text-black focus:outline-none focus:ring-2 focus:ring-black" />
 
-        <input type="text" placeholder="Lorem ipsum dolor sit amet, consectetur Lorem ipsum dolor sit amet," required
+        <input type="text" formControlName="input3"
+          placeholder="Lorem ipsum dolor sit amet, consectetur Lorem ipsum dolor sit amet," required
           class="w-full px-4 py-3 rounded border border-black text-black focus:outline-none focus:ring-2 focus:ring-black" />
 
-        <textarea rows="4" placeholder="Lorem ipsum dolor sit amet, consectetur Lorem ipsum dolor sit amet," required
+        <textarea rows="4" formControlName="input4"
+          placeholder="Lorem ipsum dolor sit amet, consectetur Lorem ipsum dolor sit amet," required
           class="w-full px-4 py-3 rounded border border-black text-black focus:outline-none focus:ring-2 focus:ring-black resize-none"></textarea>
 
         <button type="submit" class="bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition mt-2">
           Submit
         </button>
-      </form>
+      </div>
 
       <!-- Privacy Text -->
       <p class="text-sm mt-6">
@@ -234,7 +238,7 @@
       </div>
     </div>
   </div>
-</div>
+</form>
 
 
 <!-- <div class="bg-red-700 h-[300vh] overflow-auto">

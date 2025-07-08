@@ -16,17 +16,18 @@ import { PlayComponent } from './pages/play/play.component';
 import { VideoContainerComponent } from './video-container/video-container.component';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 
-
+import { ReactiveFormsModule, FormBuilder, FormGroup } from '@angular/forms';
 // import { RobotContainerComponent } from './shared/robot-container/robot-container.component';
 // import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrollToPlugin);
 @Component({
   selector: 'app-root',
-  imports: [RouterModule, VideoContainerComponent, PlayComponent, Section1Component, Section3Component, Section4Component, Section5Component, Section6Component, Section7cloneComponent, Section8Component, CommonModule],
+  imports: [RouterModule, ReactiveFormsModule, VideoContainerComponent, PlayComponent, Section1Component, Section3Component, Section4Component, Section5Component, Section6Component, Section7cloneComponent, Section8Component, CommonModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit, AfterViewInit {
+  contactForm!: FormGroup;
   @ViewChild('mainLogo') mainLogo!: ElementRef;
   @ViewChild('navbarMenu') navbarMenu!: ElementRef;
   @ViewChild('menuButton') menuButton!: ElementRef;
@@ -34,7 +35,7 @@ export class AppComponent implements OnInit, AfterViewInit {
   show: boolean = false;
   showVideo: boolean = false;
   constructor(private activatedRoute: ActivatedRoute, private router: Router,
-    private cdf: ChangeDetectorRef) {
+    private cdf: ChangeDetectorRef, private fb: FormBuilder) {
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         this.currentpath = event.urlAfterRedirects;
@@ -52,7 +53,14 @@ export class AppComponent implements OnInit, AfterViewInit {
     });
   }
 
-  ngOnInit(): void { }
+  ngOnInit(): void {
+    this.contactForm = this.fb.group({
+      input1: [''],
+      input2: [''],
+      input3: [''],
+      input4: ['']
+    });
+  }
 
   title = 'GrandTechnology';
   ngAfterViewInit(): void {
@@ -195,5 +203,15 @@ export class AppComponent implements OnInit, AfterViewInit {
   closeForm() {
     this.formVisible = false;
   }
+  onSubmit(event: Event) {
+    event.preventDefault();
+    if (this.contactForm.valid) {
+      const formData = this.contactForm.value;
+      console.log('Form Data:', formData);
 
+
+      this.contactForm.reset();
+      this.closeForm();
+    }
+  }
 }
