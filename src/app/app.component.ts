@@ -1,5 +1,5 @@
 import { ActivatedRoute, Router, NavigationEnd } from '@angular/router';
-import { Component, OnInit, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/core';
 import { Section1Component } from './sections/section1/section1.component'
 import { Section3Component } from './sections/section3/section3.component';
 import { Section4Component } from './sections/section4/section4.component';
@@ -14,9 +14,12 @@ import ScrollTrigger from 'gsap/ScrollTrigger';
 import ScrollSmoother from 'gsap/ScrollSmoother';
 import { PlayComponent } from './pages/play/play.component';
 import { VideoContainerComponent } from './video-container/video-container.component';
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
+
+
 // import { RobotContainerComponent } from './shared/robot-container/robot-container.component';
 // import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
-gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrollToPlugin);
 @Component({
   selector: 'app-root',
   imports: [RouterModule, VideoContainerComponent, PlayComponent, Section1Component, Section3Component, Section4Component, Section5Component, Section6Component, Section7cloneComponent, Section8Component, CommonModule],
@@ -24,6 +27,9 @@ gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
   styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit, AfterViewInit {
+  @ViewChild('mainLogo') mainLogo!: ElementRef;
+  @ViewChild('navbarMenu') navbarMenu!: ElementRef;
+  @ViewChild('menuButton') menuButton!: ElementRef;
   currentpath: string = '';
   show: boolean = false;
   showVideo: boolean = false;
@@ -66,23 +72,23 @@ export class AppComponent implements OnInit, AfterViewInit {
     });
 
 
-    gsap.fromTo("#mainLogo", {
-      y: "-25%",
-      visibility: "visible",
-    }, {
-      y: "0%",
-      scrollTrigger: {
-        trigger: "#section1",
-        start: "250% 20%",
-        end: "450% 10%",
-        // markers: true,
-        scrub: true,
-        scroller: "#smooth-wrapper"
-      },
-      visibility: "visible",
-      duration: 0.8,
-      ease: "power2.inOut",
-    });
+    // gsap.fromTo("#mainLogo", {
+    //   y: "-25%",
+    //   visibility: "visible",
+    // }, {
+    //   y: "0%",
+    //   scrollTrigger: {
+    //     trigger: "#section1",
+    //     start: "250% 20%",
+    //     end: "450% 10%",
+    //     // markers: true,
+    //     scrub: true,
+    //     scroller: "#smooth-wrapper"
+    //   },
+    //   visibility: "visible",
+    //   duration: 0.8,
+    //   ease: "power2.inOut",
+    // });
 
 
 
@@ -92,28 +98,102 @@ export class AppComponent implements OnInit, AfterViewInit {
     //   nullTargetWarn: false
     // });
 
-    if ('scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
-    }
+    // if ('scrollRestoration' in history) {
+    //   history.scrollRestoration = 'manual';
+    // }
 
-    const scrollToSection1 = () => {
-      const smootherInstance = ScrollSmoother.get();
-      const section = document.querySelector('#section12container');
+    // const scrollToSection1 = () => {
+    //   const smootherInstance = ScrollSmoother.get();
+    //   const section = document.querySelector('#section12container');
 
-      if (smootherInstance && section) {
-        smootherInstance.scrollTo('#section12container', true);
-      } else {
-        setTimeout(scrollToSection1, 100);
-      }
-    };
+    //   if (smootherInstance && section) {
+    //     smootherInstance.scrollTo('#section12container', true);
+    //   } else {
+    //     setTimeout(scrollToSection1, 100);
+    //   }
+    // };
 
-    scrollToSection1();
+    // scrollToSection1();
 
   }
+  toggleNavbar() {
+    console.log();
+    // this.menuButton.nativeElement.textContent = "CLOSE"
+    this.menuButton.nativeElement.innerHTML = "<i class='fa fa-close'></i>"
+    gsap.to('#navbarMenu', { width: 350, duration: 1 })
+    if (this.navbarMenu.nativeElement.clientWidth == 0) {
+
+    } else if (this.navbarMenu.nativeElement.clientWidth == 350 && this.menuButton.nativeElement.innerHTML.includes("fa-close")) {
+      this.menuButton.nativeElement.innerHTML = "Menu"
+      gsap.to('#navbarMenu', { width: 0, duration: 1 })
+    }
+    console.log(this.navbarMenu.nativeElement.clientWidth);
+
+    // this.navbarMenu.nativeElement.classList.replace('w-[0px]', 'w-[500px]');
+    // console.log(this.mainLogo);
+  }
+
+  sections = [
+    { id: 'section1', label: 'Section 1' },
+    // { id: 'section2', label: 'Section 2' },
+    { id: 'section3', label: 'Section 3' },
+    { id: 'section4', label: 'Section 4' },
+    { id: 'section5', label: 'Section 5' },
+    { id: 'section6', label: 'Section 6' },
+    { id: 'section7', label: 'Section 7' },
+    { id: 'section8', label: 'Section 8' }
+  ];
+
+  // scrollToSection(sectionId: string) {
+  //   const target = document.getElementById(sectionId);
+  //   if (target) {
+  //     const smoother = (window as any).ScrollSmoother?.get?.();
+  //     if (smoother) {
+  //       smoother.scrollTo(target);
+  //     } else {
+  //       target.scrollIntoView({ behavior: "smooth" });
+  //     }
+  //   }
+  // }
+
+  scrollToSection(sectionId: string) {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      const smoother = (window as any).ScrollSmoother?.get?.();
+      if (smoother) {
+        // لو ScrollSmoother شغال استخدم scrollTo بتاعه
+        smoother.scrollTo(target, true, "top");
+      } else {
+        // استخدم gsap scrollTo العادي
+        gsap.to(window, {
+          duration: 1,
+          scrollTo: {
+            y: target,
+            // offsetY: -200
+            offsetY: 0
+          },
+          ease: 'power2.out'
+        });
+      }
+    }
+  }
+
+
 
   showVideoContainerHandler() {
     this.showVideo = !this.showVideo;
   }
 
+
+
+  formVisible = false;
+
+  openForm() {
+    this.formVisible = true;
+  }
+
+  closeForm() {
+    this.formVisible = false;
+  }
 
 }

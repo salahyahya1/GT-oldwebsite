@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ViewChildren, ElementRef, QueryList, ViewChild } from '@angular/core';
+import { Component, AfterViewInit, ViewChildren, ElementRef, QueryList, ViewChild, input } from '@angular/core';
 import { VideoBackgroundComponent } from '../../shared/video-background/video-background.component';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
@@ -28,6 +28,16 @@ export class Section1Component {
   @ViewChildren(AnimatedSequenceComponent) animatedSequences!: QueryList<AnimatedSequenceComponent>;
   @ViewChildren('charSpan') charSpans!: QueryList<ElementRef>;
   @ViewChild('grandText', { static: false }) grandTextEl!: ElementRef;
+
+  // @input mainLOGO
+  HomeText: string[] = ['Innovating', // 0
+    "Tomorrow", // 1
+    "Today!", // 2 ------
+    " ", // 3
+    "This", // 4
+    "is" // 5
+  ]
+  interator = 0;
   ngOnInit() {
     // Split string into array of characters, preserving spaces
     this.characters = this.fullText.split('')
@@ -128,211 +138,256 @@ export class Section1Component {
       gsap.registerPlugin(SplitText);
 
       document.fonts.ready.then(() => {
-        gsap.set("#animatedText", { opacity: 1 });
+        gsap.set("#text1, #text2, #text3, #text4, #text5", { visibility: "hidden", scale: 1 });
 
-        const split = SplitText.create("#animatedText", {
-          type: "chars",
-          mask: "lines"
-        });
-
-        const chars = split.chars;
-        const lastChar = chars[chars.length - 1];
-        const textWrapper = document.querySelector(".text-wrapper")!;
-
-        // Step 1: Animate each char in from alternating Y and opacity 0
-        const alternatingY = chars.map((_, i) => (i % 2 === 0 ? -150 : 150));
-
-        gsap.from(chars, {
+        gsap.to("#text1", {
           duration: 0.6,
-          y: (i) => alternatingY[i],
-          opacity: 0,
-          stagger: {
-            from: "start",
-            amount: 0.6
-          },
-          ease: "power3.out"
+          visibility: "visible",
+          onComplete: () => {
+            gsap.to("#text2", {
+              duration: 0.4,
+              visibility: "visible",
+              onComplete: () => {
+                gsap.set("#text1, #text2", { visibility: "hidden", scale: 1 });
+                this.interator = 2
+                gsap.to("#text3", {
+                  scale: 1.5,
+                  duration: 0.7,
+                  visibility: "visible",
+                  onStart: () => {
+                    gsap.delayedCall(0.5, animateDotsLoop);
+                  },
+                  onComplete: () => {
+                    gsap.set("#text3", { visibility: "hidden" });
+                    // gsap.delayedCall(1.5, animateDotsLoop);
+                    gsap.to("#text4", {
+                      duration: 0.5,
+                      delay: 0.5,
+                      visibility: "visible",
+                      onComplete: () => {
+                        gsap.to("#text5", {
+                          duration: 0.6,
+                          visibility: "visible",
+                          onComplete: () => {
+
+                          }
+                        })
+                      }
+                    })
+                  }
+                })
+              }
+            })
+          }
+        })
+
+
+
+        // gsap.set("#animatedText", { opacity: 1 });
+
+        // const split = SplitText.create("#animatedText", {
+        //   type: "chars",
+        //   mask: "lines"
+        // });
+
+        // const chars = split.chars;
+        // const lastChar = chars[chars.length - 1];
+        // const textWrapper = document.querySelector(".text-wrapper")!;
+
+        // // Step 1: Animate each char in from alternating Y and opacity 0
+        // const alternatingY = chars.map((_, i) => (i % 2 === 0 ? -150 : 150));
+
+        // gsap.from(chars, {
+        //   duration: 0.6,
+        //   y: (i) => alternatingY[i],
+        //   opacity: 0,
+        //   stagger: {
+        //     from: "start",
+        //     amount: 0.6
+        //   },
+        //   ease: "power3.out"
+        // });
+
+        // // Step 2: After 1s delay, return chars to place except last one
+        // gsap.delayedCall(1.2, () => {
+        //   // Move all but last letter back to normal
+        //   gsap.to(chars.slice(0, -1), {
+        //     y: (i) => alternatingY[i],
+        //     opacity: 0,
+        //     duration: 0.6,
+        //     ease: "power3.out"
+        //   });
+
+        //   // Move last letter to center of total width
+        //   const wrapperRect = textWrapper.getBoundingClientRect();
+        //   const charRect = lastChar.getBoundingClientRect();
+
+        //   const centerX = wrapperRect.width / 2;
+        //   const lastCharX = charRect.left - wrapperRect.left + charRect.width / 2;
+        //   const shiftX = centerX - lastCharX;
+
+        //   gsap.to(lastChar, {
+        //     x: shiftX,
+        //     duration: 0.8,
+        //     position: "relative",
+        //     // zIndex: 2,
+        //     ease: "power2.out"
+        //   });
+
+        // Show dots and animate one by one  
+        const dots = document.querySelectorAll(".dot");
+        gsap.to(".dots", {
+          opacity: 1, delay: 0.8, onComplete: () => {
+            gsap.to('.indicator', {
+              opacity: 1,
+              duration: 0.5,
+              delay: 1.5,
+              ease: "power2.out",
+            });
+          }
         });
 
-        // Step 2: After 1s delay, return chars to place except last one
-        gsap.delayedCall(1.2, () => {
-          // Move all but last letter back to normal
-          gsap.to(chars.slice(0, -1), {
-            y: (i) => alternatingY[i],
-            opacity: 0,
-            duration: 0.6,
-            ease: "power3.out"
-          });
+        const animateDotsLoop = () => {
+          let repeatCount = 0;
+          const tl = gsap.timeline({
+            repeat: -1,
+            repeatDelay: 0,
+            onRepeat: () => {
+              repeatCount++;
+              if (repeatCount === 1) {
+                tl.pause(); // وقف اللوب
+                gsap.to("#section2", {
+                  // yPercent: -100,
+                  opacity: 1,
+                  ease: 'none',
+                  duration: 0.01,
+                  onStart: () => {
+                    gsap.set("#section2", { zIndex: 2 });
+                    gsap.set("#robot_container", { y: '344px' })
+                  }, onReverseComplete: () => {
+                    gsap.set("#section2", { zIndex: 1, opacity: 0 });
+                  }
+                });
 
-          // Move last letter to center of total width
-          const wrapperRect = textWrapper.getBoundingClientRect();
-          const charRect = lastChar.getBoundingClientRect();
+                const curtainTL = gsap.timeline({
+                  onStart: () => {
 
-          const centerX = wrapperRect.width / 2;
-          const lastCharX = charRect.left - wrapperRect.left + charRect.width / 2;
-          const shiftX = centerX - lastCharX;
+                    // const [animated1] = this.animatedSequences.toArray();
+                    // gsap.fromTo("#robot_container", {
+                    //   y: '344px'
+                    // }, {
+                    //   y: '17px',
+                    //   duration: 0.7,
+                    //   onStart: () => {
+                    //     //   setTimeout(() => {
+                    //     //     // animated1.playForwardAnimation2(3);
+                    //     //     animated1.playForwardAnimation2();
+                    //     //   }, 2000);
+                    //     gsap.delayedCall(2.6, () => {
+                    //       animated1.playForwardAnimation2();
+                    //     });
+                    //     // timer(20).subscribe(() => {
+                    //     //   animated1.playForwardAnimation2();
+                    //     // })
 
-          gsap.to(lastChar, {
-            x: shiftX,
-            duration: 0.8,
-            position: "relative",
-            // zIndex: 2,
-            ease: "power2.out"
-          });
+                    //   }
+                    // })
+                  },
+                  onComplete: () => {
+                    this.animateTextSequence();
+                    // const [animated1] = this.animatedSequences.toArray();
+                    // animated1.playForwardAnimation2();
+                    // animated1.hideproduct();
+                    // animated1.playForwardAnimation();
+                    // gsap.set("#robot_container", { backgroundColor: 'red' })
 
-          // Show dots and animate one by one  
-          const dots = document.querySelectorAll(".dot");
-          gsap.to(".dots", {
-            opacity: 1, delay: 0.8, onComplete: () => {
-              gsap.to('.indicator', {
-                opacity: 1,
-                duration: 0.5,
-                delay: 1.5,
-                ease: "power2.out",
-              });
+
+                    // const robotService = this.robotControlService;
+                    // // robotService.playAnimation();
+                    // let tl = gsap.to({}, {
+                    //   duration: 1.5,
+                    //   onStart:()=>{
+                    //         // robotService.rotateRobotY(30);
+                    //         // robotService.rotateRobotX(30);
+                    //         // robotService.rotateRobotY(-90);
+                    //         // robotService.rotateRobotZ(30);
+                    //         // robotService.rotateRobotY(Math.PI); // يدور 180 درجة
+                    //         // robotService.rotateRobotZ(Math.PI / 2); // يدور حول Z
+                    //         // robotService.rotateRobotX(-Math.PI / 2); // يدور 90 درجة حول X ليبقى أفقي
+
+                    //   },
+                    //   onUpdate: () => {
+                    //     const progress = tl.progress(); 
+                    //     robotService.moveToProgress(progress, [
+                    //       new THREE.Vector3(-7, 1, 0),
+                    //       new THREE.Vector3(-2, 0.5, 0),
+                    //       // new THREE.Vector3(2, -5, 0),
+                    //       // new THREE.Vector3(5, -5, 5),
+                    //     ]);
+                    //   },
+                    //   onComplete: () => {
+                    //             // robotService.rotateRobotY(Math.PI / 4);
+                    //         // // robotService.rotateRobotZ(0); // يدور حول Z
+                    //         // robotService.rotateRobotX(-Math.PI / 2); // يدور 90 درجة حول X ليبقى أفقي
+                    //     robotService.playAnimation();
+                    //   }
+                    // });
+                  }
+                });
+
+                curtainTL.to(".curtain-left", {
+                  x: "-100%",
+                  duration: 0.8,
+                  ease: "power2.inOut",
+                }, 0);
+
+                curtainTL.to(".curtain-right", {
+                  x: "100%",
+                  duration: 0.8,
+                  ease: "power2.inOut",
+                }, 0);
+              }
             }
           });
 
-          const animateDotsLoop = () => {
-            let repeatCount = 0;
-            const tl = gsap.timeline({
-              repeat: -1,
-              repeatDelay: 0,
-              onRepeat: () => {
-                repeatCount++;
-                if (repeatCount === 2) {
-                  tl.pause(); // وقف اللوب
-                  gsap.to("#section2", {
-                    // yPercent: -100,
-                    opacity: 1,
-                    ease: 'none',
-                    duration: 0.01,
-                    onStart: () => {
-                      gsap.set("#section2", { zIndex: 2 });
-                      gsap.set("#robot_container", { y: '344px' })
-                    }, onReverseComplete: () => {
-                      gsap.set("#section2", { zIndex: 1, opacity: 0 });
-                    }
-                  });
 
-                  const curtainTL = gsap.timeline({
-                    onStart: () => {
-
-                      const [animated1] = this.animatedSequences.toArray();
-                      gsap.fromTo("#robot_container", {
-                        y: '344px'
-                      }, {
-                        y: '17px',
-                        duration: 0.7,
-                        onStart: () => {
-                          //   setTimeout(() => {
-                          //     // animated1.playForwardAnimation2(3);
-                          //     animated1.playForwardAnimation2();
-                          //   }, 2000);
-                          gsap.delayedCall(2.6, () => {
-                            animated1.playForwardAnimation2();
-                          });
-                          // timer(20).subscribe(() => {
-                          //   animated1.playForwardAnimation2();
-                          // })
-
-                        }
-                      })
-                    },
-                    onComplete: () => {
-                      this.animateTextSequence();
-                      // const [animated1] = this.animatedSequences.toArray();
-                      // animated1.playForwardAnimation2();
-                      // animated1.hideproduct();
-                      // animated1.playForwardAnimation();
-                      // gsap.set("#robot_container", { backgroundColor: 'red' })
-
-
-                      // const robotService = this.robotControlService;
-                      // // robotService.playAnimation();
-                      // let tl = gsap.to({}, {
-                      //   duration: 1.5,
-                      //   onStart:()=>{
-                      //         // robotService.rotateRobotY(30);
-                      //         // robotService.rotateRobotX(30);
-                      //         // robotService.rotateRobotY(-90);
-                      //         // robotService.rotateRobotZ(30);
-                      //         // robotService.rotateRobotY(Math.PI); // يدور 180 درجة
-                      //         // robotService.rotateRobotZ(Math.PI / 2); // يدور حول Z
-                      //         // robotService.rotateRobotX(-Math.PI / 2); // يدور 90 درجة حول X ليبقى أفقي
-
-                      //   },
-                      //   onUpdate: () => {
-                      //     const progress = tl.progress(); 
-                      //     robotService.moveToProgress(progress, [
-                      //       new THREE.Vector3(-7, 1, 0),
-                      //       new THREE.Vector3(-2, 0.5, 0),
-                      //       // new THREE.Vector3(2, -5, 0),
-                      //       // new THREE.Vector3(5, -5, 5),
-                      //     ]);
-                      //   },
-                      //   onComplete: () => {
-                      //             // robotService.rotateRobotY(Math.PI / 4);
-                      //         // // robotService.rotateRobotZ(0); // يدور حول Z
-                      //         // robotService.rotateRobotX(-Math.PI / 2); // يدور 90 درجة حول X ليبقى أفقي
-                      //     robotService.playAnimation();
-                      //   }
-                      // });
-                    }
-                  });
-
-                  curtainTL.to(".curtain-left", {
-                    x: "-100%",
-                    duration: 0.8,
-                    ease: "power2.inOut",
-                  }, 0);
-
-                  curtainTL.to(".curtain-right", {
-                    x: "100%",
-                    duration: 0.8,
-                    ease: "power2.inOut",
-                  }, 0);
-                }
-              }
-            });
-
-
-            tl.to(dots[0], { opacity: 1, duration: 0.25 })
-              .to(dots[0], { opacity: 0, duration: 0.25 }, "+=0.1")
-              .to(dots[1], { opacity: 1, duration: 0.25 })
-              .to(dots[1], { opacity: 0, duration: 0.25 }, "+=0.1")
-              .to(dots[2], { opacity: 1, duration: 0.25 })
-              .to(dots[2], { opacity: 0, duration: 0.25 }, "+=0.1");
-          }
-
-          gsap.delayedCall(1.5, animateDotsLoop);
-        });
+          tl.to(dots[0], { opacity: 1, duration: 0.25 })
+            .to(dots[0], { opacity: 0, duration: 0.25 }, "+=0.1")
+            .to(dots[1], { opacity: 1, duration: 0.25 })
+            .to(dots[1], { opacity: 0, duration: 0.25 }, "+=0.1")
+            .to(dots[2], { opacity: 1, duration: 0.25 })
+            .to(dots[2], { opacity: 0, duration: 0.25 }, "+=0.1");
+        }
 
 
       });
-      // masterTL.to(".curtain-left", {
-      //   x: "-100%",
-      //   duration: 0.8,
-      //   ease: "power2.inOut",
-      // }, 0.01);
-
-      // masterTL.to(".curtain-right", {
-      //   x: "100%",
-      //   duration: 0.8,
-      //   ease: "power2.inOut",
-      // }, 0.01);
 
 
-      // this.animateTextSequence();
+    });
+    // masterTL.to(".curtain-left", {
+    //   x: "-100%",
+    //   duration: 0.8,
+    //   ease: "power2.inOut",
+    // }, 0.01);
+
+    // masterTL.to(".curtain-right", {
+    //   x: "100%",
+    //   duration: 0.8,
+    //   ease: "power2.inOut",
+    // }, 0.01);
 
 
-      // this.animationService.registerTimeline(this.sectionId, masterTL);
+    // this.animateTextSequence();
 
-    })
+
+    // this.animationService.registerTimeline(this.sectionId, masterTL);
+
+    // })
   }
 
   animateTextSequence() {
     gsap.set(".hero-line h1", { opacity: 1 });
-    gsap.set("#Section1H2Text", { opacity: 1 });
+    // gsap.set("#Section1H2Text", { opacity: 1 });
     // const elements = this.charSpans.map(span => span.nativeElement);
     // const tl = gsap.timeline({
     //   scrollTrigger: {
@@ -411,16 +466,16 @@ export class Section1Component {
 
     document.fonts.ready.then(() => {
 
-      const split = SplitText.create("#Section1H2Text", {
-        type: "chars"
-      });
+      // const split = SplitText.create("#Section1H2Text", {
+      //   type: "chars"
+      // });
 
-      tl.fromTo(split.chars, { opacity: 0 }, {
-        opacity: 0.9,
-        duration: 1,
-        stagger: 0.15,
-        ease: "back.out(1.7)",
-      });
+      // tl.fromTo(split.chars, { opacity: 0 }, {
+      //   opacity: 0.9,
+      //   duration: 1,
+      //   stagger: 0.15,
+      //   ease: "back.out(1.7)",
+      // });
     });
 
     this.animationService.registerTimeline(this.sectionId, tl);

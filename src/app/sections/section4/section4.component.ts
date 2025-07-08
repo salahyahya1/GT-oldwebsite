@@ -282,7 +282,7 @@ export class Section4Component {
   videoid: number = 1
   appreadstatus: number = 1
   @ViewChildren('charSpan2') charSpans!: QueryList<ElementRef>;
-  @ViewChild('readButtonTrigger', { static: true }) readButtonTrigger!: ElementRef
+  // @ViewChild('readButtonTrigger', { static: true }) readButtonTrigger!: ElementRef
 
   ngOnInit(): void {
     this.characters2 = this.fullText.split('');
@@ -319,36 +319,36 @@ export class Section4Component {
       },
     });
     //secondery TimeLine 
-    ScrollTrigger.create({
-      trigger: this.readButtonTrigger.nativeElement,
-      // start: '464% top',
-      // end: '550% 80%',
-      start: '470% top',
-      end: '580% 80%',
-      // pin: true,
-      onEnter: () => {
-        this.enableClickEvent()
-        this.appreadstatus = 1
-      },
-      onLeave: () => {
-        this.disableClickEvent()
-        this.appreadstatus = 0
-      },
-      onEnterBack: () => {
-        this.enableClickEvent()
-        this.appreadstatus = 1
-      },
-      onLeaveBack: () => {
-        this.disableClickEvent()
-        this.appreadstatus = 0
-      },
-      // markers: true,
-    });
+    // ScrollTrigger.create({
+    //   trigger: this.readButtonTrigger.nativeElement,
+    //   // start: '464% top',
+    //   // end: '550% 80%',
+    //   start: '470% top',
+    //   end: '580% 80%',
+    //   // pin: true,
+    //   onEnter: () => {
+    //     this.enableClickEvent()
+    //     this.appreadstatus = 1
+    //   },
+    //   onLeave: () => {
+    //     this.disableClickEvent()
+    //     this.appreadstatus = 0
+    //   },
+    //   onEnterBack: () => {
+    //     this.enableClickEvent()
+    //     this.appreadstatus = 1
+    //   },
+    //   onLeaveBack: () => {
+    //     this.disableClickEvent()
+    //     this.appreadstatus = 0
+    //   },
+    //   // markers: true,
+    // });
     // 3. First text animation from down to its init place
     this.section4Timeline.fromTo(
       '#section4Text',
       { opacity: 0, yPercent: 700, filter: 'blur(20px)', visibility: 'hidden' },
-      { opacity: 1, yPercent: 0, filter: 'blur(0px)', visibility: 'visible', duration: 0.7, ease: 'power2.inOut' }
+      { opacity: 1, yPercent: 0, filter: 'blur(0px)', visibility: 'visible', duration: 0.7, ease: 'power2.inOut', onComplete: () => { this.videoid = 0 } }
     );
 
     // 3. First circle animation (100% to 65%)
@@ -363,6 +363,7 @@ export class Section4Component {
       '#section4Text2',
       { opacity: 0, yPercent: 700, filter: 'blur(20px)', visibility: 'hidden' },
       { opacity: 1, yPercent: 0, filter: 'blur(0px)', visibility: 'visible', duration: 0.7, ease: 'power2.inOut' }
+      // { opacity: 1, yPercent: 0, filter: 'blur(0px)', visibility: 'visible', duration: 0.7, ease: 'power2.inOut', onStart: () => { this.videoid = 0 } }
     );
 
     // 5. Circle moves from 65% to 30%
@@ -383,7 +384,7 @@ export class Section4Component {
     this.section4Timeline.fromTo(
       '#section4Text2',
       { opacity: 1, yPercent: 0, filter: 'blur(0px)' },
-      { opacity: 0, yPercent: -300, filter: 'blur(20px)', ease: 'power2.inOut', duration: 0.5, onComplete: () => { this.videoid = 0 } }
+      { opacity: 0, yPercent: -300, filter: 'blur(20px)', ease: 'power2.inOut', duration: 0.5 }
     );
 
 

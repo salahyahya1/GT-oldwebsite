@@ -2,12 +2,13 @@
   <div class="bg-[#282828] z-[-100]" id="smooth-wrapper">
     <div id="smooth-content">
 
-      <app-section1 class="section"></app-section1>
+      <app-section1 class="section "></app-section1>
+      <!-- <app-section3  class="section" (showVideoContainer)="showVideoContainerHandler()"></app-section3> -->
+      <app-section4 class="section "></app-section4>
       <app-section3 class="section" (showVideoContainer)="showVideoContainerHandler()"></app-section3>
-      <app-section4 class="section"></app-section4>
       <app-section5 class="section section5"></app-section5>
       <app-section6 class="section"></app-section6>
-      <!-- <app-section7 class="section"></app-section7> -->
+      <!-- <app-section7  class="section"></app-section7> -->
       <app-section7clone class="section"></app-section7clone>
       <app-section8 class="section"></app-section8>
 
@@ -15,11 +16,53 @@
       <div class="bg-white w-full h-[0.5vh]"></div>
     </div>
   </div>
-  <div id="mainLogo" class="bg-transparent fixed top-0 left-0 w-full z-2">
-    <img src="./website materials/logos/GT LOGOS All Divisions (2)-09afterEdit.PNG"
-      class="fixed top-0 left-[20px]  w-[135px] h-[100px] md:left-[30px] md:w-[175px] md:h-[145px] xl:left-[60px] xl:w-[240px] xl:h-[180px] "
-      alt="">
-  </div>
+
+  <nav class="relative z-5 text-black font-semibold ">
+    <div class="">
+      <div class="  overflow-hidden mx-auto px-4 flex items-center justify-start fixed top-12 left-8">
+
+        <!-- Logo Toggle Button -->
+        <div id="mainLogo" #mainLogo class=" flex items-center bg-transparent  z-2 translate-y-[3px]">
+          <img src="./website materials/logos/mainlogot.PNG" alt="Logo" class="w-[104px] h-[70px]" />
+          <!-- <span class="material-icons text-[#f5a605] text-2xl">keyboard_double_arrow_right</span> -->
+
+        </div>
+
+        <!-- Menu Items -->
+        <div id="navbarMenu" #navbarMenu
+          class="visible md:flex space-x-6 -translate-x-1 items-center bg-gradient-to-r from-[#6A6968] to-[#6A6968] z-[2] h-[70px] w-[0px] overflow-hidden">
+          <a href="#" class="hover:text-gray-800 whitespace-nowrap ms-4">About Us</a>
+
+          <!-- Dropdown Menu -->
+          <div class="relative group">
+            <button class="hover:text-gray-800 focus:outline-none">Divisions</button>
+            <div
+              class="absolute top-full left-0  w-60 bg-black bg-opacity-80 rounded-r-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+              <a href="#" class="block px-4  font-bold text-[#fca61f] hover:bg-[#fca61f] hover:text-black">Grand
+                Vaas</a>
+              <a href="#" class="block px-4  text-white hover:bg-[#fca61f] hover:text-black">Grand
+                Entertainment</a>
+              <a href="#" class="block px-4  text-white hover:bg-[#fca61f] hover:text-black">Grand Solutions</a>
+              <a href="#" class="block px-4  text-white hover:bg-[#fca61f] hover:text-black">Grand Retail</a>
+              <a href="#" class="block px-4  text-white hover:bg-[#fca61f] hover:text-black">Grand Marketing</a>
+              <a href="#" class="block px-4  text-white hover:bg-[#fca61f] hover:text-black">Grand Care</a>
+              <a href="#" class="block px-4  text-white hover:bg-[#fca61f] hover:text-black">Grand Network</a>
+            </div>
+          </div>
+
+          <a href="#" class="hover:text-gray-800">News</a>
+          <a href="#" class="hover:text-gray-800">Career</a>
+        </div>
+        <div #menuButton
+          class="bg-[#6A6968] w-[60px] ps-[1px] -translate-x-2 rounded-tr-lg rounded-br-lg  h-[70px] flex items-center justify-center z-[2] cursor-pointer "
+          (click)="toggleNavbar()">
+          Menu
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
   <!-- <div class="h-[300vh]">
     <app-robot-viewer class="w-[100%] h-[100vh] block overflow-x-hidden"></app-robot-viewer>
   </div> -->
@@ -29,6 +72,7 @@
   </svg> -->
 
 
+
 </ng-container>
 <ng-container *ngIf="showVideo && !show">
   <app-video-container (close)="showVideo = false"></app-video-container>
@@ -36,6 +80,162 @@
 <ng-container *ngIf="show">
   <app-play></app-play>
 </ng-container>
+
+
+
+
+
+<div class="fixed top-1/2 right-10 transform -translate-y-1/2 z-50 flex flex-col items-center">
+
+
+  <div class="relative h-[420px] w-[2px] bg-[#fca61f]">
+
+    <ng-container *ngFor="let section of sections; let i = index">
+      <div class="group absolute left-1/2 -translate-x-1/2 cursor-pointer"
+        [ngStyle]="{ top: (i * 100 / (sections.length - 1)) + '%' }" (click)="scrollToSection(section.id)">
+        <div class="w-2 h-2 bg-[#fca61f] rounded-full transition-transform duration-300 group-hover:scale-[2.5]"></div>
+        <div
+          class="absolute right-6 top-1/2 -translate-y-1/2 text-white text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
+          {{ section.label }}
+        </div>
+      </div>
+    </ng-container>
+
+  </div>
+</div>
+
+<!-- <button (click)="openForm()"
+  class="fixed top-6 left-6 z-50 bg-[#fca61f] text-black px-4 py-2 rounded shadow-md hover:bg-[#e9940f] transition">
+  Let's Talk
+</button>
+
+<div class="min-h-screen flex items-center justify-center bg-black text-white px-4 py-10">
+
+  <div class="bg-[#fca61f] rounded-xl p-8 w-full max-w-lg shadow-lg">
+
+    <h2 class="text-lg font-semibold mb-6 text-black">Let's Talk</h2>
+
+    <form>
+      <div class="space-y-4">
+        <div>
+          <input type="text" placeholder="Lorem ipsum dolor sit amet, consectetur" required
+            class="w-full px-4 py-3 rounded border border-black text-black focus:outline-none focus:ring-2 focus:ring-black" />
+        </div>
+        <div>
+          <input type="text" placeholder="Lorem ipsum dolor sit" required
+            class="w-full px-4 py-3 rounded border border-black text-black focus:outline-none focus:ring-2 focus:ring-black" />
+        </div>
+        <div>
+          <input type="text" placeholder="Lorem ipsum dolor sit amet, consectetur Lorem ipsum dolor sit amet," required
+            class="w-full px-4 py-3 rounded border border-black text-black focus:outline-none focus:ring-2 focus:ring-black" />
+        </div>
+        <div>
+          <textarea rows="4" placeholder="Lorem ipsum dolor sit amet, consectetur Lorem ipsum dolor sit amet," required
+            class="w-full px-4 py-3 rounded border border-black text-black focus:outline-none focus:ring-2 focus:ring-black resize-none"></textarea>
+        </div>
+      </div>
+
+
+      <div class="mt-6">
+        <button type="submit" class="bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition">Submit</button>
+      </div>
+    </form>
+
+    <p class="text-sm mt-6 text-black">
+      Learn more about how your information will be used in
+      <span class="font-bold">our Privacy Policy.</span>
+    </p>
+
+
+    <div class="mt-6 text-black">
+      <h3 class="font-bold">How else can we help?</h3>
+      <div class="flex justify-between mt-1">
+        <div>
+          <p class="font-semibold">Become a client.</p>
+          <p>xxxxxxxxxxxxx</p>
+        </div>
+        <div>
+          <p class="font-semibold">Join us.</p>
+          <p>xxxxxxxxxxxxx</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="hidden lg:block ml-10">
+    <img src="robot.png" alt="Robot" class="w-[300px] blur-sm opacity-80" />
+  </div>
+</div> -->
+
+<!-- زر "Let's Talk" -->
+<button (click)="openForm()"
+  class="fixed top-6 right-10 z-30 bg-[#fca61f] text-black px-5 py-2 rounded-lg font-semibold shadow-lg hover:bg-[#e9940f] transition">
+  Let's Talk
+</button>
+
+<!-- الأوفرلاي والخلفية -->
+<div *ngIf="formVisible" class="fixed inset-0 z-40 bg-black/30 backdrop-blur-md bg-opacity-40" (click)="closeForm()">
+
+
+  <div (click)="$event.stopPropagation()"
+    class="fixed top-10 right-0 h-[90vh] my-auto  w-[45%] bg-[#fca61f] shadow-xl transform transition-transform duration-500 ease-in-out rounded-bl-lg rounded-tl-lg"
+    [class.-translate-x-full]="!formVisible" [class.translate-x-0]="formVisible">
+
+
+    <!-- <div class="flex justify-end pt-4 pr-6">
+      <button (click)="closeForm()"
+        class="text-black text-3xl font-bold hover:text-red-600 transition transform hover:scale-125">
+        ✕
+      </button>
+    </div> -->
+
+
+    <div class="px-6 py-6 text-black overflow-y-hidden h-[90vh]">
+      <h2 class="text-2xl font-bold mb-6">Let's Talk</h2>
+
+      <form class="space-y-4">
+        <input type="text" placeholder="Lorem ipsum dolor sit amet, consectetur" required
+          class="w-full px-4 py-3 rounded border border-black text-black focus:outline-none focus:ring-2 focus:ring-black" />
+
+        <input type="text" placeholder="Lorem ipsum dolor sit" required
+          class="w-full px-4 py-3 rounded border border-black text-black focus:outline-none focus:ring-2 focus:ring-black" />
+
+        <input type="text" placeholder="Lorem ipsum dolor sit amet, consectetur Lorem ipsum dolor sit amet," required
+          class="w-full px-4 py-3 rounded border border-black text-black focus:outline-none focus:ring-2 focus:ring-black" />
+
+        <textarea rows="4" placeholder="Lorem ipsum dolor sit amet, consectetur Lorem ipsum dolor sit amet," required
+          class="w-full px-4 py-3 rounded border border-black text-black focus:outline-none focus:ring-2 focus:ring-black resize-none"></textarea>
+
+        <button type="submit" class="bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition mt-2">
+          Submit
+        </button>
+      </form>
+
+      <!-- Privacy Text -->
+      <p class="text-sm mt-6">
+        Learn more about how your information will be used in
+        <span class="font-bold">our Privacy Policy.</span>
+      </p>
+
+      <!-- Extra Info -->
+      <div class="mt-6">
+        <h3 class="font-bold mb-2">How else can we help?</h3>
+        <div class="flex justify-between gap-4 text-sm">
+          <div>
+            <p class="font-semibold">Become a client.</p>
+            <p>xxxxxxxxxxxxx</p>
+          </div>
+          <div>
+            <p class="font-semibold">Join us.</p>
+            <p>xxxxxxxxxxxxx</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 <!-- <div class="bg-red-700 h-[300vh] overflow-auto">
   <app-robot-viewer class="w-full h-[100vh] block"></app-robot-viewer>

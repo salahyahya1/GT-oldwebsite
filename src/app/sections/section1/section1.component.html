@@ -2,8 +2,46 @@
     <div id="section1" class="text-wrapper top-0 left-0 w-full h-[100vh] ">
 
         <div id="section1Textcontainer"
-            class="bg-[#282828]  mx-auto  w-full h-full flex flex-col items-center justify-center relative z-[2] ">
-            <h1 id="animatedText" class=" mx-auto opacity-0  text-white" style="font-weight: 700;">HELLO</h1>
+            class="bg-[#282828]  mx-auto  w-full h-full flex flex-col items-center justify-center relative z-[2]  text-white"
+            style="font-weight: 700;">
+            <!-- <h1 id="animatedText" class=" mx-auto opacity-0  text-white" style="font-weight: 700;">HELLO</h1> -->
+            <!-- <div id="animatedHomeText" class="mx-auto ">
+                <span class="invisible inline-block">{{HomeText[interator]}} </span>
+                <span class="invisible inline-block"> {{HomeText[interator+1]}}</span>
+            </div> -->
+            <div id="animatedHomeText" class="relative w-full  text-white font-bold text-7xl" style="font-weight: 700;">
+
+                <!-- المجموعة الأولى: Innovating Tomorrow -->
+                <div id="textGroup1" class="w-[60%] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+                    <span id="text1" class="inline-block invisible">Innovating</span>
+                    <span id="text2" class="inline-block pl-[10px] invisible">Tomorrow</span>
+                </div>
+
+                <!-- المجموعة الثانية: Today! -->
+                <div id="textGroup2" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+                    <span id="text3" class="inline-block invisible">TODAY!</span>
+                </div>
+
+                <!-- المجموعة الثالثة: This is -->
+                <div id="textGroup3" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+                    <span id="text4" class="inline-block invisible">This</span>
+                    <span id="text5" class="inline-block pl-[10px] invisible">is</span>
+                </div>
+
+            </div>
+
+
+            <!-- <div class="text-center relative w-full">
+                <div class="absolute bg-red-700">
+                    <span>Innovating </span><span>Tomorrow,</span>
+                </div>
+
+                <span class="absolute bg-sky-700">Today!</span>
+                <div class="absolute bg-green-500">
+                    <span>This </span> <span>is</span>
+                </div>
+            </div> -->
+
             <div class="dots">
                 <span class="dot"></span>
                 <span class="dot"></span>
@@ -29,16 +67,16 @@
                 <app-video-background class="col-span-12 col-start-1 row-start-1 row-end-8"
                     videoPath="./website materials/footages/footage1.mp4" [videoNumber]="0">
                     <div
-                        class="hero-line row-start-4 col-span-4 col-start-4  md:col-span-5 md:col-start-6 xl:col-span-5 xl:col-start-7 xl:row-start-3 xl:pe-[100px]">
+                        class="hero-line row-start-4 col-span-4 col-start-4  md:col-span-5 md:col-start-6 xl:col-span-5 xl:col-start-5 xl:row-start-7 xl:pe-[100px]">
                         <h1 class="w-full h-full">
                             <span *ngFor="let char of characters" #charSpan class="char font-bold">{{ char }}</span>
                         </h1>
                     </div>
-                    <h2 id="Section1H2Text"
+                    <!-- <h2 id="Section1H2Text"
                         class="font-semibold row-start-5 col-span-6 col-start-5 md:col-span-5 md:col-start-6 lg:col-span-6 lg:row-span-2 lg:col-start-6 lg:row-start-4 xl:col-span-5 xl:col-start-7 xl:row-start-4 xl:pe-[100px]">
                         INNOVATING
                         TOMORROW,
-                        TODAY!</h2>
+                        TODAY!</h2> -->
                     <!--normal-->
                     <!-- <div class="w-[700px] overflow-hidden h-[100vh] row-start-6 mt-[29px] col-span-6 col-start-1">
                         <app-animated-sequence class="" componentId="comp11" [overFlow]="'overflow-hidden'"
@@ -91,14 +129,14 @@
                     </div> -->
                     <!--1.75-->
                     <!-- <div class="w-[1110px] overflow-hidden h-[100vh]  absolute"> -->
-                    <div id="robot_container" class="absolute top-[-57px] left-[-300px]  col-start-1">
+                    <!-- <div id="robot_container" class="absolute top-[-57px] left-[-300px]  col-start-1">
                         <app-animated-sequence class="" componentId="comp11" [overFlow]="'overflow-hidden'"
                             [imageUrl]="'website materials/Robot/Sprite/22- hello-01.png'" [totalFrames]="88"
                             [frameWidth]="1401.75" [frameHeight]="787.57954545454545454545454545455" [framesPerRow]="4"
                             [spriteWidth]="5605.25" [spriteHeight]="17326.75">
                         </app-animated-sequence>
 
-                    </div>
+                    </div> -->
                 </app-video-background>
             </div>`
         </div>
