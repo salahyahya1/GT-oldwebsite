@@ -16,7 +16,7 @@ import { PlayComponent } from './pages/play/play.component';
 import { VideoContainerComponent } from './video-container/video-container.component';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 
-import { ReactiveFormsModule, FormBuilder, FormGroup } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 // import { RobotContainerComponent } from './shared/robot-container/robot-container.component';
 // import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrollToPlugin);
@@ -55,10 +55,10 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.contactForm = this.fb.group({
-      input1: [''],
-      input2: [''],
-      input3: [''],
-      input4: ['']
+      input1: ['', [Validators.required, Validators.minLength(3)]],
+      input2: ['', [Validators.required, Validators.minLength(3)]],
+      input3: ['', [Validators.email, Validators.required]],
+      input4: ['', [Validators.maxLength(100)]]
     });
   }
 
@@ -212,6 +212,8 @@ export class AppComponent implements OnInit, AfterViewInit {
 
       this.contactForm.reset();
       this.closeForm();
+    } else {
+      this.contactForm.markAllAsTouched();
     }
   }
 }

@@ -31,7 +31,7 @@ export class Section6Component {
     { bgUrl: './website materials/Divisions/divisions-05.jpg', text: 'Grand Entertainment is a specialized company in the field of visual and musical production, adhering to worldwide industry standards.', logo: './website materials/logos/GT LOGOS All Divisions (2)-05.png' },
 
     { bgUrl: './website materials/Divisions/divisions-06.jpg', text: 'Empowering businesses with innovative, scalable technology tailored to meet their unique goals and challenges.', logo: './website materials/logos/GT LOGOS All Divisions (2)-06.png' },
-    { bgUrl: './website materials/Divisions/divisions-07.jpg', text: 'Grand Retail is a forward-thinking division of Grand Technology, focused on transforming the retail landscape through innovation and strategic growth.', logo: './website materials/logos/GT LOGOS All Divisions (2)-07.png' },
+    { bgUrl: './website materials/Divisions/divisions-077-075-07-07 (1).jpg', text: 'Grand Retail is a forward-thinking division of Grand Technology, focused on transforming the retail landscape through innovation and strategic growth.', logo: './website materials/logos/GT LOGOS All Divisions (2)-07.png' },
 
     { bgUrl: './website materials/Divisions/divisions-08.jpg', text: 'Bringing the best in mobile entertainment to telecom users worldwide.', logo: './website materials/logos/GT LOGOS All Divisions (2)-08.png' },
     { bgUrl: './website materials/Divisions/divisions-09.jpg', text: 'Anything is possible with the proper dedication and planning.Our team is trained to help clients reach their ultimate goals and full potential.', logo: './website materials/logos/GT LOGOS All Divisions (2)-09.png' },

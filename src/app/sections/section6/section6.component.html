@@ -191,13 +191,13 @@
         </div>
 
         <div class="contents relative">
-            <div class="scroll-bg-section6 h-screen  w-full col-start-1 row-start-1 row-span-12 col-span-12 inset-0 bg-cover bg-center z-[-2]"
-                [ngStyle]="{ 'background-image': `url('${sections[6].bgUrl}')` }">
+            <div class="scroll-bg-section6 h-screen  w-full col-start-1 row-start-1 row-span-12 col-span-12 inset-0 bg-cover bg-center z-[-2] "
+                style="background-repeat: no-repeat;" [ngStyle]="{ 'background-image': `url('${sections[6].bgUrl}')` }">
             </div>
 
             <div id="Image-logo"
                 class="absolute  scroll-bg-section-text6 flex col-start-2 row-start-13 row-span-3 col-span-4 justify-center items-center flex-col">
-                <img id="logoimage6" [src]="sections[6].logo" class="  mt-8" style="width: 296px; height: 170px;">
+                <img id="logoimage6" [src]="sections[6].logo" class="mt-8" style="width: 296px; height: 170px;">
                 <div id="logoText6" class="text-white text-2xl px-7 text-center ">{{ sections[6].text }}
                 </div>
             </div>
