@@ -15,14 +15,14 @@ import ScrollSmoother from 'gsap/ScrollSmoother';
 import { PlayComponent } from './pages/play/play.component';
 import { VideoContainerComponent } from './video-container/video-container.component';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
-
+import { FooterComponent } from './sections/footer/footer.component'
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 // import { RobotContainerComponent } from './shared/robot-container/robot-container.component';
 // import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrollToPlugin);
 @Component({
   selector: 'app-root',
-  imports: [RouterModule, ReactiveFormsModule, VideoContainerComponent, PlayComponent, Section1Component, Section3Component, Section4Component, Section5Component, Section6Component, Section7cloneComponent, Section8Component, CommonModule],
+  imports: [RouterModule, ReactiveFormsModule, FooterComponent, VideoContainerComponent, PlayComponent, Section1Component, Section3Component, Section4Component, Section5Component, Section6Component, Section7cloneComponent, Section8Component, CommonModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
