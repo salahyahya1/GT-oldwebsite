@@ -149,7 +149,8 @@ export class AppComponent implements OnInit, AfterViewInit {
     { id: 'section5', label: 'Section 5' },
     { id: 'section6', label: 'Section 6' },
     { id: 'section7', label: 'Section 7' },
-    { id: 'section8', label: 'Section 8' }
+    { id: 'section8', label: 'Section 8' },
+    { id: 'Footer', label: 'Footer' },
   ];
 
   // scrollToSection(sectionId: string) {
