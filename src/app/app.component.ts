@@ -17,12 +17,30 @@ import { VideoContainerComponent } from './video-container/video-container.compo
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { FooterComponent } from './sections/footer/footer.component'
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { NavbarComponent } from './core/components/navbar/navbar.component';
+import { MenubarComponent } from './core/components/menubar/menubar.component';
 // import { RobotContainerComponent } from './shared/robot-container/robot-container.component';
 // import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrollToPlugin);
 @Component({
   selector: 'app-root',
-  imports: [RouterModule, ReactiveFormsModule, FooterComponent, VideoContainerComponent, PlayComponent, Section1Component, Section3Component, Section4Component, Section5Component, Section6Component, Section7cloneComponent, Section8Component, CommonModule],
+  imports: [
+    RouterModule,
+    CommonModule,
+    ReactiveFormsModule,
+    FooterComponent,
+    VideoContainerComponent,
+    PlayComponent,
+    Section1Component,
+    Section3Component,
+    Section4Component,
+    Section5Component,
+    Section6Component,
+    Section7cloneComponent,
+    Section8Component,
+    NavbarComponent,
+    MenubarComponent
+  ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
@@ -79,50 +97,6 @@ export class AppComponent implements OnInit, AfterViewInit {
       ScrollTrigger.refresh();
     });
 
-
-    // gsap.fromTo("#mainLogo", {
-    //   y: "-25%",
-    //   visibility: "visible",
-    // }, {
-    //   y: "0%",
-    //   scrollTrigger: {
-    //     trigger: "#section1",
-    //     start: "250% 20%",
-    //     end: "450% 10%",
-    //     // markers: true,
-    //     scrub: true,
-    //     scroller: "#smooth-wrapper"
-    //   },
-    //   visibility: "visible",
-    //   duration: 0.8,
-    //   ease: "power2.inOut",
-    // });
-
-
-
-    // gsap.config({
-    //   force3D: true,
-    //   autoSleep: 60,
-    //   nullTargetWarn: false
-    // });
-
-    // if ('scrollRestoration' in history) {
-    //   history.scrollRestoration = 'manual';
-    // }
-
-    // const scrollToSection1 = () => {
-    //   const smootherInstance = ScrollSmoother.get();
-    //   const section = document.querySelector('#section12container');
-
-    //   if (smootherInstance && section) {
-    //     smootherInstance.scrollTo('#section12container', true);
-    //   } else {
-    //     setTimeout(scrollToSection1, 100);
-    //   }
-    // };
-
-    // scrollToSection1();
-
   }
   toggleNavbar() {
     console.log();
@@ -135,10 +109,7 @@ export class AppComponent implements OnInit, AfterViewInit {
       this.menuButton.nativeElement.innerHTML = "Menu"
       gsap.to('#navbarMenu', { width: 0, duration: 1 })
     }
-    console.log(this.navbarMenu.nativeElement.clientWidth);
 
-    // this.navbarMenu.nativeElement.classList.replace('w-[0px]', 'w-[500px]');
-    // console.log(this.mainLogo);
   }
 
   sections = [
@@ -152,18 +123,6 @@ export class AppComponent implements OnInit, AfterViewInit {
     { id: 'section8', label: 'Section 8' },
     { id: 'Footer', label: 'Footer' },
   ];
-
-  // scrollToSection(sectionId: string) {
-  //   const target = document.getElementById(sectionId);
-  //   if (target) {
-  //     const smoother = (window as any).ScrollSmoother?.get?.();
-  //     if (smoother) {
-  //       smoother.scrollTo(target);
-  //     } else {
-  //       target.scrollIntoView({ behavior: "smooth" });
-  //     }
-  //   }
-  // }
 
   scrollToSection(sectionId: string) {
     const target = document.getElementById(sectionId);
@@ -187,13 +146,9 @@ export class AppComponent implements OnInit, AfterViewInit {
     }
   }
 
-
-
   showVideoContainerHandler() {
     this.showVideo = !this.showVideo;
   }
-
-
 
   formVisible = false;
 

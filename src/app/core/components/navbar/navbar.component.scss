@@ -1,0 +1,121 @@
+@use 'variables' as *;
+
+nav {
+    position: fixed;
+    top: 70px;
+    left: 70px;
+    // color: white;
+
+    div {
+        height: 70px;
+    }
+
+    img {
+        width: 90px;
+        height: 100%;
+    }
+
+    .menu {
+        width: 0;
+        overflow: hidden;
+        border-radius: 0 15px 15px 0;
+
+        li {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            cursor: pointer;
+
+            a {
+                white-space: nowrap;
+                overflow: hidden;
+            }
+
+            &:nth-child(odd) {
+                background-color: $second-yellow;
+            }
+
+            &:nth-child(even) {
+                background-color: $main-yellow;
+            }
+
+            &:hover {
+                flex-grow: 3;
+
+                div {
+                    display: block;
+                    background-color: rgb(255, 255, 255);
+                }
+            }
+
+            &:last-child {
+                border-radius: 0 15px 15px 0;
+            }
+        }
+
+        .has-submenu {
+            position: relative;
+
+            .submenu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                border-radius: 10px;
+                display: none;
+                flex-direction: column;
+                z-index: 100;
+
+                li {
+                    a {
+                        font-size: 14px;
+                        padding: 10px 20px;
+                        text-align: left;
+                    }
+
+                    &:nth-child(odd) {
+                        background-color: rgba($color: $second-yellow, $alpha: 0.7);
+                    }
+
+                    &:nth-child(even) {
+                        background-color: rgba($color: $main-yellow, $alpha: 0.7);
+                    }
+
+                    &:hover {
+                        a {
+                            color: $second-yellow;
+                        }
+                    }
+
+                    &:last-child {
+                        border-radius: 0;
+                    }
+
+                }
+
+            }
+
+            &:hover .submenu {
+                display: flex;
+            }
+
+        }
+
+    }
+
+    span {
+        width: fit-content;
+        height: fit-content;
+        font-size: 28px;
+        font-weight: 800;
+        color: $main-yellow;
+        padding: 2px;
+
+        &:hover {
+            cursor: pointer;
+        }
+    }
+}

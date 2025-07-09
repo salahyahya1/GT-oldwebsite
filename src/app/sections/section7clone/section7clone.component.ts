@@ -56,7 +56,7 @@ export class Section7cloneComponent implements AfterViewInit {
 
     const finalTextScrollDuration = 1.5;
 
-    mm.add("(max-width: 1549px)", () => {
+    // mm.add("(max-width: 1549px)", () => {
       this.section7Timeline = gsap.timeline({
         id: 'section7TL',
         scrollTrigger: {
@@ -320,7 +320,7 @@ export class Section7cloneComponent implements AfterViewInit {
       }, '>+0.8');
 
 
-    });
+    // });
 
 
     this.section7Timeline.fromTo(`.scroll-bg-product4`, {
