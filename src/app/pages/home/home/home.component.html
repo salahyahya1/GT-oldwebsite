@@ -1,0 +1,49 @@
+<ng-container *ngIf="!show">
+    <div class="bg-[#282828] z-[-100]" id="smooth-wrapper">
+        <div id="smooth-content">
+
+            <app-section1 class="section "></app-section1>
+            <!-- <app-section3  class="section" (showVideoContainer)="showVideoContainerHandler()"></app-section3> -->
+            <app-section4 class="section "></app-section4>
+            <app-section3 class="section" (showVideoContainer)="showVideoContainerHandler()"></app-section3>
+            <app-section5 class="section section5"></app-section5>
+            <app-section6 class="section"></app-section6>
+            <!-- <app-section7  class="section"></app-section7> -->
+            <app-section7clone class="section"></app-section7clone>
+            <app-section8 class="section"></app-section8>
+
+            <app-footer></app-footer>
+            <!-- <div class="bg-white w-full h-[0.5vh]"></div> -->
+        </div>
+    </div>
+
+</ng-container>
+<ng-container *ngIf="showVideo && !show">
+    <app-video-container (close)="showVideo = false"></app-video-container>
+</ng-container>
+<ng-container *ngIf="show">
+    <app-play></app-play>
+</ng-container>
+
+<div class="fixed top-1/2 right-10 transform -translate-y-1/2 z-5 flex flex-col items-ce
+nter">
+
+
+    <div class="relative h-[420px] w-[2px] bg-[#F5A605]">
+        <!-- style="box-shadow: 2px 2px 10px 2px #ffc043, -2px 3px 10px 2px #ffc043;"> -->
+
+        <ng-container *ngFor="let section of sections; let i = index">
+            <div class="group absolute left-1/2 -translate-x-1/2 cursor-pointer"
+                [ngStyle]="{ top: (i * 100 / (sections.length - 1)) + '%' }" (click)="scrollToSection(section.id)">
+                <div
+                    class="w-2 h-2 bg-[#fca61f] rounded-full transition-transform duration-300 group-hover:scale-[2.5]">
+                </div>
+                <div
+                    class="absolute right-6 top-1/2 -translate-y-1/2 text-white text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
+                    {{ section.label }}
+                </div>
+            </div>
+        </ng-container>
+
+    </div>
+</div>

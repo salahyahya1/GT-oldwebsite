@@ -1019,7 +1019,7 @@ export class Section6Component {
         yPercent: -216,
         opacity: 1
       }, {
-        yPercent: -350,
+        yPercent: -400,
         opacity: 0.2,
         duration: finalTextScrollDuration
       }, '>+0.8');
@@ -1057,7 +1057,7 @@ export class Section6Component {
         yPercent: -180,
         opacity: 1
       }, {
-        yPercent: -350,
+        yPercent: -450,
         opacity: 0.2,
         duration: finalTextScrollDuration
       }, '>+0.8');
@@ -1094,7 +1094,7 @@ export class Section6Component {
         yPercent: -180,
         opacity: 1
       }, {
-        yPercent: -350,
+        yPercent: -450,
         opacity: 0.2,
         duration: finalTextScrollDuration
       }, '>+0.8');
@@ -1131,7 +1131,7 @@ export class Section6Component {
         yPercent: -165,
         opacity: 1
       }, {
-        yPercent: -350,
+        yPercent: -450,
         opacity: 0.2,
         duration: finalTextScrollDuration
       }, '>+0.8');
@@ -1168,7 +1168,7 @@ export class Section6Component {
         yPercent: -180,
         opacity: 1
       }, {
-        yPercent: -350,
+        yPercent: -450,
         opacity: 0.2,
         duration: finalTextScrollDuration
       }, '>+0.8');
@@ -1205,7 +1205,7 @@ export class Section6Component {
         yPercent: -155,
         opacity: 1
       }, {
-        yPercent: -350,
+        yPercent: -450,
         opacity: 0.2,
         duration: finalTextScrollDuration
       }, '>+0.8');
@@ -1242,7 +1242,7 @@ export class Section6Component {
         yPercent: -155,
         opacity: 1
       }, {
-        yPercent: -350,
+        yPercent: -450,
         opacity: 0.2,
         duration: finalTextScrollDuration
       }, '>+0.8');
@@ -1280,7 +1280,7 @@ export class Section6Component {
         yPercent: -170,
         opacity: 1
       }, {
-        yPercent: -350,
+        yPercent: -450,
         opacity: 0.1,
         duration: finalTextScrollDuration,
         onComplete: () => {

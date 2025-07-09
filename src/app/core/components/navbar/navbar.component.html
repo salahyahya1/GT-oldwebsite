@@ -1,0 +1,114 @@
+<!-- <nav class="relative z-5 text-black font-semibold overflow-y-visible">
+    <div class="overflow-y-visible">
+        <div class="mx-auto px-4 flex items-center justify-start fixed top-12 left-8">
+
+            <div id="mainLogo" class=" flex items-center bg-transparent  z-2 translate-y-[3px]"
+                (click)="toggleNavbar()">
+                <img src="./website materials/logos/mainlogot.PNG" alt="Logo" class="w-[104px] h-[70px]" />
+                <span class="material-icons text-[#f5a605] text-2xl">keyboard_double_arrow_right</span>
+            </div>
+            
+            <div id="navbarMenu" #navbarMenu
+                class="visible md:flex  -translate-x-1 items-center bg-gradient-to-r z-[2] w-[0px]">
+                <div class="  bg-[#f2b057] w-full h-full flex justify-center items-center">
+                    <a href="#" class="hover:text-gray-800 whitespace-nowrap">About Us</a>
+                </div>
+                <div class="relative group w-full h-full flex justify-center items-center">
+                    <div class=" bg-[#f5a633] w-full h-full flex justify-center items-center">
+                        <button class="hover:text-gray-800 focus:outline-none ">Divisions</button>
+                    </div>
+
+                    <div
+                        class="absolute top-full left-0  w-60 bg-black bg-opacity-80 rounded-r-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                        <a href="#"
+                            class="block px-4 py-2  font-bold text-[#fca61f] hover:bg-[#fca61f] hover:text-black">Grand
+                            Vaas</a>
+                        <a href="#" class="block px-4 py-2  text-white hover:bg-[#fca61f] hover:text-black">Grand
+                            Entertainment</a>
+                        <a href="#" class="block px-4 py-2  text-white hover:bg-[#fca61f] hover:text-black">Grand
+                            Solutions</a>
+                        <a href="#" class="block px-4 py-2  text-white hover:bg-[#fca61f] hover:text-black">Grand
+                            Retail</a>
+                        <a href="#" class="block px-4 py-2  text-white hover:bg-[#fca61f] hover:text-black">Grand
+                            Marketing</a>
+                        <a href="#" class="block px-4 py-2  text-white hover:bg-[#fca61f] hover:text-black">Grand
+                            Care</a>
+                        <a href="#" class="block px-4 py-2  text-white hover:bg-[#fca61f] hover:text-black">Grand
+                            Network</a>
+                    </div>
+                </div>
+                <div class=" bg-[#f2b057] w-full h-full flex justify-center items-center">
+                    <a href="#" class="hover:text-black-800">News</a>
+                </div>
+                <div class="bg-[#f5a633] w-full h-full flex justify-center items-center">
+                    <a href="#" class="hover:text-black-800 ">Career</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</nav> -->
+
+<nav class="px-5">
+    <div class="flex items-center">
+        <img src="./website materials/logos/mainlogot.PNG">
+        <ul class="flex items-center menu" #navbarMenu id="navbarMenu">
+            <li>
+                <a>About Us</a>
+            </li>
+            <li class="has-submenu">
+                <a>Divisions</a>
+                <ul class="submenu">
+                    <li><a>Grand Vaas</a></li>
+                    <li><a>Grand Entertainment</a></li>
+                    <li><a>Grand Solutions</a></li>
+                    <li><a>Grand Retail</a></li>
+                    <li><a>Grand Marketing</a></li>
+                    <li><a>Grand Care</a></li>
+                    <li><a>Grand Network</a></li>
+                </ul>
+            </li>
+            <li>
+                <a>News</a>
+            </li>
+            <li>
+                <a>Career</a>
+            </li>
+        </ul>
+        <span [ngClass]="{
+            'block':openNav,
+            'hidden':!openNav
+        }" (click)="toggleNavbar()">《</span>
+
+        <span [ngClass]="{
+            'block':!openNav,
+            'hidden':openNav
+        }" (click)="toggleNavbar()">》</span>
+
+    </div>
+</nav>
+
+
+
+<!-- <nav class="navbar">
+    <div class="logo">
+        <img src="./website materials/logos/mainlogot.PNG">
+    </div>
+    <ul class="menu">
+        <li><a href="#">About Us</a></li>
+        <li class="has-submenu">
+            <a href="#">Divisions</a>
+            <ul class="submenu">
+                <li><a href="#">Grand Vaas</a></li>
+                <li><a href="#">Grand Entertainment</a></li>
+                <li><a href="#">Grand Solutions</a></li>
+                <li><a href="#">Grand Retail</a></li>
+                <li><a href="#">Grand Marketing</a></li>
+                <li><a href="#">Grand Care</a></li>
+                <li><a href="#">Grand Network</a></li>
+            </ul>
+        </li>
+        <li><a href="#">News</a></li>
+        <li><a href="#">Career</a></li>
+    </ul>
+</nav> -->
