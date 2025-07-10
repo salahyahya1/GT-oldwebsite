@@ -1,0 +1,47 @@
+section {
+    width: 100%;
+    height: 100vh;
+    color: white;
+    overflow: hidden;
+
+    span {
+        color: #1488d3;
+    }
+
+    h1 {
+        font-size: 50px;
+        font-weight: 700;
+
+        span {
+            color: #1488d3;
+        }
+    }
+
+    .contianer {
+        position: relative;
+
+        div {
+            position: absolute;
+            width: 70%;
+            margin: 0 0 0 100%;
+            display: block;
+
+            h2 {
+                color: #1488d3;
+                font-size: 45px;
+                font-weight: 500;
+            }
+
+            p {
+                font-size: 35px;
+                line-height: 2;
+            }
+        }
+
+
+    }
+
+    @media (max-height: 600px) {
+        height: auto;
+    }
+}

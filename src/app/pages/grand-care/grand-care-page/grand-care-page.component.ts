@@ -5,10 +5,18 @@ import { Section5Component } from '../../../sections/section5/section5.component
 import { gsap } from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import ScrollSmoother from 'gsap/ScrollSmoother';
+import { CareSrvesisComponent } from '../../../shared/care-srvesis/care-srvesis.component';
+import { OurServicesComponent } from '../components/our-services/our-services.component';
 
 @Component({
   selector: 'app-grand-care-page',
-  imports: [AboutGrandCareComponent, CompanyStatsComponent, Section5Component],
+  imports: [
+    AboutGrandCareComponent,
+    CompanyStatsComponent,
+    Section5Component,
+    CareSrvesisComponent,
+    OurServicesComponent
+  ],
   templateUrl: './grand-care-page.component.html',
   styleUrl: './grand-care-page.component.scss'
 })
