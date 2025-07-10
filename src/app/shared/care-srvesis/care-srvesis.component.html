@@ -1,18 +1,49 @@
-<div id="CareSrves" #Care class="grid grid-cols-12 grid-rows-12 gap-0.5 w-full text-white h-[100vh] relative ">
+<div id="CareSrves" #Care
+    class="bg-white  grid grid-cols-12 grid-rows-12 gap-0.5 w-full text-white h-[100vh] relative ">
     <div class="contents" id="CareTextSvg">
         <div class="svg-button-wrapper row-start-4 col-span-3 -translate-x-12 row-span-1 col-start-6 relative">
             <svg class="svg-border" viewBox="0 0 160 40" preserveAspectRatio="none">
                 <rect id="svgBorderRect" x="1.75" y="1.75" width="156.5" height="36.5" rx="20" ry="20" stroke="#f5a633"
                     stroke-width="2" fill="none" style="transform: rotate(-180deg); transform-origin: center;" />
             </svg>
-            <input class="absolute top-[13px] left-0 w-full h-full text-5xl font-bold" id="CircleButton" type="button"
-                value="Our Services">
+            <!-- <input class="absolute top-[13px] left-0 w-full h-full text-5xl font-bold" id="CircleButton" type="button"
+                value="Our Services"> -->
+            <button id="CircleButton" class="absolute top-[18px] left-0 w-full h-full text-5xl font-bold">
+                <span class="text-black me-2">Our</span> <span class="text-sky-400">Services</span>
+            </button>
         </div>
     </div>
-    <div col>
-
+    <div id="CareSrvesText1" class="col-start-8 col-span-5 row-start-12 row-span-3">
+        <span class="inline-block text-4xl text-sky-400 font-bold">
+            Human Resources
+        </span>
+        <p class="text-3xl text-black">
+            Streamline your HR processes with our comprehensive HR services. From recruitment to
+            payroll management, we ensure efficient workforce handling, helping you maintain compliance and boost
+            employee satisfaction.
+        </p>
     </div>
-    <div class="col-start-8 col-span-3 row-start-6 invisible ">
+    <div id="CareSrvesText2" class="col-start-8 col-span-5 row-start-6 row-span-3">
+        <span class="inline-block text-4xl text-sky-400 font-bold">
+            Accounting & Finance
+        </span>
+        <p class="text-3xl text-black">
+            Let us handle your finances while you focus on growth. Our expert team manages
+            bookkeeping, payroll, and financial reporting, ensuring accuracy and compliance for smooth financial
+            operations.
+        </p>
+    </div>
+    <div id="CareSrvesText3" class="col-start-8 col-span-5 row-start-6 row-span-3">
+        <span class="inline-block text-4xl text-sky-400 font-bold">
+            IT & Development
+        </span>
+        <p class="text-3xl text-black">
+            Elevate your technology with our custom IT solutions. From software development to IT
+            support, we provide innovative, scalable solutions tailored to your business needs, driving productivity and
+            growth.
+        </p>
+    </div>
+    <div id="cubeContainer" class="col-start-8 col-span-3 row-start-6 z-5">
         <app-cube></app-cube>
     </div>
 </div>

@@ -11,7 +11,7 @@ import * as THREE from 'three';
 export class CubeComponent implements AfterViewInit {
     @ViewChild('container3D', { static: true }) container3D!: ElementRef;
     @Input() objToRender: string = 'eye';
-
+    // @Input() rotaianx :
     private scene!: THREE.Scene;
     private camera!: THREE.PerspectiveCamera;
     private renderer!: THREE.WebGLRenderer;

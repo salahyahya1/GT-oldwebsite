@@ -17,11 +17,11 @@ export class CareSrvesisComponent implements AfterViewInit {
         id: 'CareSrvesTrigger',
         trigger: '#CareSrves',
         start: 'top top',
-        end: '+=2000 bottom',
+        end: '+=3500 bottom',
         // end: () => `+=${this.CareSrves.duration() * 1000}`,
         scrub: true,
         pin: true,
-        markers: true,
+        // markers: true,
         pinType: 'transform',
         scroller: "#smooth-wrapper",
       }
@@ -72,12 +72,80 @@ export class CareSrvesisComponent implements AfterViewInit {
     this.CareSrves.fromTo(".svg-button-wrapper", {
       yPercent: 200,
     }, {
-      yPercent: -100,
+      yPercent: -150,
       ease: 'none',
       duration: buttonDuration
     }, '>');
+    gsap.set('#CareSrvesText1', { opacity: 0 })
+    this.CareSrves.fromTo('#CareSrvesText1', {
+      yPercent: 0,
+      autoAlpha: 0,
+      filter: 'blur(10px)',
+    }, {
+      filter: 'blur(0px)',
+      yPercent: -573,
+      autoAlpha: 1,
+      duration: 1.5
+    }, '<+0.1');
+    this.CareSrves.fromTo('#CareSrvesText1', {
+      xPercent: 0,
+    }, {
+      xPercent: -120,
+      duration: 2
+    }, '>');
+    gsap.set('#cubeContainer', { xPercent: 300 })
+    this.CareSrves.fromTo('#cubeContainer', {
+      xPercent: 300,
+    }, {
+      xPercent: 0,
+      duration: 2
+    }, '<-0.1');
+    this.CareSrves.fromTo('#CareSrvesText1', {
+      xPercent: -120,
+    }, {
+      xPercent: -300,
+      duration: 2,
+      onStart: () => {
 
+      }
+    }, '>0.7');
+    gsap.set('#CareSrvesText2', { xPercent: 300 })
+    this.CareSrves.fromTo('#CareSrvesText2', {
+      xPercent: 300,
+    }, {
+      xPercent: -120,
+      duration: 2
+    }, '>');
+    gsap.set('#CareSrvesText2', { xPercent: 300 })
+    this.CareSrves.fromTo('#CareSrvesText2', {
+      xPercent: -120,
+    }, {
+      xPercent: -300,
+      duration: 2
+    }, '>0.7');
 
+    gsap.set('#CareSrvesText3', { xPercent: 300 })
+    this.CareSrves.fromTo('#CareSrvesText3', {
+      xPercent: 300,
+    }, {
+      xPercent: -120,
+      duration: 2
+    }, '>');
+    this.CareSrves.fromTo('#CareSrvesText3', {
+      xPercent: -120,
+    }, {
+      xPercent: -300,
+      duration: 2
+    }, '>0.7');
+
+    // this.CareSrves.fromTo('#CareSrvesText1', {
+    //   yPercent: -128,
+    //   opacity: 1
+    // }, {
+    //   yPercent: -350,
+    //   // opacity: 0.2,
+
+    // }, '>+0.8');
 
     // const slides = gsap.utils.toArray(".slide");
 
