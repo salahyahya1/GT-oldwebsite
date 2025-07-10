@@ -23,6 +23,7 @@
     "@tailwindcss/postcss": "^4.1.8",
     "gsap": "^3.13.0",
     "rxjs": "~7.8.0",
+    "split-type": "^0.3.4",
     "three": "^0.177.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
