@@ -2,6 +2,7 @@ import { AfterViewInit, Component } from '@angular/core';
 import { CubeComponent } from '../cube-comp/cube/cube.component'
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
+gsap.registerPlugin(ScrollTrigger);
 @Component({
   selector: 'app-care-srvesis',
   imports: [CubeComponent],
