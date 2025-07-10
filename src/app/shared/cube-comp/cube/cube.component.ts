@@ -44,6 +44,10 @@ export class CubeComponent implements AfterViewInit {
         this.init3DScene();
         this.animate();
         this.setupScrollAnimation();
+
+
+
+
     }
 
 

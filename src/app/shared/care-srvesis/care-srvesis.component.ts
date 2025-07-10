@@ -1,0 +1,98 @@
+import { AfterViewInit, Component } from '@angular/core';
+import { CubeComponent } from '../cube-comp/cube/cube.component'
+import gsap from 'gsap';
+import ScrollTrigger from 'gsap/ScrollTrigger';
+@Component({
+  selector: 'app-care-srvesis',
+  imports: [CubeComponent],
+  templateUrl: './care-srvesis.component.html',
+  styleUrl: './care-srvesis.component.scss'
+})
+export class CareSrvesisComponent implements AfterViewInit {
+  public CareSrves!: GSAPTimeline;
+  ngAfterViewInit(): void {
+    this.CareSrves = gsap.timeline({
+      id: 'CareSrvesTL',
+      scrollTrigger: {
+        id: 'CareSrvesTrigger',
+        trigger: '#CareSrves',
+        start: 'top top',
+        end: '+=2000 bottom',
+        // end: () => `+=${this.CareSrves.duration() * 1000}`,
+        scrub: true,
+        pin: true,
+        markers: true,
+        pinType: 'transform',
+        scroller: "#smooth-wrapper",
+      }
+    });
+
+    const buttonDuration = 1.5;
+    const borderStartDuration = buttonDuration; // هيكمل لاحقًا
+    const circleStartOffset = 0.15; // بعد 0.3 من بداية الأوائل
+    const circleDuration = 0.75; // أقل من buttonDuration
+
+    this.CareSrves.fromTo(".svg-button-wrapper", {
+      yPercent: 500,
+      filter: 'blur(10px)',
+    }, {
+      yPercent: 200,
+      filter: 'blur(0px)',
+      ease: 'none',
+      duration: buttonDuration
+    });
+
+
+    this.CareSrves.fromTo("#svgBorderRect", {
+      strokeDasharray: 500,
+      strokeDashoffset: 500,
+    }, {
+      strokeDashoffset: 250,
+      ease: 'none',
+      duration: buttonDuration
+    }, `<`);
+
+    this.CareSrves.fromTo("#CircleButton", {
+      opacity: 0,
+      clipPath: 'inset(0 100% 0 0)',
+    }, {
+      opacity: 1,
+      clipPath: "inset(0 0% 0 0)",
+      ease: 'none',
+      duration: circleDuration
+    }, `<+${circleStartOffset}`);
+
+    this.CareSrves.fromTo("#svgBorderRect", {
+      strokeDashoffset: 250,
+    }, {
+      strokeDashoffset: 0,
+      ease: 'none',
+      duration: 2
+    }, '>');
+    this.CareSrves.fromTo(".svg-button-wrapper", {
+      yPercent: 200,
+    }, {
+      yPercent: -100,
+      ease: 'none',
+      duration: buttonDuration
+    }, '>');
+
+
+
+    // const slides = gsap.utils.toArray(".slide");
+
+    // const horizontalScroll = gsap.to(slides, {
+    //   xPercent: -100 * (slides.length - 1),
+    //   ease: "none",
+    //   scrollTrigger: {
+    //     trigger: "#horizontalSection",
+    //     pin: true,
+    //     start: "200% 200%",
+    //     end: `+=${slides.length * 1000}px`,
+    //     scrub: true,
+    //     anticipatePin: 1,
+    //     markers: true
+    //   }
+    // })
+  }
+}
