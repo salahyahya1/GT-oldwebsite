@@ -270,7 +270,7 @@ import { ReadButtonComponent } from '../../read-button/read-button.component';
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, TextPlugin);
 @Component({
   selector: 'app-section4',
-  imports: [CommonModule, VideoBackgroundComponent, ReadButtonComponent],
+  imports: [CommonModule, VideoBackgroundComponent],
   templateUrl: './section4.component.html',
   styleUrl: './section4.component.scss'
 })

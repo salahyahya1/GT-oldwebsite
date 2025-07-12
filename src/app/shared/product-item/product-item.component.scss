@@ -3,7 +3,6 @@
     background: white;
     padding: 30px;
     border-radius: 15px;
-    // box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
 .image-container {
@@ -14,6 +13,7 @@
     border-radius: 10px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
     overflow: hidden;
+    transform: translateZ(0); // Hardware acceleration
 }
 
 .frame {
@@ -23,11 +23,12 @@
     width: 100%;
     height: 100%;
     opacity: 0;
-    transition: transform 0.8s ease-in-out;
-    background-image: url('/website materials/Nested-Sequence-04.jpg'); // استخدم المسار الصحيح
+    transition: opacity 0.3s ease-in-out; // Reduced from 0.8s
+    background-image: url('/website materials/Nested-Sequence-04.jpg');
     background-size: 2000px 2800px;
     transform-origin: center center;
-    will-change: transform, opacity;
+    will-change: opacity;
+    backface-visibility: hidden; // Prevent flickering
 }
 
 .frame.active {
@@ -35,28 +36,27 @@
 }
 
 .fade-in {
-    animation: fadeIn 0.8s forwards;
+    animation: fadeIn 0.4s forwards; // Reduced from 0.8s
 }
 
 .zoom-in {
-    animation: zoomIn 0.8s forwards;
+    animation: zoomIn 0.4s forwards; // Reduced from 0.8s
 }
 
 .slide-in {
-    animation: slideIn 0.8s forwards;
+    animation: slideIn 0.4s forwards; // Reduced from 0.8s
 }
 
 .rotate-in {
-    animation: rotateIn 0.8s forwards;
+    animation: rotateIn 0.4s forwards; // Reduced from 0.8s
 }
 
-/* Animations */
+/* Optimized Animations */
 @keyframes fadeIn {
     from {
         opacity: 0;
         transform: translateY(10px) scale(0.98);
     }
-
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -68,7 +68,6 @@
         opacity: 0;
         transform: scale(0.4);
     }
-
     to {
         opacity: 1;
         transform: scale(1);
@@ -80,7 +79,6 @@
         opacity: 0;
         transform: translateX(-50px) scale(0.95) rotate(2deg);
     }
-
     to {
         opacity: 1;
         transform: translateX(0) scale(1) rotate(0);
@@ -92,7 +90,6 @@
         opacity: 0;
         transform: rotate(-45deg) scale(0.7) translateY(30px);
     }
-
     to {
         opacity: 1;
         transform: rotate(0) scale(1) translateY(0);

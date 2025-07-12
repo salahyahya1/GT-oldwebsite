@@ -7,11 +7,12 @@ import { Component, OnInit, OnDestroy, ElementRef, ViewChild } from '@angular/co
 })
 export class ProductItemComponent implements OnInit, OnDestroy {
   private readonly totalFrames: number = 35;
-  private readonly frameDelay: number = 2000;
+  private readonly frameDelay: number = 1500; // Reduced from 2000ms for smoother animation
 
   private currentFrame: number = 1;
   private isAnimating: boolean = true;
-  private animationTimer: any = null;
+  private animationFrameId: number | null = null;
+  private lastFrameTime: number = 0;
   public currentSpeed: number = 1;
 
   public transitionType: string = 'fade';
@@ -33,77 +34,70 @@ export class ProductItemComponent implements OnInit, OnDestroy {
     const container = this.imageContainer.nativeElement;
     container.innerHTML = '';
 
-    const frameWidth = 400;
-    const frameHeight = 400;
-    const framesPerRow = 5;
-
     for (let i = 1; i <= this.totalFrames; i++) {
       const frame = document.createElement('div');
       frame.className = 'frame';
       frame.id = `frame-${i}`;
 
       const index = i - 1;
-      const row = Math.floor(index / framesPerRow);
-      const col = index % framesPerRow;
+      const row = Math.floor(index / 5);
+      const col = index % 5;
 
-      const posX = -col * frameWidth;
-      const posY = -row * frameHeight;
+      const posX = -col * 400;
+      const posY = -row * 400;
+
       frame.style.backgroundPosition = `${posX}px ${posY}px`;
-
       container.appendChild(frame);
     }
   }
 
   private showFrame(frameNumber: number): void {
-    const allFrames = this.imageContainer.nativeElement.querySelectorAll('.frame');
+    frameNumber = Math.max(1, Math.min(frameNumber, this.totalFrames));
 
-    allFrames.forEach((frame: Element) => {
-      const el = frame as HTMLElement;
-      el.classList.remove('active', 'fade-in', 'zoom-in', 'slide-in', 'rotate-in');
-    });
+    const frames = document.querySelectorAll('.frame');
+    frames.forEach((frame) => frame.classList.remove('active'));
 
-    const current = document.getElementById(`frame-${frameNumber}`);
-    if (!current) return;
+    const frame = document.getElementById(`frame-${frameNumber}`);
+    if (!frame) return;
 
-    current.classList.add('active');
-    current.classList.add(`${this.transitionType}-in`);
+    frame.classList.add('active');
+  }
+
+  private stopAnimation(): void {
+    this.isAnimating = false;
+    if (this.animationFrameId) {
+      cancelAnimationFrame(this.animationFrameId);
+      this.animationFrameId = null;
+    }
   }
 
   private startAnimation(): void {
     this.stopAnimation();
-    const adjustedDelay = this.frameDelay / this.currentSpeed;
+    this.isAnimating = true;
+    this.lastFrameTime = performance.now();
 
-    this.animationTimer = setInterval(() => {
-      if (this.isAnimating) {
+    const animate = (currentTime: number) => {
+      if (!this.isAnimating) return;
+
+      const adjustedDelay = this.frameDelay / this.currentSpeed;
+      
+      if (currentTime - this.lastFrameTime >= adjustedDelay) {
         this.showFrame(this.currentFrame);
         this.currentFrame = (this.currentFrame % this.totalFrames) + 1;
+        this.lastFrameTime = currentTime;
       }
-    }, adjustedDelay);
+
+      this.animationFrameId = requestAnimationFrame(animate);
+    };
+
+    this.animationFrameId = requestAnimationFrame(animate);
   }
 
-  private stopAnimation(): void {
-    if (this.animationTimer) {
-      clearInterval(this.animationTimer);
-      this.animationTimer = null;
-    }
-  }
-
-  public toggleAnimation(): void {
-    this.isAnimating = !this.isAnimating;
-    if (this.isAnimating) this.startAnimation();
-  }
-
-  public resetAnimation(): void {
-    this.currentFrame = 1;
-    this.showFrame(this.currentFrame);
-  }
-
-  public changeSpeed(speed: number): void {
+  public setSpeed(speed: number): void {
     this.currentSpeed = speed;
-    this.startAnimation();
   }
 
-  public changeTransition(type: string): void {
+  public setTransitionType(type: string): void {
     this.transitionType = type;
   }
 }

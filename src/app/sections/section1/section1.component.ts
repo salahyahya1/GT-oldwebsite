@@ -162,11 +162,13 @@ export class Section1Component {
                     // gsap.delayedCall(1.5, animateDotsLoop);
                     gsap.to("#text4", {
                       duration: 0.5,
+                      scale: 2.5,
                       delay: 0.5,
                       visibility: "visible",
                       onComplete: () => {
                         gsap.to("#text5", {
-                          duration: 0.6,
+                          duration: 0.5,
+                          scale: 2.5,
                           visibility: "visible",
                           onComplete: () => {
 

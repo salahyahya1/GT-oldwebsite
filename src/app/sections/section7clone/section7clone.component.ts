@@ -8,7 +8,7 @@ import { VideoBackgroundComponent } from '../../shared/video-background/video-ba
 @Component({
   selector: 'app-section7clone',
   standalone: true,
-  imports: [CommonModule, ReadButtonComponent, AnimatedSequenceComponent, VideoBackgroundComponent],
+  imports: [CommonModule, AnimatedSequenceComponent, VideoBackgroundComponent],
   templateUrl: './section7clone.component.html',
   styleUrl: './section7clone.component.scss'
 })
