@@ -8,5 +8,9 @@ export const routes: Routes = [
         path: 'grand-care',
         loadChildren: () =>
             import('./pages/grand-care/grand-care.module').then((m) => m.GrandCareModule),
+    }, {
+        path: 'about-us',
+        loadChildren: () =>
+            import('./pages/about-us/about-us.module').then((m) => m.AboutUsModule),
     },
 ];

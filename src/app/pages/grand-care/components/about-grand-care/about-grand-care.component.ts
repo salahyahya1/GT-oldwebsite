@@ -41,7 +41,6 @@ export class AboutGrandCareComponent {
     );
 
     const split = new SplitType('#text', { types: 'words' });
-    console.log(split);
 
     this.gsapTimeLine.from(split.words, {
       opacity: 0,

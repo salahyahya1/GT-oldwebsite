@@ -1,8 +1,6 @@
 import { Component } from '@angular/core';
 import { AboutGrandCareComponent } from '../components/about-grand-care/about-grand-care.component';
 import { CompanyStatsComponent } from '../components/company-stats/company-stats.component';
-import { Section5Component } from '../../../sections/section5/section5.component';
-import { gsap } from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import ScrollSmoother from 'gsap/ScrollSmoother';
 import { CareSrvesisComponent } from '../../../shared/care-srvesis/care-srvesis.component';
@@ -13,7 +11,6 @@ import { OurServicesComponent } from '../components/our-services/our-services.co
   imports: [
     AboutGrandCareComponent,
     CompanyStatsComponent,
-    Section5Component,
     CareSrvesisComponent,
     OurServicesComponent
   ],

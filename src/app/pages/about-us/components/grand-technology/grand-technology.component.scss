@@ -1,0 +1,22 @@
+@use 'variables' as *;
+
+img {
+    width: 100%;
+}
+
+h1 {
+    font-size: 50px;
+    font-weight: 900;
+    opacity: 1;
+}
+
+p {
+    font-size: 20px;
+    color: white;
+    opacity: 1;
+}
+
+h1,
+.yellow {
+    color: $main-yellow;
+}

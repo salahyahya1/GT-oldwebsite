@@ -1,0 +1,28 @@
+@use 'variables' as *;
+
+h1 {
+    font-size: 70px;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 70px;
+    font-weight: 900;
+    color: rgb(128, 128, 128);
+    margin-left: 20%;
+    width: fit-content;
+    height: fit-content;
+    opacity: 0;
+}
+
+p {
+    color: white;
+    font-size: 20px;
+    opacity: 1;
+}
+
+span {
+    color: $main-yellow;
+}
