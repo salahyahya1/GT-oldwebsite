@@ -2,17 +2,25 @@ import { RouterModule } from '@angular/router';
 import { Component, } from '@angular/core';
 import { MenubarComponent } from './core/components/menubar/menubar.component';
 import { NavbarComponent } from './core/components/navbar/navbar.component';
-
+import { show_Hide_navANDmenuService } from './shared/services/show-hide-navAndmenu'
+import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-root',
   imports: [
     RouterModule,
     MenubarComponent,
-    NavbarComponent
+    NavbarComponent,
+    CommonModule
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-
+  constructor(private visibilityService: show_Hide_navANDmenuService) { }
+  visibilityState: 'visible' | 'invisible' = 'visible';
+  ngOnInit() {
+    this.visibilityService.visibility$.subscribe(value => {
+      this.visibilityState = value;
+    });
+  }
 }

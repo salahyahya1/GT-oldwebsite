@@ -39,6 +39,7 @@ export class Section6Component {
   ];
 
   ngAfterViewInit(): void {
+    gsap.registerPlugin(ScrollTrigger);
     let mm = gsap.matchMedia();
     const finalTextScrollDuration = 1.5;
     // main timeLine
@@ -62,14 +63,16 @@ export class Section6Component {
       //secondery TimeLine 
 
       ScrollTrigger.create({
+        id: "section6 button",
         trigger: '.scroll-bg-section',
         // start: '300% 50%',
         // end: '400% 20%',
         start: '250% 50%',
         end: '1230% 20%',
+        // markers: true,
         onEnter: () => {
           this.enableClickEvent(this.DivisionId);
-
+          // this.show =1
         },
         onLeave: () => {
           this.disableClickEvent(this.DivisionId);
@@ -80,7 +83,7 @@ export class Section6Component {
         onLeaveBack: () => {
           this.disableClickEvent(this.DivisionId);
         },
-        // markers: true,
+
       });
 
 
@@ -1286,6 +1289,7 @@ export class Section6Component {
         onComplete: () => {
           this.disableClickEvent(this.DivisionId);
           this.show = 0
+          gsap.set("#readButton", { display: 'none' })
         },
         onReverseComplete: () => {
           this.enableClickEvent(this.DivisionId);

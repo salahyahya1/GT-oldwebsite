@@ -1,0 +1,45 @@
+:host {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.follow-button {
+    display: flex;
+    width: 120px;
+    height: 60px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    position: absolute;
+    transition: transform 0.1s ease;
+    pointer-events: auto;
+    text-decoration: none;
+    cursor: pointer;
+    left: -50px;
+    top: -45px;
+    z-index: 10000;
+    transform: translate(-50%, -50%);
+
+}
+
+.left,
+.right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.left {
+
+    // color: white;
+    // color: gray;
+    // background-color: red;
+}

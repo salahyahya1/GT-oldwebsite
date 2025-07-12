@@ -8,11 +8,13 @@
             <app-section3 class="section" (showVideoContainer)="showVideoContainerHandler()"></app-section3>
             <app-section5 class="section section5"></app-section5>
             <app-section6 class="section"></app-section6>
-            <!-- <app-section7  class="section"></app-section7> -->
+            <!-- <app-section7 class="section"></app-section7> -->
             <app-section7clone class="section"></app-section7clone>
-            <app-section8 class="section"></app-section8>
 
+            <app-section8 class="section"></app-section8>
+            <!-- <app-care-srvesis></app-care-srvesis> -->
             <app-footer></app-footer>
+
             <!-- <div class="bg-white w-full h-[0.5vh]"></div> -->
         </div>
     </div>
@@ -25,7 +27,10 @@
     <app-play></app-play>
 </ng-container>
 
-<div class="fixed top-1/2 right-10 transform -translate-y-1/2 z-5 flex flex-col items-ce
+<div [ngClass]="{
+    'opacity-100 pointer-events-auto': visibilityState === 'visible',
+    'opacity-0 pointer-events-none': visibilityState === 'invisible'
+  }" class="transition-opacity duration-500 ease-in-out  fixed top-1/2 right-10 transform -translate-y-1/2 z-5 flex flex-col items-ce
 nter">
 
 

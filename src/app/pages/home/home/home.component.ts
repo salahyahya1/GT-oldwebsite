@@ -14,13 +14,18 @@ import { Section3Component } from '../../../sections/section3/section3.component
 import { Section4Component } from '../../../sections/section4/section4.component';
 import { Section5Component } from '../../../sections/section5/section5.component';
 import { Section6Component } from '../../../sections/section6/section6.component';
+import { Section7Component } from '../../../sections/section7/section7.component';
 import { Section7cloneComponent } from '../../../sections/section7clone/section7clone.component';
 import { Section8Component } from '../../../sections/section8/section8.component';
 import { FooterComponent } from '../../../sections/footer/footer.component';
-
+import { CubeComponent } from '../../../shared/cube-comp/cube/cube.component';
+import { CareSrvesisComponent } from '../../../shared/care-srvesis/care-srvesis.component';
+import { ScrollSmootherService } from '../../../shared/services/scroll-smoother.service'
+import { show_Hide_navANDmenuService } from '../../../shared/services/show-hide-navAndmenu'
 @Component({
   selector: 'app-home',
   imports: [
+    CareSrvesisComponent,
     RouterModule,
     CommonModule,
     ReactiveFormsModule,
@@ -32,8 +37,10 @@ import { FooterComponent } from '../../../sections/footer/footer.component';
     Section4Component,
     Section5Component,
     Section6Component,
+    Section7Component,
     Section7cloneComponent,
     Section8Component,
+    CubeComponent,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
@@ -49,8 +56,11 @@ export class HomeComponent {
   showVideo: boolean = false;
   title = 'GrandTechnology';
 
+  visibilityState: 'visible' | 'invisible' = 'visible';
+
+
   constructor(private activatedRoute: ActivatedRoute, private router: Router,
-    private cdf: ChangeDetectorRef, private fb: FormBuilder) {
+    private cdf: ChangeDetectorRef, private fb: FormBuilder, private smootherService: ScrollSmootherService, private visibilityService: show_Hide_navANDmenuService) {
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         this.currentpath = event.urlAfterRedirects;
@@ -75,6 +85,9 @@ export class HomeComponent {
       input3: ['', [Validators.email, Validators.required]],
       input4: ['', [Validators.maxLength(100)]]
     });
+    this.visibilityService.visibility$.subscribe(value => {
+      this.visibilityState = value;
+    });
   }
 
 
@@ -94,6 +107,7 @@ export class HomeComponent {
       ScrollTrigger.refresh();
     });
 
+    this.smootherService.setSmoother(smoother);
   }
   toggleNavbar() {
     console.log();
@@ -141,6 +155,7 @@ export class HomeComponent {
         });
       }
     }
+
   }
 
   showVideoContainerHandler() {

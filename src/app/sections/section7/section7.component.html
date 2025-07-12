@@ -1,4 +1,5 @@
-<div id="section7" #section7 class="bg-[white] grid grid-cols-12 grid-rows-12 gap-0.5 w-full text-black h-[100vh]">
+<!-- <div id="section7" #section7 class="bg-[white] grid grid-cols-12 grid-rows-12 gap-0.5 w-full text-black h-[100vh]">
+
     <div id="whiteOverlay" class="absolute top-0 left-0 w-full h-full bg-white z-50 pointer-events-none opacity-100 ">
     </div>
     <div class="contents" id="section7TextSvg">
@@ -178,4 +179,181 @@
             [btnLabel]="'Learn more'"></app-read-button>
     </ng-container>
 
+</div> -->
+
+
+<div id="section7" #section7 class="relative w-full text-black h-[100vh] overflow-hidden bg-[white]">
+    <!-- <div id="whiteOverlay" class="absolute top-0 left-0 w-full h-full bg-white z-50 pointer-events-none opacity-100 ">
+    </div>
+    <div class="contents" id="section7TextSvg">
+        <app-video-background class="col-span-12 col-start-1 row-start-1 row-end-8"
+            videoPath="./website materials/footages/.mp4" [videoNumber]="0">
+            <div class="svg-button-wrapper2 row-start-4 col-span-3 -translate-x-12 row-span-1 col-start-6 relative">
+                <svg class="svg-border2" viewBox="0 0 160 40" preserveAspectRatio="none">
+                    <rect id="svgBorderRect2" x="1.75" y="1.75" width="156.5" height="36.5" rx="20" ry="20"
+                        stroke="#f5a633" stroke-width="2" fill="none"
+                        style="transform: rotate(-180deg); transform-origin: center;" />
+                </svg>
+                <input class="absolute top-[13px] left-0 w-full h-full text-5xl font-bold" id="CircleButton2"
+                    type="button" value="Our Products">
+            </div>
+            <div id="section7Text"
+                class="text-center row-start-6 col-span-8 text-3xl  row-span-3 col-start-3  -translate-x-12 ">
+                <p id="section7Text1">Built to solve, designed to lead—explore the tech-born products
+                </p>
+                <p id="section7Text2"> that carry Grand
+                    Technology's signature of innovation.</p>
+            </div>
+        </app-video-background>
+    </div> -->
+    <div id="whiteOverlay" class="absolute top-0 left-0 w-full h-full bg-white z-50 pointer-events-none opacity-100 ">
+    </div>
+    <div class="contents" id="section7TextSvg">
+        <app-video-background class="col-span-12 col-start-1 row-start-1 row-end-8"
+            videoPath="./website materials/footages/Nested Sequence 08_1.mp4" [videoNumber]="0">
+            <div class="svg-button-wrapper2 row-start-4 col-span-3 -translate-x-12 row-span-1 col-start-6 relative">
+                <svg class="svg-border2" viewBox="0 0 160 40" preserveAspectRatio="none">
+                    <rect id="svgBorderRect2" x="1.75" y="1.75" width="156.5" height="36.5" rx="20" ry="20"
+                        stroke="#f5a633" stroke-width="2" fill="none"
+                        style="transform: rotate(-180deg); transform-origin: center;" />
+                </svg>
+                <input class="absolute top-[13px] left-0 w-full h-full text-5xl font-bold" id="CircleButton2"
+                    type="button" value="Our Products">
+            </div>
+            <div id="section7Text"
+                class="text-center row-start-6 col-span-8 text-3xl  row-span-3 col-start-3  -translate-x-12 ">
+                <p id="section7Text1">Built to solve, designed to lead—explore the tech-born products
+                </p>
+                <p id="section7Text2"> that carry Grand
+                    Technology's signature of innovation.</p>
+            </div>
+        </app-video-background>
+    </div>
+
+    <div>
+
+        <div (click)="openDrawer(0)"
+            class="absolute scroll-bg-product h-screen w-full col-start-1 row-start-1 row-span-12 col-span-12 inset-0 bg-cover bg-center z-[0]"
+            [ngStyle]="{ 'background-image': `url('${sections[9].bgUrl}')` }">
+            <div class="translate-y-[140px] translate-x-[50px]">
+                <app-animated-sequence componentId="comp1" [imageUrl]="currentImageUrl1" [totalFrames]="56"
+                    [frameWidth]="875" [frameHeight]="540" [framesPerRow]="4" [spriteWidth]="3500"
+                    [spriteHeight]="7550">
+                </app-animated-sequence>
+            </div>
+        </div>
+        <div id="Image-logo"
+            class="absolute scroll-bg-product-text flex col-start-8 ms-[12px] row-start-13 row-span-3 col-span-4 justify-center items-center flex-col">
+            <img id="logoimage" src="/website materials/product logos final/image.png"
+                class="ms-[-2px] h-[100px] w-[350px]" alt="ss">
+            <div id="logoText" class="text-black text-2xl text-center text-xl pe-2 font-semibold pt-[21px]">
+                <span class="text-1">Experience fantasy football like</span>
+                <span class="text-2">never before with Funtasy! Build</span>
+                <span class="text-3">your dream team, make real-time</span>
+                <span class="text-4">game decisions, and earn rewards</span>
+                <span class="text-5">—all in a single match with our</span>
+                <span class="text-6">unique 'One Game Glory' mode.</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div (click)="openDrawer(1)">
+        <div class="absolute scroll-bg-product1 h-screen w-full col-start-1 row-start-1 row-span-12 col-span-12 inset-0 bg-cover bg-center z-[0]"
+            [ngStyle]="{ 'background-image': `url('${sections[9].bgUrl}')` }">
+            <div class="translate-y-[90px] translate-x-[238px]">
+                <!-- <app-animated-sequence componentId="comp2" [imageUrl]="currentImageUrl2" [totalFrames]="34"
+                [frameWidth]="558.9" [frameHeight]="525.55" [framesPerRow]="5" [spriteWidth]="2794.5"
+                [spriteHeight]="3680">
+            </app-animated-sequence> -->
+                <!-- <app-animated-sequence componentId="comp2" [imageUrl]="currentImageUrl2" [totalFrames]="34"
+                [frameWidth]="645.5295" [frameHeight]="606.01025" [framesPerRow]="5" [spriteWidth]="3227.6475"
+                [spriteHeight]="4250.4">
+            </app-animated-sequence> -->
+                <app-animated-sequence componentId="comp2" [imageUrl]="currentImageUrl2" [totalFrames]="34"
+                    [frameWidth]="642.735" [frameHeight]="604.3825" [framesPerRow]="5" [spriteWidth]="3213.675"
+                    [spriteHeight]="4232">
+                </app-animated-sequence>
+
+
+
+
+            </div>
+        </div>
+        <div id="Image-logo"
+            class="absolute scroll-bg-product-text1 flex col-start-7 row-start-13 row-span-3 col-span-4 justify-center items-center flex-col">
+            <img id="logoimage" src="/website materials/product logos final/logo.svg" class="ms-7 h-35 w-60" alt="ss">
+            <div id="logoText1" class="text-black text-center text-xl pe-2 font-semibold">
+                Reward performance in real time. Incentify tracks tasks, shifts, and productivity—motivating teams
+                with points, bonuses, and digital rewards.
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-bg-product2" (click)="openDrawer(2)">
+
+    </div>
+
+    <div class="scroll-bg-product3" (click)="openDrawer(3)">
+
+    </div>
+
+    <div class="scroll-bg-product4" (click)="openDrawer(4)">
+
+    </div>
+
+    <div class="scroll-bg-product5" (click)="openDrawer(5)">
+
+    </div>
+
+    <div class="scroll-bg-product6" (click)="openDrawer(6)">
+
+    </div>
+
+
+    <div id="drawerContainer"
+        class="fixed top-0 right-0 z-[9999] w-full h-full bg-white translate-x-[100%] transition-transform duration-500 ease-in-out overflow-auto">
+
+        <button class="absolute top-4 right-4 z-[10000] bg-black text-white px-4 py-2 rounded" (click)="closeDrawer()">
+            Close
+        </button>
+
+
+        <ng-container [ngSwitch]=" ProductId">
+            <div *ngSwitchCase="0" class="p-8">
+                <h2 class="text-2xl font-bold mb-4">Product 1</h2>
+                <p>This is the drawer content for product 1.</p>
+            </div>
+
+            <div *ngSwitchCase="1" class="p-8">
+                <h2 class="text-2xl font-bold mb-4">Product 2</h2>
+                <p>This is the drawer content for product 2.</p>
+            </div>
+
+            <div *ngSwitchCase="2" class="p-8">
+                <h2 class="text-2xl font-bold mb-4">Product 3</h2>
+                <p>This is the drawer content for product 3.</p>
+            </div>
+
+            <div *ngSwitchCase="3" class="p-8">
+                <h2 class="text-2xl font-bold mb-4">Product 4</h2>
+                <p>This is the drawer content for product 4.</p>
+            </div>
+
+            <div *ngSwitchCase="4" class="p-8">
+                <h2 class="text-2xl font-bold mb-4">Product 5</h2>
+                <p>This is the drawer content for product 5.</p>
+            </div>
+
+            <div *ngSwitchCase="5" class="p-8">
+                <h2 class="text-2xl font-bold mb-4">Product 6</h2>
+                <p>This is the drawer content for product 6.</p>
+            </div>
+
+            <div *ngSwitchCase="6" class="p-8">
+                <h2 class="text-2xl font-bold mb-4">Product 7</h2>
+                <p>This is the drawer content for product 7.</p>
+            </div>
+        </ng-container>
+    </div>
 </div>
