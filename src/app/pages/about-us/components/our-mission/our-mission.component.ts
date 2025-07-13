@@ -11,28 +11,22 @@ gsap.registerPlugin(ScrollTrigger);
   styleUrl: './our-mission.component.scss'
 })
 export class OurMissionComponent {
-  private videoElement!: HTMLVideoElement;
   el: ElementRef = inject(ElementRef);
 
   ngAfterViewInit() {
-    this.videoElement = this.el.nativeElement.querySelector('video');
-
-    this.videoElement.addEventListener('loadedmetadata', () => {
-      this.initCombinedAnimation();
-    });
-
-    // أوقف التشغيل التلقائي
-    this.videoElement.pause();
+    this.initCombinedAnimation();
   }
 
   initCombinedAnimation() {
-    const realVideoDuration = this.videoElement.duration;
-    const fakeDuration = 5;
-    const scrollLength = 4000;
-
+    const scrollLength = 6000;
     const buttonDuration = 1.5;
     const circleStartOffset = 0.15;
     const circleDuration = 0.75;
+
+    const sprite = this.el.nativeElement.querySelector('.sprite-container');
+    const columns = 4;
+    const rows = 20;
+    const totalFrames = columns * rows;
 
     const timeline = gsap.timeline({
       scrollTrigger: {
@@ -43,26 +37,28 @@ export class OurMissionComponent {
         pin: true,
         pinType: 'transform',
         onUpdate: (self) => {
-          const totalScrollProgress = self.progress;
+          const startOffset = 0.45;
+          const endOffset = 1.0;
 
-          // خلي الفيديو يشتغل لما نوصل 50% من التايملاين
-          const videoStartAt = 0.55; // من نصف التايملاين
-          const videoEndAt = 1.0;   // لحد نهاية التايملاين
+          const relativeProgress = gsap.utils.clamp(
+            0,
+            1,
+            (self.progress - startOffset) / (endOffset - startOffset)
+          );
 
-          if (totalScrollProgress >= videoStartAt && totalScrollProgress <= videoEndAt) {
-            const localProgress = (totalScrollProgress - videoStartAt) / (videoEndAt - videoStartAt);
-            const mappedTime = localProgress * fakeDuration;
-
-            if (!isNaN(realVideoDuration)) {
-              const realTime = (mappedTime / fakeDuration) * realVideoDuration;
-              this.videoElement.currentTime = realTime;
-            }
+          if (relativeProgress >= 0 && relativeProgress <= 1) {
+            const currentFrame = Math.floor(relativeProgress * (totalFrames - 1));
+            const col = currentFrame % columns;
+            const row = Math.floor(currentFrame / columns);
+            const x = (col / (columns - 1)) * 100;
+            const y = (row / (rows - 1)) * 100;
+            sprite.style.backgroundPosition = `${x}% ${y}%`;
           }
         }
       }
     });
 
-    // Start animation elements
+    // زر "Our Mission"
     timeline.fromTo(".svg-button-wrapper", {
       yPercent: 500,
       filter: 'blur(10px)',
@@ -126,21 +122,19 @@ export class OurMissionComponent {
       xPercent: -120,
       duration: 2
     }, '>');
-
     timeline.from('#CareSrvesText1', {
       yPercent: -573,
       duration: 0.5,
       ease: 'none',
     });
 
-
-    //first section
+    // first section text
     const split = new SplitType('.firstText', { types: 'words' });
     timeline.from(split.words, {
       yPercent: 0,
       opacity: 0,
       stagger: 0.06,
-      duration: 0.5,
+      duration: 1,
       ease: 'power2.out',
     }, "-=0.2");
 
@@ -149,21 +143,28 @@ export class OurMissionComponent {
       duration: 2,
     });
 
-
-    //second section
+    // second section
     timeline.from('.second-content h1', {
       yPercent: 150,
       opacity: 0,
-      duration: 0.5,
+      duration: 1,
       ease: 'power2.out',
     });
 
     timeline.from('.second-content p', {
-      yPercent: 30,
+      yPercent: 20,
       opacity: 0,
       duration: 2,
       ease: 'power2.out',
     });
 
+    // second section
+    timeline.to('.second-content', {
+      yPercent: -100,
+      transform: 'scale(0.5)',
+      opacity: 0,
+      duration: 2,
+      ease: 'power2.out',
+    });
   }
 }

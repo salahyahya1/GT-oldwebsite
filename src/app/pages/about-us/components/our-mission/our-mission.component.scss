@@ -79,3 +79,18 @@ button {
         }
     }
 }
+
+.sprite-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    transform: scale(1.005);
+    height: 100vh;
+    background-image: url('/about-us/2-01.png');
+    background-repeat: no-repeat;
+    background-size: 400% 2000%; // 4 أعمدة، 20 صف
+    background-position: 0% 0%;
+    z-index: -1;
+    image-rendering: pixelated;
+}
