@@ -1,10 +1,9 @@
-<!-- <div id="section7" #section7 class="bg-[white] grid grid-cols-12 grid-rows-12 gap-0.5 w-full text-black h-[100vh]">
-
+<div id="section7" #section7 class="bg-[white] grid grid-cols-12 grid-rows-12 gap-0.5 w-full text-black h-[100vh]">
     <div id="whiteOverlay" class="absolute top-0 left-0 w-full h-full bg-white z-50 pointer-events-none opacity-100 ">
     </div>
     <div class="contents" id="section7TextSvg">
-        <app-video-background class="col-span-12 col-start-1 row-start-1 row-end-8"
-            videoPath="./website materials/footages/.mp4" [videoNumber]="0">
+        <app-video-background class="col-span-12 col-start-1 row-start-1 row-end-8" [videoPath]="videoPath"
+            [videoNumber]="0">
             <div class="svg-button-wrapper2 row-start-4 col-span-3 -translate-x-12 row-span-1 col-start-6 relative">
                 <svg class="svg-border2" viewBox="0 0 160 40" preserveAspectRatio="none">
                     <rect id="svgBorderRect2" x="1.75" y="1.75" width="156.5" height="36.5" rx="20" ry="20"
@@ -24,8 +23,8 @@
         </app-video-background>
     </div>
     <ng-container>
-        <div id="Product1Container"
-            class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-1 relative">
+        <div id="Product1Container" (click)="openDrawer(1)"
+            class="h-[100vh]  grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-1 relative">
             <div id="productContainer" class="col-start-2 row-start-3 pt-5">
 
                 <app-animated-sequence componentId="comp1" [imageUrl]="currentImageUrl1" [totalFrames]="56"
@@ -49,7 +48,7 @@
 
             </div>
         </div>
-        <div id="Product2Container"
+        <div id="Product2Container" (click)="openDrawer(2)"
             class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
             <div id="productContainer2" class=" col-start-3 row-start-3">
 
@@ -67,7 +66,7 @@
                     incentify text</p>
             </div>
         </div>
-        <div id="Product3Container"
+        <div id="Product3Container" (click)="openDrawer(3)"
             class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
             <div id="productContainer3" class=" col-start-3 row-start-2">
 
@@ -88,7 +87,7 @@
             </div>
         </div>
 
-        <div id="Product4Container"
+        <div id="Product4Container" (click)="openDrawer(4)"
             class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
             <div class="productContainer4 col-start-3 row-start-1">
                 <app-animated-sequence componentId="comp4" [imageUrl]="currentImageUrl4" [totalFrames]="33"
@@ -103,6 +102,9 @@
                     Challenge your mind with games like Wordle and Trivia, earn rewards, and enjoy social gaming with
                     Brainiacs and AI Gilbert!</p>
             </div>
+
+
+
         </div>
         <div id="Product5Container"
             class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
@@ -175,185 +177,454 @@
         </div>
 
 
-        <app-read-button id="readButton" [opacity]="show" [textColor]="'text-black'"
-            [btnLabel]="'Learn more'"></app-read-button>
+        <app-drower-button id="readButton" [opacity]="show" [textColor]="'text-black'"></app-drower-button>
+
+
+
+        <div *ngIf="currentDrawer === 1" #drawer1 id="drawer1"
+            class="fixed bg-red-700 translate-x-[100%] top-[-1] z-[2] h-[100vh] w-full flex justify-center items-center ">
+
+            <div class=" w-[40%] h-[100vh] bg-red-700 ">
+                <button (click)="closeDrawer(1)" class="fixed top-4 left-4 text-white z-55">X</button>
+            </div>
+            <div class=" w-[60%] h-[100vh] bg-sky-700 overflow-y-auto scroll">
+                <div class="drawer1-section1 min-h-screen flex items-center justify-center space-x-6">
+                    <img src="./products/FUNTASY/assets/1.jpg" alt="ssssssssssss" class=''>
+                </div>
+                <div class="bg-[#300444] min-h-screen flex items-center justify-center space-x-6 px-4">
+                    <div
+                        class="w-48 bg-white rounded-2xl p-4 text-center text-black font-medium shadow-[0_8px_20px_rgba(0,0,0,0.25)]">
+                        <p class="leading-tight">
+                            <span class="font-bold">dolor sit amet,</span><br>
+                            consectetuer<br>
+                            adipiscing elit,<br>
+                            sed diam<br>
+                            nonummy nibh<br>
+                            euismoddolor<br>
+                            sit amet,
+                        </p>
+                    </div>
+
+                    <div
+                        class="w-48 bg-white rounded-2xl p-4 text-center text-black font-medium shadow-[0_8px_20px_rgba(0,0,0,0.25)]">
+                        <p class="leading-tight">
+                            <span class="font-bold">dolor sit amet,</span><br>
+                            consectetuer<br>
+                            adipiscing elit,<br>
+                            sed diam<br>
+                            <span class="font-bold">nonummy nibh</span><br>
+                            euismoddolor<br>
+                            sit amet,
+                        </p>
+                    </div>
+
+                    <div
+                        class="w-48 bg-white rounded-2xl p-4 text-center text-black font-medium shadow-[0_8px_20px_rgba(0,0,0,0.25)]">
+                        <p class="leading-tight">
+                            <span class="font-bold">dolor sit amet,</span><br>
+                            consectetuer<br>
+                            adipiscing elit,<br>
+                            sed diam<br>
+                            <span class="font-bold">nonummy nibh</span><br>
+                            euismoddolor<br>
+                            sit amet,
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div #drawer4 id="drawer4" *ngIf="currentDrawer === 4"
+            class="fixed bg-yellow-700 tralanste-x-[0%] top-[-1] z-[2] h-[100vh] w-full flex justify-center items-center ">
+
+            <div id="drawer4-leftside" class=" w-[30%] h-[100vh] bg-red-700 ">
+                <button (click)="closeDrawer(1)" class="fixed top-4 left-4 text-white z-55">X</button>
+                <div class="leftside-drawer4 absolute inset-0 z-0" #leftSideDrawer>
+                    <!-- <img src="./products/brainiacs/MOCKUPS/MOCKUP (2).jpg" class=""> -->
+                </div>
+            </div>
+            <div class="h-full relative w-[70%] h-[100vh] bg-blue-700 overflow-y-auto scroll">
+                <!-- <div class="drawer4-section1 relative inline-block">
+                    <img src="./products/brainiacs/PNG/cover.jpg" class="w-full h-auto block">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
+                        <img src="./products/brainiacs/Asset 41.png" class="max-w-full pb-[20px]">
+                        <p class="text-white text-2xl text-center">
+                            The only place where Thinking is FUN
+                        </p>
+                    </div>
+                </div>
+
+                <div class="drawer4-section2 relative inline-block">
+                    <img src="./products/brainiacs/PNG/cover.jpg" class="w-full h-auto block">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
+                        <div
+                            class="w-48 bg-white rounded-2xl text-center text-black font-medium shadow-[0_8px_20px_rgba(0,0,0,0.25)]">
+                            <p class="leading-tight">
+                                <span class="font-bold">dolor sit amet,</span><br>
+                                consectetuer<br>
+                                adipiscing elit,<br>
+                                sed diam<br>
+                                nonummy nibh<br>
+                                euismoddolor<br>
+                                sit amet,
+                            </p>
+                        </div>
+                    </div>
+                </div> -->
+                <div class="drawer4-section1 relative overflow-hidden">
+                    <img src="./products/brainiacs/PNG/cover.jpg" class="w-full block">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
+                        <img src="./products/brainiacs/Asset 41.png" class="max-w-full pb-[20px]">
+                        <p class="text-white text-2xl text-center">
+                            The only place where Thinking is FUN
+                        </p>
+                    </div>
+                </div>
+                <div class="drawer4-section2 relative overflow-hidden">
+                    <img src="./products/brainiacs/PNG/cover.jpg" class="w-full block">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
+                        <div
+                            class="w-[445px] h-[320px] flex justify-center items-center bg-white rounded-2xl text-center text-black font-medium shadow-[0_8px_20px_rgba(0,0,0,0.25)] p-4">
+                            <p class="leading-tight text-2xl">
+                                <span class="font-bold text-3xl text-sky-700">What is it ?</span><br>
+                                Brainiacs is a <span class="font-bold">competitive cognitive gaming platform</span> that
+                                offers various brain-training
+                                games designed to test and improve players' intelligence, memory, reflexes, attention
+                                and problem-solving skills, while also allowing them to have fun, compete, and
+                                socialize.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="drawer4-section3 relative overflow-hidden">
+                    <img src="./products/brainiacs/PNG/cover.jpg" class="w-full block">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
+                        <p class="text-4xl text-white absolute top-[7%]">WHY BRAINIACS?
+                        </p>
+                        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 px-[10px]">
+
+                            <!-- Card 1 -->
+                            <div class="bg-white rounded-[30px] shadow-lg p-3">
+                                <h3 class="font-bold text-lg mb-4">Engaging G Competitive Gameplay</h3>
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li><span class="font-medium">Fun G</span> challenging brain-training games designed
+                                        to improve cognitive abilities.</li>
+                                    <li><span class="font-medium">New games every month</span> to keep the experience
+                                        fresh and exciting.</li>
+                                    <li><span class="font-medium">Multiplayer rooms, leaderboards, and rewards</span>
+                                        for competitive play.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div class="bg-white rounded-[30px] shadow-lg p-3">
+                                <h3 class="font-bold text-lg mb-4">Personalized Progress G Insights</h3>
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li><span class="font-medium">Adaptive difficulty</span> that adjusts as players
+                                        level up, ensuring continuous improvement.</li>
+                                    <li><span class="font-medium">Advanced statistics</span> to track performance,
+                                        strengths, and areas for growth.</li>
+                                    <li>Different game modes for <span class="font-medium">practice, competition, and
+                                            rewards.</span></li>
+                                </ul>
+                            </div>
+
+                            <!-- Card 3 -->
+                            <div class="bg-white rounded-[30px] shadow-lg p-3">
+                                <h3 class="font-bold text-lg mb-4">Social G Rewarding Experience</h3>
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li><span class="font-medium">Compete and connect</span> with friends through
+                                        interactive gameplay.</li>
+                                    <li><span class="font-medium">Earn rewards</span> by playing and challenging others.
+                                    </li>
+                                    <li>Enjoy a mix of <span class="font-medium">learning, strategy, and
+                                            entertainment</span> in one platform.</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="drawer4-section4 relative overflow-hidden">
+                    <img src="./products/brainiacs/PNG/cover.jpg" class="w-full block">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
+                        <p class="text-4xl text-white absolute top-[7%] left-[5%]">MAIN FEATURES:
+
+                        </p>
+                        <div class="max-w-7xl mx-auto px-[10px]">
+                            <!-- Card 1 -->
+                            <div
+                                class="w-[445px] h-[320px] bg-white rounded-[30px] shadow-lg p-3 flex justify-center items-center flex-col p-4">
+                                <h3 class="font-bold text-3xl text-[#9966FF] mb-4">NERDY GAMES</h3>
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li><span class="font-medium">Dive into collection of brain-training games designed
+                                            to enhance your intelligence, memory, reflexes, attention and
+                                            problem-solving skills.</span>
+                                    </li>
+                                    <li><span class="font-medium">New games every month</span> to keep the experience
+                                        fresh and exciting.</li>
+                                    <li><span class="font-medium">Play in Multiple game modes, including Practice,
+                                            Survival, and timebomb mode.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                        </div>
+                        <div class=" z-50 w-full h-full absolute left-[-220px] bottom-[-328px]">
+                            <img src="./products/brainiacs/PNG/1.png" class="absolute bottom-[-50px] left-[20px]"
+                                alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="drawer4-section5 relative overflow-hidden">
+                    <img src="./products/brainiacs/PNG/cover.jpg" class="w-full block">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
+                        <p class="text-4xl text-white absolute top-[7%] left-[5%]">MAIN FEATURES:
+
+                        </p>
+                        <div class="max-w-7xl mx-auto px-[10px]">
+                            <!-- Card 1 -->
+                            <div
+                                class="w-[445px] h-[320px] bg-white rounded-[30px] shadow-lg p-3 flex justify-center items-center flex-col p-4">
+                                <h3 class="font-bold text-3xl text-[#9966FF] mb-4">Game Modes</h3>
+                                <ol class="list-decimal  pl-5 space-y-2">
+                                    <li><span class="font-medium">TimeBomb– answer as much questions as you can within a
+                                            certain amount of time.
+                                        </span>
+                                    </li>
+                                    <li><span class="font-medium">Practice Mode – Train at your own pace, clear levels,
+                                            and sharpen your skills.</span>
+                                    </li>
+                                    <li><span class="font-medium"> Survival mode – Be quick! answer the question before
+                                            the timer runs out to proceed.
+                                        </span>
+                                    </li>
+                                    <li><span class="font-medium"> Choose your mode and play your way in Brainiacs!
+
+                                        </span>
+                                    </li>
+                                </ol>
+                            </div>
+
+                        </div>
+                        <div class=" z-50 w-full h-full absolute left-[-160px] bottom-[-145px]">
+                            <img src="./products/brainiacs/PNG/2.png"
+                                class="absolute bottom-[-50px] left-[20px] rotate-y-180 w-[60%]" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="drawer4-section6 relative overflow-hidden">
+                    <img src="./products/brainiacs/PNG/cover.jpg" class="w-full block">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
+                        <p class="text-4xl text-white absolute top-[7%] left-[5%]">MAIN FEATURES:
+
+                        </p>
+                        <div class="max-w-7xl mx-auto px-[10px]">
+                            <!-- Card 1 -->
+                            <div
+                                class="w-[566px] h-[360pxs] bg-white rounded-[30px] shadow-lg p-3 flex justify-center items-center flex-col px-10 py-4 ">
+                                <h3 class="font-bold text-3xl text-[#9966FF] mb-4">Game Stats</h3>
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li><span class="font-medium">Track Your Performance – View your high scores and
+                                            progress for each game.
+                                        </span>
+                                    </li>
+                                    <li><span class="font-medium"> Compare with Others – </span>See how you rank against
+                                        other players in the same game.
+                                    </li>
+                                    <li><span class="font-medium">Improve G Compete – Use insights to sharpen your
+                                            skills and climb the leaderboard.
+                                        </span>
+                                    </li>
+                                    <li><span class="font-medium">Stay on top of your game with real-time stats and
+                                            rankings!
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                        </div>
+                        <div class=" z-50 w-full h-full absolute left-[-337px] bottom-[-143px]">
+                            <img src="./products/brainiacs/PNG/3.png"
+                                class="absolute bottom-[-50px] left-[20px] w-[85%]" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="drawer4-section7 relative overflow-hidden">
+                    <img src="./products/brainiacs/PNG/cover.jpg" class="w-full block">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
+                        <p class="text-4xl text-white absolute top-[7%] left-[5%]">MAIN FEATURES:
+
+                        </p>
+                        <div class="max-w-7xl mx-auto px-[10px]">
+                            <!-- Card 1 -->
+                            <div
+                                class="w-[566px] h-[360pxs] bg-white rounded-[30px] shadow-lg p-3 flex justify-center items-center flex-col px-10 py-4 ">
+                                <h3 class="font-bold text-3xl text-[#9966FF] mb-4">Leaderboards</h3>
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li><span class="font-medium">Climb the Ranks – Compete to be the best and earn your
+                                            spot at the top.
+                                        </span>
+                                    </li>
+                                    <li><span class="font-medium"> Global G Friends Leaderboards – See where you stand
+                                            against all players or just your friends.</span>
+                                    </li>
+                                    <li><span class="font-medium">Room-Based Rankings – Public and private rooms have
+                                            their own leaderboards for exclusive competitions.
+                                        </span>
+                                    </li>
+                                    <li><span class="font-medium">Stay motivated, challenge others, and prove your
+                                            skills in Brainiacs' competitive leaderboards!
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                        </div>
+                        <div class=" z-50 w-full h-full absolute left-[-212px] bottom-[-223px]">
+                            <img src="./products/brainiacs/PNG/5.png"
+                                class="absolute bottom-[-50px] left-[20px] w-[70%]" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="drawer4-section8 relative overflow-hidden">
+                    <img src="./products/brainiacs/PNG/cover.jpg" class="w-full block">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
+                        <p class="text-4xl text-white absolute top-[7%] left-[5%]">MAIN FEATURES:
+
+                        </p>
+                        <div class="max-w-7xl mx-auto px-[10px]">
+                            <!-- Card 1 -->
+                            <div
+                                class="w-[566px] h-[360pxs] bg-white rounded-[30px] shadow-lg p-3 flex justify-center items-center flex-col px-10 py-4 ">
+                                <h3 class="font-bold text-3xl text-[#9966FF] mb-4">Rewards</h3>
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li><span class="font-medium">Earn as You Play – Win rewards by accumulating points
+                                            through games or Missions.
+                                        </span>
+                                    </li>
+                                    <li><span class="font-medium"> Spin and win!
+                                        </span>
+                                    </li>
+                                    <li><span class="font-medium">Exchange your points for vouchers in our store.
+                                        </span>
+                                    </li>
+                                    <li><span class="font-medium">Double or Withdraw – keep going for bigger prizes or
+                                            cash out safely.
+                                        </span>
+                                    </li>
+                                    <li><span class="font-medium">Play smart, take risks, and get rewarded for your
+                                            skills!
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                        </div>
+                        <div class=" z-50 w-full h-full absolute left-[-209px] bottom-[-100px]">
+                            <img src="./products/brainiacs/PNG/6.png"
+                                class="absolute bottom-[-50px] left-[20px] w-[60%]" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="drawer4-section9 relative overflow-hidden">
+                    <img src="./products/brainiacs/PNG/cover.jpg" class="w-full block">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
+                        <p class="text-4xl text-white absolute top-[7%] left-[5%]">MAIN FEATURES:
+
+                        </p>
+                        <p class="text-4xl absolute top-[22%] font-extrabold text-[#FFCC00]">Coming Soon
+
+                        </p>
+                        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 px-[52px] mt-[110px]">
+
+                            <!-- Card 1 -->
+                            <div
+                                class="bg-white rounded-[30px] flex flex-col justify-center items-center  shadow-lg p-3">
+                                <h3 class="font-bold text-3xl text-[#9966FF] mb-4">Statistics</h3>
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li><span class="font-medium">Track Progress – Monitor your improvement over time in
+                                            each category and overall. </span></li>
+                                    <li><span class="font-medium">Compare Performance – See how you rank against friends
+                                            and other players.</span></li>
+                                    <li><span class="font-medium">Gain Insights – Identify strengths, weaknesses, and
+                                            areas for growth.
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div
+                                class="bg-white rounded-[30px] flex flex-col justify-center items-center shadow-lg p-3">
+                                <h3 class="font-bold text-3xl text-[#9966FF] mb-4">Rooms </h3>
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li><span class="font-medium">Join or create private/public rooms to challenge
+                                            friends or meet new opponents. </span></li>
+                                    <li><span class="font-medium">Enjoy competitive multiplayer battles and climb the
+                                            leaderboards.</span></li>
+                                    <li> <span>Communicate seamlessly with friends or opponents through real-time text
+                                            and voice chat. Strategize, socialize, and make every game session more
+                                        </span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="drawer4-section10 relative overflow-hidden">
+                    <img src="./products/brainiacs/PNG/cover.jpg" class="w-full block">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
+                        <p class="text-4xl text-white absolute top-[7%] left-[5%]">MAIN FEATURES:
+
+                        </p>
+                        <p class="text-4xl absolute top-[22%] font-extrabold text-[#FFCC00]">Coming Soon
+
+                        </p>
+                        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 px-[52px] mt-[110px]">
+
+                            <!-- Card 1 -->
+                            <div
+                                class="bg-white rounded-[30px] flex flex-col justify-center items-center  shadow-lg p-3">
+                                <h3 class="font-bold text-3xl text-[#9966FF] mb-4">User chat :
+                                </h3>
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li><span class="font-medium">Connect with other players through
+                                            real-time chat.
+                                        </span></li>
+                                    <li><span class="font-medium">share experiences and build a gaming community.
+                                        </span></li>
+                                    <li><span class="font-medium">Communicate within multiplayer rooms for a more
+                                            interactive
+                                            experience.
+
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div
+                                class="bg-white rounded-[30px] flex flex-col justify-center items-center shadow-lg p-3">
+                                <h3 class="font-bold text-3xl text-[#9966FF] mb-4">Friends :
+                                </h3>
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li><span class="font-medium">Connect G Compete – Add friends, challenge them, and
+                                            track each other’s progress.
+                                        </span></li>
+                                    <li><span class="font-medium">Chat G Interact – Communicate through text and voice
+                                            chat while playing.
+                                        </span></li>
+                                    <li> <span>Compare Stats – See how you rank against
+                                            your friends on leaderboards.
+
+                                        </span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </ng-container>
 
-</div> -->
-
-
-<div id="section7" #section7 class="relative w-full text-black h-[100vh] overflow-hidden bg-[white]">
-    <!-- <div id="whiteOverlay" class="absolute top-0 left-0 w-full h-full bg-white z-50 pointer-events-none opacity-100 ">
-    </div>
-    <div class="contents" id="section7TextSvg">
-        <app-video-background class="col-span-12 col-start-1 row-start-1 row-end-8"
-            videoPath="./website materials/footages/.mp4" [videoNumber]="0">
-            <div class="svg-button-wrapper2 row-start-4 col-span-3 -translate-x-12 row-span-1 col-start-6 relative">
-                <svg class="svg-border2" viewBox="0 0 160 40" preserveAspectRatio="none">
-                    <rect id="svgBorderRect2" x="1.75" y="1.75" width="156.5" height="36.5" rx="20" ry="20"
-                        stroke="#f5a633" stroke-width="2" fill="none"
-                        style="transform: rotate(-180deg); transform-origin: center;" />
-                </svg>
-                <input class="absolute top-[13px] left-0 w-full h-full text-5xl font-bold" id="CircleButton2"
-                    type="button" value="Our Products">
-            </div>
-            <div id="section7Text"
-                class="text-center row-start-6 col-span-8 text-3xl  row-span-3 col-start-3  -translate-x-12 ">
-                <p id="section7Text1">Built to solve, designed to lead—explore the tech-born products
-                </p>
-                <p id="section7Text2"> that carry Grand
-                    Technology's signature of innovation.</p>
-            </div>
-        </app-video-background>
-    </div> -->
-    <div id="whiteOverlay" class="absolute top-0 left-0 w-full h-full bg-white z-50 pointer-events-none opacity-100 ">
-    </div>
-    <div class="contents" id="section7TextSvg">
-        <app-video-background class="col-span-12 col-start-1 row-start-1 row-end-8"
-            videoPath="./website materials/footages/Nested Sequence 08_1.mp4" [videoNumber]="0">
-            <div class="svg-button-wrapper2 row-start-4 col-span-3 -translate-x-12 row-span-1 col-start-6 relative">
-                <svg class="svg-border2" viewBox="0 0 160 40" preserveAspectRatio="none">
-                    <rect id="svgBorderRect2" x="1.75" y="1.75" width="156.5" height="36.5" rx="20" ry="20"
-                        stroke="#f5a633" stroke-width="2" fill="none"
-                        style="transform: rotate(-180deg); transform-origin: center;" />
-                </svg>
-                <input class="absolute top-[13px] left-0 w-full h-full text-5xl font-bold" id="CircleButton2"
-                    type="button" value="Our Products">
-            </div>
-            <div id="section7Text"
-                class="text-center row-start-6 col-span-8 text-3xl  row-span-3 col-start-3  -translate-x-12 ">
-                <p id="section7Text1">Built to solve, designed to lead—explore the tech-born products
-                </p>
-                <p id="section7Text2"> that carry Grand
-                    Technology's signature of innovation.</p>
-            </div>
-        </app-video-background>
-    </div>
-
-    <div>
-
-        <div (click)="openDrawer(0)"
-            class="absolute scroll-bg-product h-screen w-full col-start-1 row-start-1 row-span-12 col-span-12 inset-0 bg-cover bg-center z-[0]"
-            [ngStyle]="{ 'background-image': `url('${sections[9].bgUrl}')` }">
-            <div class="translate-y-[140px] translate-x-[50px]">
-                <app-animated-sequence componentId="comp1" [imageUrl]="currentImageUrl1" [totalFrames]="56"
-                    [frameWidth]="875" [frameHeight]="540" [framesPerRow]="4" [spriteWidth]="3500"
-                    [spriteHeight]="7550">
-                </app-animated-sequence>
-            </div>
-        </div>
-        <div id="Image-logo"
-            class="absolute scroll-bg-product-text flex col-start-8 ms-[12px] row-start-13 row-span-3 col-span-4 justify-center items-center flex-col">
-            <img id="logoimage" src="/website materials/product logos final/image.png"
-                class="ms-[-2px] h-[100px] w-[350px]" alt="ss">
-            <div id="logoText" class="text-black text-2xl text-center text-xl pe-2 font-semibold pt-[21px]">
-                <span class="text-1">Experience fantasy football like</span>
-                <span class="text-2">never before with Funtasy! Build</span>
-                <span class="text-3">your dream team, make real-time</span>
-                <span class="text-4">game decisions, and earn rewards</span>
-                <span class="text-5">—all in a single match with our</span>
-                <span class="text-6">unique 'One Game Glory' mode.</span>
-            </div>
-        </div>
-
-    </div>
-
-    <div (click)="openDrawer(1)">
-        <div class="absolute scroll-bg-product1 h-screen w-full col-start-1 row-start-1 row-span-12 col-span-12 inset-0 bg-cover bg-center z-[0]"
-            [ngStyle]="{ 'background-image': `url('${sections[9].bgUrl}')` }">
-            <div class="translate-y-[90px] translate-x-[238px]">
-                <!-- <app-animated-sequence componentId="comp2" [imageUrl]="currentImageUrl2" [totalFrames]="34"
-                [frameWidth]="558.9" [frameHeight]="525.55" [framesPerRow]="5" [spriteWidth]="2794.5"
-                [spriteHeight]="3680">
-            </app-animated-sequence> -->
-                <!-- <app-animated-sequence componentId="comp2" [imageUrl]="currentImageUrl2" [totalFrames]="34"
-                [frameWidth]="645.5295" [frameHeight]="606.01025" [framesPerRow]="5" [spriteWidth]="3227.6475"
-                [spriteHeight]="4250.4">
-            </app-animated-sequence> -->
-                <app-animated-sequence componentId="comp2" [imageUrl]="currentImageUrl2" [totalFrames]="34"
-                    [frameWidth]="642.735" [frameHeight]="604.3825" [framesPerRow]="5" [spriteWidth]="3213.675"
-                    [spriteHeight]="4232">
-                </app-animated-sequence>
-
-
-
-
-            </div>
-        </div>
-        <div id="Image-logo"
-            class="absolute scroll-bg-product-text1 flex col-start-7 row-start-13 row-span-3 col-span-4 justify-center items-center flex-col">
-            <img id="logoimage" src="/website materials/product logos final/logo.svg" class="ms-7 h-35 w-60" alt="ss">
-            <div id="logoText1" class="text-black text-center text-xl pe-2 font-semibold">
-                Reward performance in real time. Incentify tracks tasks, shifts, and productivity—motivating teams
-                with points, bonuses, and digital rewards.
-            </div>
-        </div>
-    </div>
-
-    <div class="scroll-bg-product2" (click)="openDrawer(2)">
-
-    </div>
-
-    <div class="scroll-bg-product3" (click)="openDrawer(3)">
-
-    </div>
-
-    <div class="scroll-bg-product4" (click)="openDrawer(4)">
-
-    </div>
-
-    <div class="scroll-bg-product5" (click)="openDrawer(5)">
-
-    </div>
-
-    <div class="scroll-bg-product6" (click)="openDrawer(6)">
-
-    </div>
-
-
-    <div id="drawerContainer"
-        class="fixed top-0 right-0 z-[9999] w-full h-full bg-white translate-x-[100%] transition-transform duration-500 ease-in-out overflow-auto">
-
-        <button class="absolute top-4 right-4 z-[10000] bg-black text-white px-4 py-2 rounded" (click)="closeDrawer()">
-            Close
-        </button>
-
-
-        <ng-container [ngSwitch]=" ProductId">
-            <div *ngSwitchCase="0" class="p-8">
-                <h2 class="text-2xl font-bold mb-4">Product 1</h2>
-                <p>This is the drawer content for product 1.</p>
-            </div>
-
-            <div *ngSwitchCase="1" class="p-8">
-                <h2 class="text-2xl font-bold mb-4">Product 2</h2>
-                <p>This is the drawer content for product 2.</p>
-            </div>
-
-            <div *ngSwitchCase="2" class="p-8">
-                <h2 class="text-2xl font-bold mb-4">Product 3</h2>
-                <p>This is the drawer content for product 3.</p>
-            </div>
-
-            <div *ngSwitchCase="3" class="p-8">
-                <h2 class="text-2xl font-bold mb-4">Product 4</h2>
-                <p>This is the drawer content for product 4.</p>
-            </div>
-
-            <div *ngSwitchCase="4" class="p-8">
-                <h2 class="text-2xl font-bold mb-4">Product 5</h2>
-                <p>This is the drawer content for product 5.</p>
-            </div>
-
-            <div *ngSwitchCase="5" class="p-8">
-                <h2 class="text-2xl font-bold mb-4">Product 6</h2>
-                <p>This is the drawer content for product 6.</p>
-            </div>
-
-            <div *ngSwitchCase="6" class="p-8">
-                <h2 class="text-2xl font-bold mb-4">Product 7</h2>
-                <p>This is the drawer content for product 7.</p>
-            </div>
-        </ng-container>
-    </div>
 </div>

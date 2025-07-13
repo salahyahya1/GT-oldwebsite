@@ -31,9 +31,9 @@ export class DrowerButtonComponent {
     button.style.transform = `translate(${(x + offsetX) + 60}px, ${(y + offsetY) + 40}px)`;
   }
 
-  @HostListener('click')
+  // @HostListener('click')
   onClick() {
     // console.log("ndskjndkndsk");
-
+    console.log("ss")
   }
 }

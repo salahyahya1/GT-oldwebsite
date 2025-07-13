@@ -8,7 +8,8 @@ import { AnimatedSequenceComponent } from '../../shared/animated-sequence/animat
 import { VideoBackgroundComponent } from '../../shared/video-background/video-background.component';
 import { ScrollSmootherService } from '../../shared/services/scroll-smoother.service'
 import { show_Hide_navANDmenuService } from '../../shared/services/show-hide-navAndmenu'
-
+import { ProductDrawerBrainiacsComponent } from './drawers/product-drawer-brainiacs/product-drawer-brainiacs.component';
+import { ProductDrawerIncentifyComponent } from './drawers/product-drawer-incentify/product-drawer-incentify.component';
 @Component({
   selector: 'app-section7clone',
   standalone: true,
@@ -21,7 +22,9 @@ export class Section7cloneComponent implements AfterViewInit {
   private completedBlocksCount = 0;
   ProductId = 0;
   show = 0;
-
+  showDrawer = false;
+  drawerComponent: any = null;
+  videoPath: string = './website materials/footages/footage3.mp4';
   @ViewChild('ProductsTrigger', { static: true }) ProductsTrigger!: ElementRef;
   @ViewChild('section7') section7!: ElementRef;
   @ViewChildren(AnimatedSequenceComponent) animatedSequences!: QueryList<AnimatedSequenceComponent>;
@@ -82,10 +85,10 @@ export class Section7cloneComponent implements AfterViewInit {
       start: '250% 50%',
       end: '1230% 20%',
       markers: true,
-      onEnter: () => this.enableClickEvent(this.ProductId),
-      onLeave: () => this.disableClickEvent(this.ProductId),
-      onEnterBack: () => this.enableClickEvent(this.ProductId),
-      onLeaveBack: () => this.disableClickEvent(this.ProductId),
+      // onEnter: () => this.enableClickEvent(this.ProductId),
+      // onLeave: () => this.disableClickEvent(this.ProductId),
+      // onEnterBack: () => this.enableClickEvent(this.ProductId),
+      // onLeaveBack: () => this.disableClickEvent(this.ProductId),
     });
     this.section7Timeline.fromTo("#whiteOverlay", {
       opacity: 1,
@@ -458,45 +461,68 @@ export class Section7cloneComponent implements AfterViewInit {
 
   }
 
-  private handleClick = (event: Event) => {
-    // window.open('/play', '_blank');
-    this.visibilityService.setVisibility('invisible');
-    gsap.set("#readButton", { display: 'none' })
-    this.show = 0
-    this.disableClickEvent(this.ProductId),
-      gsap.to("#drawerContainer", {
-        xPercent: -100
-      })
-    // this.show = 0;
+  // private handleClick = (event: Event) => {
+  //   // window.open('/play', '_blank');
+  //   this.visibilityService.setVisibility('invisible');
+  //   gsap.set("#readButton", { display: 'none' })
+  //   this.show = 0
+  //   this.disableClickEvent(this.ProductId),
+  //     gsap.to("#drawerContainer", {
+  //       xPercent: -100
+  //     })
+  //   // this.show = 0;
 
 
-    // // امنع سكرول الصفحة
-    document.body.style.overflow = 'hidden';
+  //   // // امنع سكرول الصفحة
+  //   document.body.style.overflow = 'hidden';
 
+  //   const smoother = this.smootherService.getSmoother();
+  //   smoother.paused(true);
+
+
+  // };
+  // closeDrawer() {
+  //   document.body.style.overflow = 'auto';
+  //   gsap.set("#readButton", { display: 'block' })
+  //   this.show = 1
+  //   gsap.to("#drawerContainer", {
+  //     xPercent: 100, onComplete: () => {
+  //       this.enableClickEvent(this.ProductId);
+  //     }
+  //   })
+  //   console.log("clicked");
+  //   const smoother = this.smootherService.getSmoother();
+  //   smoother.paused(false);
+  //   this.visibilityService.setVisibility('visible');
+  // }
+  // enableClickEvent(Id: number) {
+  //   this.section7.nativeElement.addEventListener('click', this.handleClick);
+  // }
+
+  // disableClickEvent(Id: number) {
+  //   this.section7.nativeElement.removeEventListener('click', this.handleClick);
+  // }
+  openDrawer(productId: number) {
+    switch (productId) {
+      case 1:
+        this.drawerComponent = ProductDrawerBrainiacsComponent;
+        break;
+      case 2:
+        this.drawerComponent = ProductDrawerIncentifyComponent;
+        break;
+    }
     const smoother = this.smootherService.getSmoother();
+    this.showDrawer = true;
     smoother.paused(true);
+    console.log("dlsndlj");
 
+  }
 
-  };
   closeDrawer() {
-    document.body.style.overflow = 'auto';
-    gsap.set("#readButton", { display: 'block' })
-    this.show = 1
-    gsap.to("#drawerContainer", {
-      xPercent: 100, onComplete: () => {
-        this.enableClickEvent(this.ProductId);
-      }
-    })
-    console.log("clicked");
     const smoother = this.smootherService.getSmoother();
     smoother.paused(false);
-    this.visibilityService.setVisibility('visible');
-  }
-  enableClickEvent(Id: number) {
-    this.section7.nativeElement.addEventListener('click', this.handleClick);
-  }
+    this.showDrawer = false;
+    this.drawerComponent = null;
 
-  disableClickEvent(Id: number) {
-    this.section7.nativeElement.removeEventListener('click', this.handleClick);
   }
 }
