@@ -123,8 +123,8 @@ export class Section3Component implements AfterViewInit {
         onEnterBack: () => {
           this.addClickListener();
           this.visiblty = 1
-          gsap.set("robot_container2", { autoAlpha: 0 })
-          animated1.playReverseAnimation3()
+          // gsap.set("robot_container2", { autoAlpha: 0 })
+          // animated1.playReverseAnimation3()
 
         },
       },

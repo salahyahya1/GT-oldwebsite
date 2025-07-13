@@ -33,9 +33,10 @@ export class FollowMouseButtonComponent implements AfterViewInit {
     button.style.transform = `translate(${x + offsetX}px, ${y + offsetY}px)`;
   }
 
-  @HostListener('click')
   onClick() {
     this.playClicked.emit();
-    // this.router.navigate(['/play']);
+
+    console.log("dnsnd");
+
   }
 }
