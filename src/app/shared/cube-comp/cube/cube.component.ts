@@ -1,17 +1,20 @@
-import { Component, ElementRef, Input, AfterViewInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, ElementRef, Input, AfterViewInit, ViewChild, OnChanges } from '@angular/core';
 import * as THREE from 'three';
 
 @Component({
     selector: 'app-cube',
-    imports: [],
+    imports: [CommonModule],
     templateUrl: './cube.component.html',
     styleUrl: './cube.component.scss'
 })
 
-export class CubeComponent implements AfterViewInit {
+export class CubeComponent implements AfterViewInit, OnChanges {
     @ViewChild('container3D', { static: true }) container3D!: ElementRef;
     @Input() objToRender: string = 'eye';
-    // @Input() rotaianx :
+    @Input() rotaiaty!: number;
+    @Input() rotaiatx!: number;
+    @Input() wholeShapeRotaion: string = 'rotate-5';
     private scene!: THREE.Scene;
     private camera!: THREE.PerspectiveCamera;
     private renderer!: THREE.WebGLRenderer;
@@ -166,7 +169,9 @@ export class CubeComponent implements AfterViewInit {
             this.renderer.setSize(width, height);
         });
     }
-
+    ngOnChanges() {
+        console.log(this.rotaiaty);
+    }
     private animate = () => {
         requestAnimationFrame(this.animate);
 
@@ -188,7 +193,13 @@ export class CubeComponent implements AfterViewInit {
         // this.cube.rotation.x = -mouseY * 0.5;
         // this.cube.rotation.y = mouseX * 0.5;
 
+        // this.cube.rotation.y = this.rotaiaty;
+        this.cube.rotation.y += (this.rotaiaty - this.cube.rotation.y) * 0.1;
+        this.cube.rotation.x += (this.rotaiatx - this.cube.rotation.x) * 0.1;
+        // this.cube.rotation.z = Math.PI / 10;
 
+
+        // console.log(Math.PI / 2);
 
 
         // Update raycaster to detect hover

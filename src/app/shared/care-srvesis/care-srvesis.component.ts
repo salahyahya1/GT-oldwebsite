@@ -11,6 +11,9 @@ gsap.registerPlugin(ScrollTrigger);
 })
 export class CareSrvesisComponent implements AfterViewInit {
   public CareSrves!: GSAPTimeline;
+  rotaiatyDeg: number = 0
+  rotaiatxDeg: number = 0
+  wholeShapeRotaionDeg: string = 'rotate-5'
   ngAfterViewInit(): void {
     this.CareSrves = gsap.timeline({
       id: 'CareSrvesTL',
@@ -105,8 +108,13 @@ export class CareSrvesisComponent implements AfterViewInit {
       xPercent: -120,
     }, {
       xPercent: -300,
-      duration: 2,
-      onStart: () => {
+      duration: 2, onComplete: () => {
+        this.wholeShapeRotaionDeg = 'rotate-0'
+        this.rotaiatyDeg = -Math.PI / 2
+        this.wholeShapeRotaionDeg = '-rotate-5'
+      }, onReverseComplete: () => {
+        this.wholeShapeRotaionDeg = 'rotate-5'
+        this.rotaiatyDeg = 0
 
       }
     }, '>0.7');
@@ -130,12 +138,20 @@ export class CareSrvesisComponent implements AfterViewInit {
       xPercent: 300,
     }, {
       xPercent: -120,
-      duration: 2
+      duration: 2, onStart: () => {
+        this.wholeShapeRotaionDeg = 'rotate-0'
+        this.rotaiatxDeg = -Math.PI / 2
+        // this.wholeShapeRotaionDeg = '-rotate-5'
+      }, onReverseComplete: () => {
+        // this.wholeShapeRotaionDeg = 'rotate-5'
+        this.rotaiatxDeg = 0
+
+      }
     }, '>');
     this.CareSrves.fromTo('#CareSrvesText3', {
       xPercent: -120,
     }, {
-      xPercent: -300,
+      xPercent: -120,
       duration: 2
     }, '>0.7');
 

@@ -455,9 +455,8 @@ export class Section7Component {
       const smoother = this.smootherService.getSmoother();
 
       smoother.paused(true);
-      console.log("dlsndlj");
-    }
-    if (productId == 4) {
+      console.log("drawer1Ref");
+    } else if (productId == 4) {
       this.visibilityService.setVisibility('invisible');
       gsap.set("#readButton", { display: 'none' })
       this.show = 0
@@ -465,7 +464,7 @@ export class Section7Component {
       setTimeout(() => {
         if (this.drawer4Ref) {
           gsap.to(this.drawer4Ref.nativeElement, {
-            xPercent: -100,
+            xPercent: 0,
             duration: 0.8,
             ease: "power3.out"
           });
@@ -480,7 +479,7 @@ export class Section7Component {
       const smoother = this.smootherService.getSmoother();
 
       smoother.paused(true);
-      console.log("dlsndlj");
+      console.log("drawer4Ref");
     }
 
   }

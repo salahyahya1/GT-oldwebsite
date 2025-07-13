@@ -184,10 +184,10 @@
         <div *ngIf="currentDrawer === 1" #drawer1 id="drawer1"
             class="fixed bg-red-700 translate-x-[100%] top-[-1] z-[2] h-[100vh] w-full flex justify-center items-center ">
 
-            <div class=" w-[40%] h-[100vh] bg-red-700 ">
+            <div class=" w-[30%] h-[100vh] bg-red-700 ">
                 <button (click)="closeDrawer(1)" class="fixed top-4 left-4 text-white z-55">X</button>
             </div>
-            <div class=" w-[60%] h-[100vh] bg-sky-700 overflow-y-auto scroll">
+            <div class=" w-[70%] h-[100vh] bg-sky-700 overflow-y-auto scroll">
                 <div class="drawer1-section1 min-h-screen flex items-center justify-center space-x-6">
                     <img src="./products/FUNTASY/assets/1.jpg" alt="ssssssssssss" class=''>
                 </div>
@@ -234,43 +234,15 @@
 
             </div>
         </div>
-        <div #drawer4 id="drawer4" *ngIf="currentDrawer === 4"
-            class="fixed bg-yellow-700 tralanste-x-[0%] top-[-1] z-[2] h-[100vh] w-full flex justify-center items-center ">
+        <div *ngIf="currentDrawer === 4" #drawer4 id="drawer4"
+            class="fixed bg-yellow-700 tralanste-x-[100%] top-[-1] z-[2] h-[100vh] w-full flex justify-center items-center ">
 
             <div id="drawer4-leftside" class=" w-[30%] h-[100vh] bg-red-700 ">
                 <button (click)="closeDrawer(1)" class="fixed top-4 left-4 text-white z-55">X</button>
                 <div class="leftside-drawer4 absolute inset-0 z-0" #leftSideDrawer>
-                    <!-- <img src="./products/brainiacs/MOCKUPS/MOCKUP (2).jpg" class=""> -->
                 </div>
             </div>
             <div class="h-full relative w-[70%] h-[100vh] bg-blue-700 overflow-y-auto scroll">
-                <!-- <div class="drawer4-section1 relative inline-block">
-                    <img src="./products/brainiacs/PNG/cover.jpg" class="w-full h-auto block">
-                    <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
-                        <img src="./products/brainiacs/Asset 41.png" class="max-w-full pb-[20px]">
-                        <p class="text-white text-2xl text-center">
-                            The only place where Thinking is FUN
-                        </p>
-                    </div>
-                </div>
-
-                <div class="drawer4-section2 relative inline-block">
-                    <img src="./products/brainiacs/PNG/cover.jpg" class="w-full h-auto block">
-                    <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
-                        <div
-                            class="w-48 bg-white rounded-2xl text-center text-black font-medium shadow-[0_8px_20px_rgba(0,0,0,0.25)]">
-                            <p class="leading-tight">
-                                <span class="font-bold">dolor sit amet,</span><br>
-                                consectetuer<br>
-                                adipiscing elit,<br>
-                                sed diam<br>
-                                nonummy nibh<br>
-                                euismoddolor<br>
-                                sit amet,
-                            </p>
-                        </div>
-                    </div>
-                </div> -->
                 <div class="drawer4-section1 relative overflow-hidden">
                     <img src="./products/brainiacs/PNG/cover.jpg" class="w-full block">
                     <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
@@ -303,7 +275,6 @@
                         </p>
                         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 px-[10px]">
 
-                            <!-- Card 1 -->
                             <div class="bg-white rounded-[30px] shadow-lg p-3">
                                 <h3 class="font-bold text-lg mb-4">Engaging G Competitive Gameplay</h3>
                                 <ul class="list-disc pl-5 space-y-2">
@@ -316,7 +287,6 @@
                                 </ul>
                             </div>
 
-                            <!-- Card 2 -->
                             <div class="bg-white rounded-[30px] shadow-lg p-3">
                                 <h3 class="font-bold text-lg mb-4">Personalized Progress G Insights</h3>
                                 <ul class="list-disc pl-5 space-y-2">
@@ -329,7 +299,6 @@
                                 </ul>
                             </div>
 
-                            <!-- Card 3 -->
                             <div class="bg-white rounded-[30px] shadow-lg p-3">
                                 <h3 class="font-bold text-lg mb-4">Social G Rewarding Experience</h3>
                                 <ul class="list-disc pl-5 space-y-2">
@@ -352,7 +321,6 @@
 
                         </p>
                         <div class="max-w-7xl mx-auto px-[10px]">
-                            <!-- Card 1 -->
                             <div
                                 class="w-[445px] h-[320px] bg-white rounded-[30px] shadow-lg p-3 flex justify-center items-center flex-col p-4">
                                 <h3 class="font-bold text-3xl text-[#9966FF] mb-4">NERDY GAMES</h3>
@@ -383,7 +351,6 @@
 
                         </p>
                         <div class="max-w-7xl mx-auto px-[10px]">
-                            <!-- Card 1 -->
                             <div
                                 class="w-[445px] h-[320px] bg-white rounded-[30px] shadow-lg p-3 flex justify-center items-center flex-col p-4">
                                 <h3 class="font-bold text-3xl text-[#9966FF] mb-4">Game Modes</h3>
@@ -420,7 +387,6 @@
 
                         </p>
                         <div class="max-w-7xl mx-auto px-[10px]">
-                            <!-- Card 1 -->
                             <div
                                 class="w-[566px] h-[360pxs] bg-white rounded-[30px] shadow-lg p-3 flex justify-center items-center flex-col px-10 py-4 ">
                                 <h3 class="font-bold text-3xl text-[#9966FF] mb-4">Game Stats</h3>
@@ -457,7 +423,6 @@
 
                         </p>
                         <div class="max-w-7xl mx-auto px-[10px]">
-                            <!-- Card 1 -->
                             <div
                                 class="w-[566px] h-[360pxs] bg-white rounded-[30px] shadow-lg p-3 flex justify-center items-center flex-col px-10 py-4 ">
                                 <h3 class="font-bold text-3xl text-[#9966FF] mb-4">Leaderboards</h3>
@@ -494,7 +459,6 @@
 
                         </p>
                         <div class="max-w-7xl mx-auto px-[10px]">
-                            <!-- Card 1 -->
                             <div
                                 class="w-[566px] h-[360pxs] bg-white rounded-[30px] shadow-lg p-3 flex justify-center items-center flex-col px-10 py-4 ">
                                 <h3 class="font-bold text-3xl text-[#9966FF] mb-4">Rewards</h3>
@@ -538,7 +502,6 @@
                         </p>
                         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 px-[52px] mt-[110px]">
 
-                            <!-- Card 1 -->
                             <div
                                 class="bg-white rounded-[30px] flex flex-col justify-center items-center  shadow-lg p-3">
                                 <h3 class="font-bold text-3xl text-[#9966FF] mb-4">Statistics</h3>
@@ -554,7 +517,6 @@
                                 </ul>
                             </div>
 
-                            <!-- Card 2 -->
                             <div
                                 class="bg-white rounded-[30px] flex flex-col justify-center items-center shadow-lg p-3">
                                 <h3 class="font-bold text-3xl text-[#9966FF] mb-4">Rooms </h3>
@@ -582,7 +544,6 @@
                         </p>
                         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 px-[52px] mt-[110px]">
 
-                            <!-- Card 1 -->
                             <div
                                 class="bg-white rounded-[30px] flex flex-col justify-center items-center  shadow-lg p-3">
                                 <h3 class="font-bold text-3xl text-[#9966FF] mb-4">User chat :
@@ -602,7 +563,6 @@
                                 </ul>
                             </div>
 
-                            <!-- Card 2 -->
                             <div
                                 class="bg-white rounded-[30px] flex flex-col justify-center items-center shadow-lg p-3">
                                 <h3 class="font-bold text-3xl text-[#9966FF] mb-4">Friends :
