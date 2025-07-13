@@ -25,7 +25,7 @@ export class OurStoryComponent {
         id: 'aboutUsTrigger',
         trigger: '#aboutUs',
         start: 'top top',
-        end: '+=10000',
+        end: '+=8000',
         scrub: true,
         pin: true,
         pinType: 'transform',
