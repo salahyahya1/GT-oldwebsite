@@ -40,8 +40,12 @@ export class Section7Component {
   @ViewChild('section7') section7!: ElementRef;
   @ViewChildren(AnimatedSequenceComponent) animatedSequences!: QueryList<AnimatedSequenceComponent>;
   videoPath: string = './website materials/footages/footage3.mp4';
-  @ViewChild('leftSideDrawer', { static: true }) leftSideDrawerRef!: ElementRef;
+  @ViewChild('leftSideDrawer1', { static: false }) leftSideDrawerRef1!: ElementRef<HTMLImageElement>;
 
+  @ViewChild('sprite', { static: true }) spriteRef!: ElementRef;
+  @ViewChild('sequence1', { static: true }) sequence1!: ElementRef;
+  @ViewChild('myIcon', { static: true }) myIcon!: ElementRef<SVGElement>;
+  @ViewChild(VideoBackgroundComponent) videoComponent!: VideoBackgroundComponent;
 
 
 
@@ -72,10 +76,6 @@ export class Section7Component {
   currentImageUrl6: string = '/website materials/products images/PLAYIT2-red.png';
   currentImageUrl7: string = '/website materials/products images/etmn-ss2-01.png';
 
-  @ViewChild('sprite', { static: true }) spriteRef!: ElementRef;
-  @ViewChild('sequence1', { static: true }) sequence1!: ElementRef;
-  @ViewChild('myIcon', { static: true }) myIcon!: ElementRef<SVGElement>;
-  @ViewChild(VideoBackgroundComponent) videoComponent!: VideoBackgroundComponent;
 
   ngAfterViewInit(): void {
     const [animated1, animated2, animated3, animated4, animated5, animated6, animated7] = this.animatedSequences.toArray();
@@ -231,7 +231,6 @@ export class Section7Component {
 
     // Optimized product triggers with reduced redundancy
     this.createProductTriggers(animated1, animated2, animated3, animated4, animated5, animated6, animated7);
-
 
 
 
@@ -442,7 +441,13 @@ export class Section7Component {
           gsap.to(this.drawer1Ref.nativeElement, {
             xPercent: -100,
             duration: 0.8,
-            ease: "power3.out"
+            ease: "power3.out", onComplete: () => {
+
+              this.initDrawer1ScrollTrigger();
+              console.log("dbbb");
+
+            }
+
           });
         }
       });
@@ -456,6 +461,8 @@ export class Section7Component {
 
       smoother.paused(true);
       console.log("drawer1Ref");
+
+
     } else if (productId == 4) {
       this.visibilityService.setVisibility('invisible');
       gsap.set("#readButton", { display: 'none' })
@@ -481,6 +488,36 @@ export class Section7Component {
       smoother.paused(true);
       console.log("drawer4Ref");
     }
+
+  }
+
+
+
+  initDrawer1ScrollTrigger() {
+    // console.log("changed");
+    if (!this.leftSideDrawerRef1) return;
+    console.log("changed");
+    ScrollTrigger.create({
+      trigger: '.drawer1-section3',
+      start: 'top center',
+      end: 'bottom center',
+      scroller: '#drawer1ScrollContainer',
+      onEnter: () => {
+        const image = this.leftSideDrawerRef1.nativeElement;
+        image.src =
+          './products/FUNTASY/mockups/mockup-funtasy-2.jpg';
+        image.classList.add('special-style')
+      },
+      onLeaveBack: () => {
+        const image = this.leftSideDrawerRef1.nativeElement;
+        image.src =
+          './products/FUNTASY/mockups/mockup-funtasy-1.jpg';
+
+        image.classList.remove('special-style');
+      },
+      // scroller: '#smooth-wrapper',
+      // markers: true,
+    });
 
   }
 

@@ -184,12 +184,15 @@
         <div *ngIf="currentDrawer === 1" #drawer1 id="drawer1"
             class="fixed bg-red-700 translate-x-[100%] top-[-1] z-[2] h-[100vh] w-full flex justify-center items-center ">
 
-            <div id="drawer4-leftside" class=" w-[30%] h-[100vh] bg-red-700 ">
-                <button (click)="closeDrawer(1)" class="fixed top-4 left-4 text-white z-55">X</button>
-                <div class="leftside-drawer4 absolute inset-0 z-0" #leftSideDrawer>
+            <div id="drawer1-leftside" class=" w-[30%] h-[100vh] bg-white ">
+                <button (click)="closeDrawer(1)"
+                    class="fixed top-4 left-10 text-black z-55 px-4 py-3 rounded-2xl bg-white">close</button>
+                <div class="leftside-drawer1 absolute inset-0 z-0">
+                    <img src="./products/FUNTASY/mockups/mockup-funtasy-1.jpg" #leftSideDrawer1 alt="" srcset="">
                 </div>
             </div>
-            <div class="h-full relative w-[70%] h-[100vh] bg-blue-700 overflow-y-auto scroll">
+            <div id="drawer1ScrollContainer"
+                class="h-full relative w-[70%] h-[100vh] bg-blue-700 overflow-y-auto scroll">
                 <!-- <div class="drawer4-section1 relative overflow-hidden">
                     <img src="./products/FUNTASY/assets/1.jpg" class="w-full block">
                     <div class="absolute inset-0 flex flex-col items-center justify-center z-10">

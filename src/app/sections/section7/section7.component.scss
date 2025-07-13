@@ -21,7 +21,19 @@
     background-repeat: no-repeat;
 }
 
+.leftside-drawer1 {
+    // background-image: url("../../../../public/products/FUNTASY/MOCKUPS/mockup-funtasy-1.jpg");
+    // background-size: cover;
+    // background-repeat: no-repeat;
+}
+
 .fantasy_images {
     transform: translateY(10px);
     z-index: -1;
+}
+
+.special-style {
+    filter: brightness(1.2) contrast(1.1);
+    transform: scale(1.05);
+    transition: all 0.4s ease;
 }
