@@ -20,7 +20,7 @@ import { OurServicesComponent } from '../components/our-services/our-services.co
 export class GrandCarePageComponent {
 
   ngAfterViewInit(): void {
-    const smoother = ScrollSmoother.create({
+    ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
       content: "#smooth-content",
       smooth: 1.2,

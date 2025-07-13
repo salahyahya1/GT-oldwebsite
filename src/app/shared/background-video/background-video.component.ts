@@ -10,7 +10,7 @@ export class BackgroundVideoComponent {
 
   @Input() videoPath: string = '';
   private videoElement!: HTMLVideoElement;
-  el: ElementRef = inject(ElementRef)
+  el: ElementRef = inject(ElementRef);
 
   ngAfterViewInit() {
     this.videoElement = this.el.nativeElement.querySelector('video');
