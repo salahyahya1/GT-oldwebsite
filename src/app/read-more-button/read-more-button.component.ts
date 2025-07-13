@@ -58,6 +58,7 @@ export class ReadMoreButtonComponent implements OnInit {
 
   animateAndNavigate() {
     const box = this.el.nativeElement.querySelector('.read-more-box');
+    console.log("clickeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed from animateAndNavigate");
 
     // انفجار الزر
     gsap.to(box, {

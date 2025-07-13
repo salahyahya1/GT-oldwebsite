@@ -480,19 +480,21 @@ export class Section6Component {
         }
       });
       //secondery TimeLine 
-
+      gsap.set("#readButton", { display: 'none' })
       ScrollTrigger.create({
         trigger: '.scroll-bg-section',
         // start: '300% 50%',
         // end: '400% 20%',
-        start: '250% 50%',
+        start: '230% 50%',
         end: '1230% 20%',
         onEnter: () => {
           this.enableClickEvent(this.DivisionId);
-
+          console.log("adddddddddddded");
+          gsap.set("#readButton", { display: 'block ' })
         },
         onLeave: () => {
           this.disableClickEvent(this.DivisionId);
+          console.log("removedddddddddddded");
         },
         onEnterBack: () => {
           this.enableClickEvent(this.DivisionId);

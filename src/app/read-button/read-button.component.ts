@@ -32,8 +32,10 @@ export class ReadButtonComponent implements AfterViewInit {
     button.style.transform = `translate(${(x + offsetX) + 60}px, ${(y + offsetY) + 40}px)`;
   }
 
-  @HostListener('click')
+  // @HostListener('click')
   onClick() {
-    window.open('/play', '_blank');
+    // window.open('/play', '_blank');
+    console.log("clicked from app-read-button");
+
   }
 }
