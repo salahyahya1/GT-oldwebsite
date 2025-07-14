@@ -522,6 +522,7 @@ export class Section7Component {
         image.src =
           './products/FUNTASY/mockups/mockup-funtasy-2.jpg';
         image.classList.add('special-style')
+        image.classList.add('translate-x-[0]')
       },
       onLeaveBack: () => {
         const image = this.leftSideDrawerRef1.nativeElement;
