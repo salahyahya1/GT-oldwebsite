@@ -194,7 +194,9 @@
                 <button (click)="closeDrawer(1)"
                     class="fixed top-4 left-10 text-black z-55 px-4 py-3 rounded-2xl bg-white">close</button>
                 <div class="leftside-drawer1 absolute inset-0 z-0">
-                    <img src="./products/FUNTASY/mockups/mockup-funtasy-1.jpg" #leftSideDrawer1 alt="" srcset="">
+                    <div class="translate-x-[-415px]">
+                        <img src="./products/FUNTASY/mockups/mockup-funtasy-1.jpg" #leftSideDrawer1 alt="" srcset="">
+                    </div>
                 </div>
             </div>
             <div id="drawer1ScrollContainer"
@@ -493,21 +495,22 @@
             </div>
         </div>
         <div *ngIf="currentDrawer === 4" #drawer4 id="drawer4"
-            class="fixed bg-yellow-700 tralanste-x-[100%] top-[-1] z-[2] h-[100vh] w-full flex justify-center items-center ">
+            class="fixed  tralanste-x-[100%] top-[-1] z-[2] h-[100vh] w-full flex justify-center items-center ">
 
             <div id="drawer4-leftside" class=" w-[30%] h-[100vh] bg-white ">
                 <button (click)="closeDrawer(1)"
                     class="fixed top-4 left-10 text-black z-55 px-4 py-3 rounded-2xl bg-white">close</button>
                 <div class="leftside-drawer4 absolute inset-0 z-0">
-                    <div class="tralanste-x-[-602px]">
-                        <img src="./products/FUNTASY/mockups/MOCKUP (2).jpg" #leftSideDrawer1 alt="" srcset="">
+                    <div class="">
+                        <img src="./products/FUNTASY/mockups/MOCKUP (2).jpg" class="translate-x-[-602px]"
+                            #leftSideDrawer4 alt="" srcset="">
                     </div>
 
                 </div>
             </div>
-            <div class="h-full relative w-[70%] h-[100vh]  overflow-y-auto scroll">
+            <div id="drawer4ScrollContainer" class="h-full relative w-[70%] h-[100vh]  overflow-y-auto scroll">
                 <div class="drawer4-section1 relative overflow-hidden">
-                    <img src="./products/brainiacs/PNG/cover.jpg" class="w-full block">
+                    <img src="./products/brainiacs/PNG/1.jpg" class="w-full block">
                     <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
                         <img src="./products/brainiacs/Asset 41.png" class="max-w-full pb-[20px]">
                         <p class="text-white text-2xl text-center">
@@ -516,10 +519,10 @@
                     </div>
                 </div>
                 <div class="drawer4-section2 relative overflow-hidden">
-                    <img src="./products/brainiacs/PNG/cover.jpg" class="w-full block">
+                    <img src="./products/brainiacs/PNG/2.jpg" class="w-full block">
                     <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
                         <div
-                            class="w-[445px] h-[320px] flex justify-center items-center bg-white rounded-2xl text-center text-black font-medium shadow-[0_8px_20px_rgba(0,0,0,0.25)] p-4">
+                            class="w-[60%] h-[60%] flex justify-center items-center bg-white rounded-2xl text-center text-black font-medium shadow-[0_8px_20px_rgba(0,0,0,0.25)] p-4">
                             <p class="leading-tight text-2xl">
                                 <span class="font-bold text-3xl text-sky-700">What is it ?</span><br>
                                 Brainiacs is a <span class="font-bold">competitive cognitive gaming platform</span>
@@ -534,7 +537,7 @@
                     </div>
                 </div>
                 <div class="drawer4-section3 relative overflow-hidden">
-                    <img src="./products/brainiacs/PNG/cover.jpg" class="w-full block">
+                    <img src="./products/brainiacs/PNG/7.png" class="w-full block">
                     <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
                         <p class="text-4xl text-white absolute top-[7%]">WHY BRAINIACS?
                         </p>
@@ -773,7 +776,7 @@
                     </div>
                 </div>
                 <div class="drawer4-section9 relative overflow-hidden">
-                    <img src="./products/brainiacs/PNG/cover.jpg" class="w-full block">
+                    <img src="./products/brainiacs/PNG/9.png" class="w-full block">
                     <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
                         <p class="text-4xl text-white absolute top-[7%] left-[5%]">MAIN FEATURES:
 
@@ -820,7 +823,7 @@
                     </div>
                 </div>
                 <div class="drawer4-section10 relative overflow-hidden">
-                    <img src="./products/brainiacs/PNG/cover.jpg" class="w-full block">
+                    <img src="./products/brainiacs/PNG/9.png" class="w-full block">
                     <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
                         <p class="text-4xl text-white absolute top-[7%] left-[5%]">MAIN FEATURES:
 

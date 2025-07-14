@@ -41,6 +41,7 @@ export class Section7Component {
   @ViewChildren(AnimatedSequenceComponent) animatedSequences!: QueryList<AnimatedSequenceComponent>;
   videoPath: string = './website materials/footages/footage3.mp4';
   @ViewChild('leftSideDrawer1', { static: false }) leftSideDrawerRef1!: ElementRef<HTMLImageElement>;
+  @ViewChild('leftSideDrawer4', { static: false }) leftSideDrawerRef4!: ElementRef<HTMLImageElement>;
 
   @ViewChild('sprite', { static: true }) spriteRef!: ElementRef;
   @ViewChild('sequence1', { static: true }) sequence1!: ElementRef;
@@ -468,12 +469,26 @@ export class Section7Component {
       gsap.set("#readButton", { display: 'none' })
       this.show = 0
 
+      // setTimeout(() => {
+      //   if (this.drawer4Ref) {
+      //     gsap.to(this.drawer4Ref.nativeElement, {
+      //       xPercent: 0,
+      //       duration: 0.8,
+      //       ease: "power3.out"
+      //     });
+      //   }
+      // });
       setTimeout(() => {
         if (this.drawer4Ref) {
           gsap.to(this.drawer4Ref.nativeElement, {
             xPercent: 0,
             duration: 0.8,
-            ease: "power3.out"
+            ease: "power3.out", onComplete: () => {
+
+              this.initDrawer4ScrollTrigger();
+
+            }
+
           });
         }
       });
@@ -512,6 +527,34 @@ export class Section7Component {
         const image = this.leftSideDrawerRef1.nativeElement;
         image.src =
           './products/FUNTASY/mockups/mockup-funtasy-1.jpg';
+
+        image.classList.remove('special-style');
+      },
+      // scroller: '#smooth-wrapper',
+      // markers: true,
+    });
+
+  }
+  initDrawer4ScrollTrigger() {
+    // console.log("changed");
+    if (!this.leftSideDrawerRef4) return;
+    console.log("changed");
+    ScrollTrigger.create({
+      trigger: '.drawer1-section3',
+      start: 'top center',
+      end: 'bottom center',
+      scroller: '#drawer1ScrollContainer',
+      onEnter: () => {
+        const image = this.leftSideDrawerRef4.nativeElement;
+        image.src =
+          './products/FUNTASY/mockups/MOCKUP (1).jpg';
+        image.classList.add('special-style')
+        image.classList.remove('translate-x-[-602px]')
+      },
+      onLeaveBack: () => {
+        const image = this.leftSideDrawerRef4.nativeElement;
+        image.src =
+          './products/FUNTASY/mockups/MOCKUP (2).jpg';
 
         image.classList.remove('special-style');
       },

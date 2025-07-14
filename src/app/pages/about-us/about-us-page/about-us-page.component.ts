@@ -20,7 +20,10 @@ import { OurMissionComponent } from '../components/our-mission/our-mission.compo
 })
 export class AboutUsPageComponent {
   constructor() {
-    // window.location.reload();
+    let x = setTimeout(() => {
+      window.location.reload();
+    }, 1000);
+    clearTimeout(x)
   }
   ngAfterViewInit(): void {
     ScrollSmoother.create({
