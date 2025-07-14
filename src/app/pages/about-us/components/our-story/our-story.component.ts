@@ -114,6 +114,5 @@ export class OurStoryComponent {
       transform: 'scale(1)'
     });
 
-
   }
 }

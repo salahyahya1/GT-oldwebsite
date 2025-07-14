@@ -1,0 +1,84 @@
+@use 'variables' as *;
+
+#grandStory {
+    background-color: rgb(41, 39, 37);
+
+    .content {
+        position: absolute;
+        z-index: 999;
+        top: 0;
+        left: 0;
+    }
+
+    .grand-story-sprite-container {
+        position: absolute;
+        top: 20%;
+        left: 40%;
+        width: 100vw;
+        transform: scale(1.005);
+        height: 100vh;
+        background-image: url('/about-us/11-01.png');
+        background-repeat: no-repeat;
+        background-size: 400% 1400%; // 4 أعمدة، 20 صف
+        background-position: 0% 0%;
+        z-index: -1;
+        image-rendering: pixelated;
+        overflow: hidden;
+    }
+
+    .firstSection {
+        h1 {
+            font-size: 70px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 70px;
+            font-weight: 900;
+            color: rgb(128, 128, 128);
+            margin-left: 20%;
+            width: fit-content;
+            height: fit-content;
+            opacity: 0;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: white;
+            font-size: 20px;
+            opacity: 1;
+        }
+
+        span {
+            color: $main-yellow;
+        }
+    }
+
+    .secondSection {
+
+        transform: translateY(100%);
+
+        img {
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 50px;
+            font-weight: 900;
+            opacity: 1;
+        }
+
+        p {
+            font-size: 20px;
+            color: white;
+            opacity: 1;
+        }
+
+        h1,
+        .yellow {
+            color: $main-yellow;
+        }
+    }
+}

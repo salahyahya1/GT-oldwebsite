@@ -36,4 +36,8 @@ export class GrandCarePageComponent {
 
   }
 
+  ngOnDestroy(): void {
+    window.location.reload();
+  }
+
 }
