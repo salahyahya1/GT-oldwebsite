@@ -11,7 +11,9 @@ section {
     }
 
     h1 {
-        font-size: 50px;
+        width: 80%;
+        margin: 0 auto 50px;
+        font-size: 60px;
         font-weight: 700;
 
         span {
@@ -24,8 +26,7 @@ section {
 
         div {
             position: absolute;
-            width: 80%;
-            margin: 0 0 0 100%;
+            width: 30%;
             display: block;
 
             h2 {
@@ -46,4 +47,8 @@ section {
     @media (max-height: 600px) {
         height: auto;
     }
+
+    // #ourValuesText1 {
+    //     margin: 0 0 0 60%;
+    // }
 }

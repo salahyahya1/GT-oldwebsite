@@ -6,6 +6,7 @@ import { OurValuesComponent } from '../components/our-values/our-values.componen
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import ScrollSmoother from 'gsap/ScrollSmoother';
 import { OurMissionComponent } from '../components/our-mission/our-mission.component';
+import { GrandStoryComponent } from '../components/grand-story/grand-story.component';
 @Component({
   selector: 'app-about-us-page',
   imports: [
@@ -13,7 +14,8 @@ import { OurMissionComponent } from '../components/our-mission/our-mission.compo
     GrandTechnologyComponent,
     TeamFamilyComponent,
     OurValuesComponent,
-    OurMissionComponent
+    OurMissionComponent,
+    GrandStoryComponent
   ],
   templateUrl: './about-us-page.component.html',
   styleUrl: './about-us-page.component.scss'
@@ -41,6 +43,9 @@ export class AboutUsPageComponent {
         ScrollTrigger.refresh();
       });
     });
+  }
 
+  ngOnDestroy(): void {
+    window.location.reload();
   }
 }

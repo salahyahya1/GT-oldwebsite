@@ -11,7 +11,10 @@ gsap.registerPlugin(ScrollTrigger);
   styleUrl: './our-values.component.scss'
 })
 export class OurValuesComponent {
+
   gsapTimeLine!: GSAPTimeline;
+  wholeShapeRotaionDeg: string = 'rotate-5';
+  rotaiatxDeg: number = 0;
 
   ngAfterViewInit(): void {
     this.initAnimations();
@@ -38,22 +41,77 @@ export class OurValuesComponent {
       ease: 'power2.out',
     });
 
-    this.gsapTimeLine.to('#ourValuesText1', {
-      margin: '0 0 0 -80%',
-      duration: 5,
-      ease: 'power2.out',
-    });
+    gsap.set('#ourValuesText1', { xPercent: 400 })
+    this.gsapTimeLine.fromTo('#ourValuesText1', {
+      filter: 'blur(5px)',
+      xPercent: 400,
+    }, {
+      filter: 'blur(0)',
+      xPercent: 100,
+      duration: 2, onStart: () => {
+        this.wholeShapeRotaionDeg = 'rotate-0'
+        this.rotaiatxDeg = -Math.PI / 2
+      }, onReverseComplete: () => {
+        this.rotaiatxDeg = 0
 
-    this.gsapTimeLine.to('#ourValuesText2', {
-      margin: '0 0 0 -80%',
-      duration: 5,
-      ease: 'power2.out',
-    });
+      }
+    }, '>');
+    this.gsapTimeLine.fromTo('#ourValuesText1', {
+      filter: 'blur(0)',
+      xPercent: 100,
+    }, {
+      filter: 'blur(5px)',
+      xPercent: -120,
+      duration: 2
+    }, '>0.7');
 
-    this.gsapTimeLine.to('#ourValuesText3', {
-      margin: '0 0 0 -80%',
-      duration: 5,
-      ease: 'power2.out',
-    });
+
+    gsap.set('#ourValuesText2', { xPercent: 400 })
+    this.gsapTimeLine.fromTo('#ourValuesText2', {
+      filter: 'blur(5px)',
+      xPercent: 400,
+    }, {
+      filter: 'blur(0)',
+      xPercent: 100,
+      duration: 2, onStart: () => {
+        this.wholeShapeRotaionDeg = 'rotate-0'
+        this.rotaiatxDeg = -Math.PI / 2
+      }, onReverseComplete: () => {
+        this.rotaiatxDeg = 0
+
+      }
+    }, '>');
+    this.gsapTimeLine.fromTo('#ourValuesText2', {
+      filter: 'blur(0)',
+      xPercent: 100,
+    }, {
+      filter: 'blur(5px)',
+      xPercent: -120,
+      duration: 2
+    }, '>0.7');
+
+    gsap.set('#ourValuesText3', { xPercent: 400 })
+    this.gsapTimeLine.fromTo('#ourValuesText3', {
+      filter: 'blur(5px)',
+      xPercent: 400,
+    }, {
+      filter: 'blur(0)',
+      xPercent: 100,
+      duration: 2, onStart: () => {
+        this.wholeShapeRotaionDeg = 'rotate-0'
+        this.rotaiatxDeg = -Math.PI / 2
+      }, onReverseComplete: () => {
+        this.rotaiatxDeg = 0
+
+      }
+    }, '>');
+    this.gsapTimeLine.fromTo('#ourValuesText3', {
+      filter: 'blur(0)',
+      xPercent: 100,
+    }, {
+      filter: 'blur(5px)',
+      xPercent: -120,
+      duration: 2
+    }, '>0.7');
   }
 }

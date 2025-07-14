@@ -161,4 +161,8 @@ export class HomeComponent {
   showVideoContainerHandler() {
     this.showVideo = !this.showVideo;
   }
+
+  ngOnDestroy(): void {
+    window.location.reload();
+  }
 }

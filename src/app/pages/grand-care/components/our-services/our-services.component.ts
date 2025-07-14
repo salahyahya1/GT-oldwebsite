@@ -24,7 +24,7 @@ export class OurServicesComponent {
         id: 'grandCareTrigger2',
         trigger: '#grandCare2',
         start: 'top top',
-        end: '+=5000',
+        end: '+=6000',
         scrub: true,
         pin: true,
         pinType: 'transform',
@@ -48,12 +48,12 @@ export class OurServicesComponent {
       margin: '0 0 0 -90%',
       duration: 5,
       ease: 'power2.out',
-    });
+    }, '-=1');
 
     this.gsapTimeLine.to('#text3', {
       margin: '0 0 0 -90%',
       duration: 5,
       ease: 'power2.out',
-    });
+    }, '-=1');
   }
 }

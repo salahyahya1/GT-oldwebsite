@@ -124,7 +124,6 @@ export class OurStoryComponent {
       transform: 'scale(1)'
     });
 
-
   }
 
   // hoverEffictAnimation(charSelector: string = '', pSelector: string = '') {
