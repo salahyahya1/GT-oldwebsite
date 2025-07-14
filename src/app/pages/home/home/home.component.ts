@@ -124,15 +124,11 @@ export class HomeComponent {
   }
 
   sections = [
-    { id: 'section1', label: 'Section 1' },
-    // { id: 'section2', label: 'Section 2' },
-    { id: 'section3', label: 'Section 3' },
-    { id: 'section4', label: 'Section 4' },
-    { id: 'section5', label: 'Section 5' },
-    { id: 'section6', label: 'Section 6' },
-    { id: 'section7', label: 'Section 7' },
-    { id: 'section8', label: 'Section 8' },
-    { id: 'Footer', label: 'Footer' },
+    { id: 'section1', label: 'About Us' },
+    { id: 'section5', label: 'Numbers' },
+    { id: 'section6', label: 'Divisions' },
+    { id: 'section7', label: 'Products' },
+    { id: 'section8', label: 'Partners' },
   ];
 
   scrollToSection(sectionId: string) {
