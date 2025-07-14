@@ -31,7 +31,9 @@ export class AboutUsPageComponent {
     });
 
     requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
     });
 
   }
