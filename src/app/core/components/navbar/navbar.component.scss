@@ -44,6 +44,7 @@ nav {
 
             &:hover {
                 flex-grow: 3;
+                transition: all 0.5;
 
                 div {
                     display: block;
