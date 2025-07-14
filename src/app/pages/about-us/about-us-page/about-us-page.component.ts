@@ -21,6 +21,9 @@ import { GrandStoryComponent } from '../components/grand-story/grand-story.compo
   styleUrl: './about-us-page.component.scss'
 })
 export class AboutUsPageComponent {
+  constructor() {
+    // window.location.reload();
+  }
   ngAfterViewInit(): void {
     ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
@@ -33,7 +36,9 @@ export class AboutUsPageComponent {
     });
 
     requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
     });
   }
 

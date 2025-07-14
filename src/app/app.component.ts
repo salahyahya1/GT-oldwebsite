@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { Component, } from '@angular/core';
 import { MenubarComponent } from './core/components/menubar/menubar.component';
 import { NavbarComponent } from './core/components/navbar/navbar.component';
@@ -16,7 +16,15 @@ import { CommonModule } from '@angular/common';
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  constructor(private visibilityService: show_Hide_navANDmenuService) { }
+  constructor(private visibilityService: show_Hide_navANDmenuService, private router: Router) {
+    // this.router.events.subscribe(event => {
+    //   if (event instanceof NavigationEnd) {
+    //     // Kills any previous triggers
+    //     ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+    //     requestAnimationFrame(() => ScrollTrigger.refresh());
+    //   }
+    // });
+  }
   visibilityState: 'visible' | 'invisible' = 'visible';
   ngOnInit() {
     this.visibilityService.visibility$.subscribe(value => {

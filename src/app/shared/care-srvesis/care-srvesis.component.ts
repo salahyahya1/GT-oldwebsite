@@ -13,7 +13,8 @@ export class CareSrvesisComponent implements AfterViewInit {
   public CareSrves!: GSAPTimeline;
   rotaiatyDeg: number = 0
   rotaiatxDeg: number = 0
-  wholeShapeRotaionDeg: string = 'rotate-5'
+  // wholeShapeRotaionDeg: string = 'rotate-5'
+  wholeShapeRotaionDeg: string = ''
   ngAfterViewInit(): void {
     this.CareSrves = gsap.timeline({
       id: 'CareSrvesTL',
@@ -109,15 +110,20 @@ export class CareSrvesisComponent implements AfterViewInit {
     }, {
       xPercent: -300,
       duration: 2, onComplete: () => {
-        this.wholeShapeRotaionDeg = 'rotate-0'
-        this.rotaiatyDeg = -Math.PI / 2
-        this.wholeShapeRotaionDeg = '-rotate-5'
+        // this.wholeShapeRotaionDeg = 'rotate-0'
+        // this.rotaiatyDeg = -Math.PI / 2
+        // this.wholeShapeRotaionDeg = '-rotate-5'
       }, onReverseComplete: () => {
-        this.wholeShapeRotaionDeg = 'rotate-5'
-        this.rotaiatyDeg = 0
+        // this.wholeShapeRotaionDeg = 'rotate-5'
+        // this.rotaiatyDeg = 0
 
       }
     }, '>0.7');
+    this.CareSrves.to(this, {
+      rotaiatyDeg: -Math.PI / 2,
+      duration: 2,
+      ease: "none"
+    }, '<');
     gsap.set('#CareSrvesText2', { xPercent: 300 })
     this.CareSrves.fromTo('#CareSrvesText2', {
       xPercent: 300,
@@ -139,15 +145,21 @@ export class CareSrvesisComponent implements AfterViewInit {
     }, {
       xPercent: -120,
       duration: 2, onStart: () => {
-        this.wholeShapeRotaionDeg = 'rotate-0'
-        this.rotaiatxDeg = -Math.PI / 2
+        // this.wholeShapeRotaionDeg = 'rotate-0'
+        // this.rotaiatxDeg = -Math.PI / 2
         // this.wholeShapeRotaionDeg = '-rotate-5'
       }, onReverseComplete: () => {
         // this.wholeShapeRotaionDeg = 'rotate-5'
-        this.rotaiatxDeg = 0
+        // this.rotaiatxDeg = 0
 
       }
     }, '>');
+    this.CareSrves.to(this, {
+      // rotaiatyDeg: -Math.PI / 2,
+      rotaiatxDeg: -Math.PI / 2,
+      duration: 2,
+      ease: "none"
+    }, '<');
     this.CareSrves.fromTo('#CareSrvesText3', {
       xPercent: -120,
     }, {

@@ -13,9 +13,11 @@ gsap.registerPlugin(ScrollTrigger);
 })
 export class OurStoryComponent {
   gsapTimeLine!: GSAPTimeline;
-
+  split!: any
+  split2!: any
   ngAfterViewInit(): void {
     this.initAnimations();
+    // this.hoverEffictAnimation()
   }
 
   initAnimations() {
@@ -52,6 +54,13 @@ export class OurStoryComponent {
     this.animationFun('#char3', '#text3');
     this.animationFun('#char4', '#text4');
     this.animationFun('#char5', '#text5');
+
+    // this.hoverEffictAnimation('char1', 'text1');
+    // this.hoverEffictAnimation('char2', 'text2');
+    // this.hoverEffictAnimation('char3', 'text3');
+    // this.hoverEffictAnimation('char4', 'text4');
+    // this.hoverEffictAnimation('char5', 'text5');
+
 
   }
 
@@ -91,11 +100,12 @@ export class OurStoryComponent {
     this.gsapTimeLine.to(charSelector, {
       color: '#fca61f',
       transform: 'scale(2)',
-      duration: 2
+      duration: 2,
     });
 
-    const split = new SplitType(pSelector, { types: 'words' });
-    this.gsapTimeLine.from(split.words, {
+
+    this.split = new SplitType(pSelector, { types: 'words' });
+    this.gsapTimeLine.from(this.split.words, {
       opacity: 0,
       stagger: 0.06,
       duration: 1,
@@ -103,7 +113,7 @@ export class OurStoryComponent {
     }, "-=0.2");
 
 
-    this.gsapTimeLine.to(split.words, {
+    this.gsapTimeLine.to(this.split.words, {
       opacity: 0,
       duration: 0.1
     }
@@ -115,4 +125,53 @@ export class OurStoryComponent {
     });
 
   }
+
+  // hoverEffictAnimation(charSelector: string = '', pSelector: string = '') {
+  //   const char = document.getElementById(charSelector);
+  //   const text = document.getElementById(pSelector);
+  //   // this.split2 = new SplitType(pSelector, { types: 'words' });
+  //   if (!char || !text) {
+  //     console.warn('Element not found:', charSelector, pSelector);
+  //     return;
+  //   }
+  //   // let split: any;
+  //   char.addEventListener("mouseenter", () => {
+  //     gsap.to(char, {
+  //       scale: 1.5,
+  //       color: "#fca61f",
+  //       duration: 0.3,
+  //       ease: "power2.out"
+  //     });
+  //     // if (!this.split) {
+  //     //   split = new SplitType(text, { types: 'words' });
+  //     // }
+  //     // if (char.style.opacity != '0') {
+  //     this.split = new SplitType(pSelector, { types: 'words' });
+
+  //     gsap.to(this.split.words, {
+  //       opacity: 1,
+  //       y: 0,
+  //       duration: 0.3,
+  //       ease: "power2.out"
+  //     });
+  //     // }
+  //   });
+
+  //   char.addEventListener("mouseleave", () => {
+  //     gsap.to(char, {
+  //       scale: 1,
+  //       color: "#808080",
+  //       duration: 0.3,
+  //       ease: "power2.inOut"
+  //     });
+
+  //     gsap.to(this.split.words, {
+  //       opacity: 0,
+  //       y: 10,
+  //       duration: 0.3,
+  //       ease: "power2.inOut"
+  //     });
+  //   });
+  // }
+
 }

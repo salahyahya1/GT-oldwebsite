@@ -46,7 +46,7 @@ export class CubeComponent implements AfterViewInit, OnChanges {
     ngAfterViewInit(): void {
         this.init3DScene();
         this.animate();
-        this.setupScrollAnimation();
+        // this.setupScrollAnimation();
 
 
 
@@ -58,7 +58,8 @@ export class CubeComponent implements AfterViewInit, OnChanges {
         // Set up scene
         this.scene = new THREE.Scene();
         // this.scene.background = new THREE.Color(0x222222);
-        this.scene.background = new THREE.Color(0xffffff);
+        // this.scene.background = new THREE.Color(0xffffff);
+        this.scene.background = null;
 
         // Set up camera
         const width = this.container3D.nativeElement.clientWidth;
@@ -67,7 +68,7 @@ export class CubeComponent implements AfterViewInit, OnChanges {
         const near = 0.1;
         const far = 1000;
         this.camera = new THREE.PerspectiveCamera(fov, width / height, near, far);
-        this.camera.position.z = 2.5;
+        this.camera.position.z = 2.7;
 
         // Set up renderer
         this.renderer = new THREE.WebGLRenderer({ alpha: true });
@@ -170,7 +171,7 @@ export class CubeComponent implements AfterViewInit, OnChanges {
         });
     }
     ngOnChanges() {
-        console.log(this.rotaiaty);
+        // console.log(this.rotaiaty);
     }
     private animate = () => {
         requestAnimationFrame(this.animate);
@@ -192,6 +193,8 @@ export class CubeComponent implements AfterViewInit, OnChanges {
         // Only the front face should follow the mouse (horizontal and vertical axis)
         // this.cube.rotation.x = -mouseY * 0.5;
         // this.cube.rotation.y = mouseX * 0.5;
+        // this.cube.rotation.x = -mouseY * 0.2;
+        // this.cube.rotation.y = mouseX * 0.2;
 
         // this.cube.rotation.y = this.rotaiaty;
         this.cube.rotation.y += (this.rotaiaty - this.cube.rotation.y) * 0.1;
@@ -245,18 +248,18 @@ export class CubeComponent implements AfterViewInit, OnChanges {
         }
     }
 
-    private setupScrollAnimation(): void {
-        ScrollTrigger.create({
-            trigger: '#cube-section',     // سكشن المكعب
-            start: 'top center',
-            end: 'bottom center',
-            scrub: true,
-            onUpdate: (self) => {
-                const progress = self.progress; // من 0 إلى 1
-                this.cube.rotation.y = progress * Math.PI * 2; // لفة كاملة مع السكروول
-            }
-        });
-    }
+    // private setupScrollAnimation(): void {
+    //     ScrollTrigger.create({
+    //         trigger: '#cube-section',     // سكشن المكعب
+    //         start: 'top center',
+    //         end: 'bottom center',
+    //         scrub: true,
+    //         onUpdate: (self) => {
+    //             const progress = self.progress; // من 0 إلى 1
+    //             this.cube.rotation.y = progress * Math.PI * 2; // لفة كاملة مع السكروول
+    //         }
+    //     });
+    // }
 
 
 
