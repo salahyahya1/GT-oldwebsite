@@ -19,6 +19,9 @@ import { OurMissionComponent } from '../components/our-mission/our-mission.compo
   styleUrl: './about-us-page.component.scss'
 })
 export class AboutUsPageComponent {
+  constructor() {
+    // window.location.reload();
+  }
   ngAfterViewInit(): void {
     ScrollSmoother.create({
       wrapper: "#smooth-wrapper",

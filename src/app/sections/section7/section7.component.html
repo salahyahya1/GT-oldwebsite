@@ -25,18 +25,20 @@
     <ng-container>
         <div id="Product1Container" (click)="openDrawer(1)"
             class="h-[100vh]  grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-1 relative">
-            <div id="productContainer" class="col-start-2 row-start-3 pt-5">
+            <div id="productContainer" class="h-screen w-full col-start-2 row-start-3 pt-5">
 
-                <app-animated-sequence componentId="comp1" [imageUrl]="currentImageUrl1" [totalFrames]="56"
-                    [frameWidth]="875" [frameHeight]="540" [framesPerRow]="4" [spriteWidth]="3500"
-                    [spriteHeight]="7550">
-                </app-animated-sequence>
+                <div class="translate-y-[-25px] translate-x-[-30px]">
+                    <app-animated-sequence componentId="comp1" [imageUrl]="currentImageUrl1" [totalFrames]="56"
+                        [frameWidth]="875" [frameHeight]="540" [framesPerRow]="4" [spriteWidth]="3500"
+                        [spriteHeight]="7550">
+                    </app-animated-sequence>
 
-
+                </div>
             </div>
-            <div id="TextLogoContainer" class="col-start-9 row-start-2 col-span-3 row-span-4 pt-5 text-center">
-                <img id="productLogo" src="/website materials/product logos final/image.png" class="ms-18 h-35 w-60"
-                    alt="ss">
+            <div id="TextLogoContainer"
+                class="col-start-9 row-start-4 col-span-3 row-span-4 pt-5 text-center translate-x-[-124px]">
+                <img id="productLogo" src="/website materials/product logos final/image.png"
+                    class="ms-[22px] h-[100px] w-[350px]" alt="ss">
                 <p id="productText" class="col-start-9 row-start-4 col-span-3 row-span-5 text-xl pe-2 font-semibold">
                     <span class="text-1">Experience fantasy football like</span>
                     <span class="text-2">never before with Funtasy! Build</span>
@@ -51,16 +53,17 @@
         <div id="Product2Container" (click)="openDrawer(2)"
             class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
             <div id="productContainer2" class=" col-start-3 row-start-3">
-
+                <!-- <div class="translate-y-[90px] translate-x-[238px]"> -->
                 <app-animated-sequence componentId="comp2" [imageUrl]="currentImageUrl2" [totalFrames]="34"
-                    [frameWidth]="558.9" [frameHeight]="525.55" [framesPerRow]="5" [spriteWidth]="2794.5"
-                    [spriteHeight]="3680">
+                    [frameWidth]="642.735" [frameHeight]="604.3825" [framesPerRow]="5" [spriteWidth]="3213.675"
+                    [spriteHeight]="4232">
                 </app-animated-sequence>
 
+                <!-- </div> -->
 
             </div>
             <div id="TextLogoContainer2" class="col-start-9 row-start-0 col-span-3 row-span-4 text-center">
-                <img id="productLogo2" src="/website materials/product logos final/logo.svg" class="ms-14 h-45 w-70"
+                <img id="productLogo2" src="/website materials/product logos final/logo.svg" class="ms-7 h-35 w-60"
                     alt="ss">
                 <p id="productText2" class="col-start-9 row-start-4 col-span-3 row-span-5 text-2xl pe-2 font-semibold">
                     Reward performance in real time. Incentify tracks tasks, shifts, and productivity—motivating teams
@@ -70,18 +73,17 @@
         <div id="Product3Container" (click)="openDrawer(3)"
             class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
             <div id="productContainer3" class=" col-start-3 row-start-2">
-
+                <!-- <div class="translate-y-[75px] translate-x-[219px]"> -->
                 <app-animated-sequence componentId="comp3" [imageUrl]="currentImageUrl3" [totalFrames]="48"
                     [frameWidth]="575" [frameHeight]="575" [framesPerRow]="5" [spriteWidth]="2875"
                     [spriteHeight]="5750">
                 </app-animated-sequence>
-
+                <!-- </div> -->
 
             </div>
             <div id="TextLogoContainer3" class="col-start-8 row-start-0 col-span-3 row-span-4 text-center">
-                <img id="productLogo3"
-                    src="./website materials/product logos final/1749565112265-31ef4c1e-2364-4043-9f97-8313fdd602fa_1.jpg"
-                    class="ms-14 h-45 w-70" alt="ss">
+                <img id="productLogo3" src="./website materials/product logos final/i library .jpg" class="ms-7 w-[43%]"
+                    alt="ss">
                 <p id="productText3" class="col-start-9 row-start-4 col-span-3 row-span-5 text-2xl pe-2 font-semibold">
                     iLibrary gives you access to 70,000+ eBooks with smart features like AI explanations, bookmarks, and
                     translations. Discover new reads, get personal recommendations, and enjoy reading your way.</p>
@@ -91,10 +93,12 @@
         <div id="Product4Container" (click)="openDrawer(4)"
             class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
             <div class="productContainer4 col-start-3 row-start-1">
+                <!-- <div class="translate-y-[8px] translate-x-[261px]"> -->
                 <app-animated-sequence componentId="comp4" [imageUrl]="currentImageUrl4" [totalFrames]="33"
                     [frameWidth]="600" [frameHeight]="600" [framesPerRow]="5" [spriteWidth]="3000"
                     [spriteHeight]="4200">
                 </app-animated-sequence>
+                <!-- </div> -->
             </div>
             <div id="TextLogoContainer4" class="col-start-8 row-start-0 col-span-3 row-span-4 text-center">
                 <img id="productLogo4" src="/website materials/product logos final/brainiacsCroped.png"
@@ -111,18 +115,18 @@
             class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
             <div class="productContainer5 col-start-3 row-start-4">
 
-
+                <!-- <div class="translate-y-[160px] translate-x-[35px]"> -->
                 <app-animated-sequence class="mt-18" componentId="comp5" [imageUrl]="currentImageUrl5"
                     [totalFrames]="56" [frameWidth]="637.34375" [frameHeight]="358.9275" [framesPerRow]="4"
                     [spriteWidth]="2549.375" [spriteHeight]="5025">
                 </app-animated-sequence>
-
+                <!-- </div> -->
 
 
             </div>
             <div id="TextLogoContainer5" class="col-start-8 row-start-0 col-span-3 row-span-5 text-center">
                 <img id="productLogo5" src="/website materials/product logos final/Sari3Croped.png"
-                    class="ms-14 h-35 w-60" alt="ss">
+                    class="ms-[-7px] h-35 w-60" alt="ss">
                 <p id="productText5" class="col-start-9 row-start-4 col-span-3 row-span-5 text-2xl pe-2 font-semibold">
                     Looking for unbeatable deals on digital vouchers? Sari3 lets you earn coins, unlock exclusive
                     discounts, and redeem from 1,270+ products—gaming, streaming, shopping, and more
@@ -134,15 +138,16 @@
         <div id="Product6Container"
             class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
             <div class="productContainer6 col-start-6 row-start-4 ">
-
+                <!-- <div class="translate-y-[5px] translate-x-[278px]"> -->
                 <app-animated-sequence class="" componentId="comp6" [imageUrl]="currentImageUrl6" [totalFrames]="72"
                     [frameWidth]="900" [frameHeight]="506" [framesPerRow]="4" [spriteWidth]="3600"
                     [spriteHeight]="9108">
                 </app-animated-sequence>
+                <!-- </div> -->
             </div>
             <div id="TextLogoContainer6" class="col-start-3 row-start-3 col-span-3 row-span-5 text-center">
-                <img id="productLogo6" src="/website materials/product logos final/playit.png"
-                    class="ms-22 h-35 w-50 mb-5" alt="ss">
+                <img id="productLogo6" src="/website materials/product logos final/playit.png" class="ms-7 h-35 w-40"
+                    alt="ss">
                 <p id="productText6" class="col-start-9 row-start-4 col-span-3 row-span-5 text-2xl pe-2 font-semibold">
                     Looking to level up your gaming? PlayIT is the ultimate platform to play, compete for rewards, and
                     connect with a vibrant community—all in one place!
@@ -156,19 +161,19 @@
         <div id="Product7Container"
             class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
             <div class="productContainer7 col-start-2 row-start-4 ">
-
+                <!-- <div class="translate-y-[128px] translate-x-[-3px]"> -->
                 <app-animated-sequence class="" componentId="comp7" [imageUrl]="currentImageUrl7" [totalFrames]="104"
                     [frameWidth]="900" [frameHeight]="507" [framesPerRow]="4" [spriteWidth]="3600"
                     [spriteHeight]="13156">
                 </app-animated-sequence>
-
+                <!-- </div> -->
 
 
 
             </div>
             <div id="TextLogoContainer7" class="col-start-8 row-start-3 col-span-3 row-span-5 text-center">
                 <img id="productLogo7" src="/website materials/product logos final/itammen.png"
-                    class="ms-22 h-35 w-50 mb-5" alt="ss">
+                    class="ms-7 h-35 w-60 mb-5" alt="ss">
                 <p id="productText7" class="col-start-9 row-start-4 col-span-3 row-span-5 text-2xl pe-2 font-semibold">
                     Stay informed and connected with Itammen! Access health news, AI Diagnosis, and expert insights for
                     smarter, personalized healthcare.
@@ -490,12 +495,17 @@
         <div *ngIf="currentDrawer === 4" #drawer4 id="drawer4"
             class="fixed bg-yellow-700 tralanste-x-[100%] top-[-1] z-[2] h-[100vh] w-full flex justify-center items-center ">
 
-            <div id="drawer4-leftside" class=" w-[30%] h-[100vh] bg-red-700 ">
-                <button (click)="closeDrawer(1)" class="fixed top-4 left-4 text-white z-55">X</button>
-                <div class="leftside-drawer4 absolute inset-0 z-0" #leftSideDrawer>
+            <div id="drawer4-leftside" class=" w-[30%] h-[100vh] bg-white ">
+                <button (click)="closeDrawer(1)"
+                    class="fixed top-4 left-10 text-black z-55 px-4 py-3 rounded-2xl bg-white">close</button>
+                <div class="leftside-drawer4 absolute inset-0 z-0">
+                    <div class="tralanste-x-[-602px]">
+                        <img src="./products/FUNTASY/mockups/MOCKUP (2).jpg" #leftSideDrawer1 alt="" srcset="">
+                    </div>
+
                 </div>
             </div>
-            <div class="h-full relative w-[70%] h-[100vh] bg-blue-700 overflow-y-auto scroll">
+            <div class="h-full relative w-[70%] h-[100vh]  overflow-y-auto scroll">
                 <div class="drawer4-section1 relative overflow-hidden">
                     <img src="./products/brainiacs/PNG/cover.jpg" class="w-full block">
                     <div class="absolute inset-0 flex flex-col items-center justify-center z-10">
