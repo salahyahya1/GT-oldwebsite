@@ -22,7 +22,10 @@ import { GrandStoryComponent } from '../components/grand-story/grand-story.compo
 })
 export class AboutUsPageComponent {
   constructor() {
-    // window.location.reload();
+    let x = setTimeout(() => {
+      window.location.reload();
+    }, 1000);
+    clearTimeout(x)
   }
   ngAfterViewInit(): void {
     ScrollSmoother.create({
