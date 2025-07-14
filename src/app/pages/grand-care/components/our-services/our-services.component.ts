@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { VideoBackgroundComponent } from '../../../../shared/video-background/video-background.component';
-import SplitType from 'split-type';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
@@ -14,7 +13,6 @@ gsap.registerPlugin(ScrollTrigger);
 export class OurServicesComponent {
   gsapTimeLine!: GSAPTimeline;
 
-
   ngAfterViewInit(): void {
     this.initAnimations();
   }
@@ -26,7 +24,7 @@ export class OurServicesComponent {
         id: 'grandCareTrigger2',
         trigger: '#grandCare2',
         start: 'top top',
-        end: '+=4000',
+        end: '+=5000',
         scrub: true,
         pin: true,
         pinType: 'transform',
@@ -36,7 +34,7 @@ export class OurServicesComponent {
     this.gsapTimeLine.from('h1', {
       yPercent: 500,
       filter: 'blur(5px)',
-      duration: 5,
+      duration: 2,
       ease: 'power2.out',
     });
 

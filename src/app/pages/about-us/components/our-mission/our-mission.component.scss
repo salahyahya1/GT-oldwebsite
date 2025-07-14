@@ -1,0 +1,96 @@
+@use 'variables' as *;
+
+.video-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+video {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    z-index: -1;
+    object-fit: cover;
+    // object-position: -50% 60%;
+}
+
+.content {
+    position: absolute;
+    z-index: 999;
+    top: 0;
+    left: 0;
+
+    .video-container {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    video {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+    }
+}
+
+button {
+    color: white;
+
+    span {
+        color: $main-yellow;
+    }
+}
+
+.firstText {
+    color: white;
+    font-size: 25px;
+}
+
+.second-content {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    opacity: 1;
+
+    div {
+        width: 60%;
+
+        h1 {
+            width: 100%;
+            font-size: 80px;
+            font-weight: 700;
+            text-align: center;
+
+            span {
+                color: $main-yellow;
+            }
+        }
+
+        p {
+            font-size: 24px;
+            text-align: center;
+        }
+    }
+}
+
+.sprite-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    transform: scale(1.005);
+    height: 100vh;
+    background-image: url('/about-us/2-01.png');
+    background-repeat: no-repeat;
+    background-size: 400% 2000%; // 4 أعمدة، 20 صف
+    background-position: 0% 0%;
+    z-index: -1;
+    image-rendering: pixelated;
+}
