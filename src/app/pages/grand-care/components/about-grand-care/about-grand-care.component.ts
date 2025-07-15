@@ -26,10 +26,10 @@ export class AboutGrandCareComponent {
       scrollTrigger: {
         id: 'grandCareTrigger',
         trigger: '#grandCare',
-        start: 'top top',
-        end: '+=1500',
-        scrub: true,
-        pin: true,
+        start: '-1% top',
+        end: '+=100',
+        // scrub: true,
+        // pin: true,
         pinType: 'transform',
       },
     });
@@ -37,7 +37,7 @@ export class AboutGrandCareComponent {
     this.gsapTimeLine.fromTo(
       '#image',
       { y: -50, opacity: 0 },
-      { y: 0, opacity: 1, duration: 3, ease: 'power2.out' }
+      { y: 0, opacity: 1, duration: 2, ease: 'power2.out' }
     );
 
     const split = new SplitType('#text', { types: 'words' });
@@ -45,7 +45,7 @@ export class AboutGrandCareComponent {
     this.gsapTimeLine.from(split.words, {
       opacity: 0,
       stagger: 0.05,
-      duration: 5,
+      duration: 4,
       ease: 'power2.out',
     }, "-=0.5");
   }

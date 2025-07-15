@@ -4,9 +4,11 @@ import { MenubarComponent } from './core/components/menubar/menubar.component';
 import { NavbarComponent } from './core/components/navbar/navbar.component';
 import { show_Hide_navANDmenuService } from './shared/services/show-hide-navAndmenu'
 import { CommonModule } from '@angular/common';
+import { FooterComponent } from '../app/sections/footer/footer.component';
 @Component({
   selector: 'app-root',
   imports: [
+    FooterComponent,
     RouterModule,
     MenubarComponent,
     NavbarComponent,
