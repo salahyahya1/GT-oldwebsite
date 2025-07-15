@@ -48,7 +48,7 @@ export class CubeComponent implements AfterViewInit, OnChanges, OnDestroy {
         this.startAnimation();
     }
 
-    ngOnChanges(): void {}
+    ngOnChanges(): void { }
     ngOnDestroy(): void { this.cleanup(); }
 
     private init3DScene(): void {
@@ -60,7 +60,7 @@ export class CubeComponent implements AfterViewInit, OnChanges, OnDestroy {
         const height = container.clientHeight;
         this.camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 1000);
         this.camera.position.z = 3.5; // Adjust camera for proper cube visibility
-        this.renderer = new THREE.WebGLRenderer({ 
+        this.renderer = new THREE.WebGLRenderer({
             alpha: true,
             antialias: true,
             powerPreference: 'high-performance'
@@ -73,7 +73,7 @@ export class CubeComponent implements AfterViewInit, OnChanges, OnDestroy {
         this.renderer.shadowMap.enabled = true;
         this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         container.appendChild(this.renderer.domElement);
-        const materials = this.preloadTextures();
+        const materials: THREE.MeshStandardMaterial[] = this.preloadTextures();
         //this.setupLighting();
         this.createCube(materials);
         this.isInitialized = true;
@@ -104,19 +104,19 @@ export class CubeComponent implements AfterViewInit, OnChanges, OnDestroy {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 ctx.fillStyle = '#ffffff';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
-                
+
                 // Calculate scale to cover entire canvas (like CSS background-size: cover)
                 const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
                 const scaledWidth = img.width * scale;
                 const scaledHeight = img.height * scale;
-                
+
                 // Center the image on canvas
                 const x = (canvas.width - scaledWidth) / 2;
                 const y = (canvas.height - scaledHeight) / 2;
-                
+
                 // Draw image to cover entire canvas
                 ctx.drawImage(img, x, y, scaledWidth, scaledHeight);
-                
+
                 // Update texture
                 texture.needsUpdate = true;
             };
@@ -159,7 +159,7 @@ export class CubeComponent implements AfterViewInit, OnChanges, OnDestroy {
         this.scene.add(fillLight);
     }
 
-    private createCube(materials: THREE.MeshBasicMaterial[]): void {
+    private createCube(materials: THREE.MeshStandardMaterial[]): void {
         const geometry = new THREE.BoxGeometry(2.2, 2.2, 2.2); // Balanced cube size
         this.cube = new THREE.Mesh(geometry, materials);
         this.cube.castShadow = true;
