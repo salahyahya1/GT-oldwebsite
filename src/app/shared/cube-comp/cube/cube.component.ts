@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, Input, AfterViewInit, ViewChild, OnChanges, OnDestroy } from '@angular/core';
 import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
 
 @Component({
     selector: 'app-cube',
@@ -13,6 +14,7 @@ export class CubeComponent implements AfterViewInit, OnChanges, OnDestroy {
     @Input() objToRender: string = 'eye';
     @Input() rotaiaty!: number;
     @Input() rotaiatx!: number;
+    @Input() rotaiatz!: number;
     @Input() wholeShapeRotaion: string = 'rotate-5';
 
     private scene!: THREE.Scene;
@@ -41,6 +43,7 @@ export class CubeComponent implements AfterViewInit, OnChanges, OnDestroy {
     private backgroundTextures: THREE.Texture[] = [];
     private mouseMoveHandler = this.handleMouseMove.bind(this);
     private resizeHandler = this.handleResize.bind(this);
+    private controls!: OrbitControls;
 
     ngAfterViewInit(): void {
         this.init3DScene();
@@ -80,16 +83,24 @@ export class CubeComponent implements AfterViewInit, OnChanges, OnDestroy {
         this.createCube(materials);
 
         this.isInitialized = true;
+
+
+        // this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+        // this.controls.enableDamping = true; // حركة ناعمة
+        // this.controls.dampingFactor = 0.05;
+        // this.controls.enableZoom = false;   // يمنع التكبير لو مش عايزه
+        // this.controls.enablePan = false;    // يمنع السحب الجانبي
+
     }
 
     private preloadTextures(): THREE.MeshBasicMaterial[] {
         const imagePaths = [
-            './website materials/pranch/Grand Care/Care 1.jpg',
-            './website materials/pranch/Grand Care/Care 2.jpg',
-            './website materials/pranch/Grand Care/Care 3.jpg',
-            './website materials/pranch/Grand Care/Care 4.jpg',
+            './website materials/pranch/Grand Care/Care 2.jpg', ///اللي علي يمين اللي فالوش
             './website materials/pranch/Grand Care/Care 5.jpg',
+            './website materials/pranch/Grand Care/Care 4.jpg', //اللي فوق 
             './website materials/pranch/Grand Care/Care 6.jpg',
+            './website materials/pranch/Grand Care/Care 1.jpg', //اللي فالوش 
+            './website materials/pranch/Grand Care/Care 3.jpg',///اللي علي يمين اللي فالوش يمينها
         ];
 
         const materials: THREE.MeshBasicMaterial[] = [];
@@ -187,12 +198,15 @@ export class CubeComponent implements AfterViewInit, OnChanges, OnDestroy {
     private update(): void {
         this.cube.rotation.y += (this.rotaiaty - this.cube.rotation.y) * this.LERP_FACTOR;
         this.cube.rotation.x += (this.rotaiatx - this.cube.rotation.x) * this.LERP_FACTOR;
+        this.cube.rotation.z += (this.rotaiatz - this.cube.rotation.z) * this.LERP_FACTOR;
 
         const now = performance.now();
         if (this.hasMouseMoved && now - this.lastRaycastTime > this.RAYCAST_THROTTLE) {
             this.checkHover();
             this.lastRaycastTime = now;
         }
+        // this.controls.update();
+
     }
 
     private checkHover(): void {

@@ -37,6 +37,7 @@ export class CareSrvesisComponent implements AfterViewInit {
   public CareSrves!: GSAPTimeline;
   rotaiatyDeg: number = 0
   rotaiatxDeg: number = 0
+  rotaiatzDeg: number = 0
   // wholeShapeRotaionDeg: string = 'rotate-5'
   wholeShapeRotaionDeg: string = ''
   ngAfterViewInit(): void {
@@ -181,8 +182,12 @@ export class CareSrvesisComponent implements AfterViewInit {
 
       }
     }, '>');
-    this.CareSrves.to(this, {
-      rotaiatxDeg: -Math.PI / 2,
+    this.CareSrves.fromTo(this, {
+      // rotaiatxDeg: Math.PI / 2,
+      rotaiatyDeg: -Math.PI / 2,
+    }, {
+      // rotaiatxDeg: Math.PI / 2,
+      rotaiatyDeg: -Math.PI,
       duration: 2,
       ease: "none"
     }, '<');
@@ -201,11 +206,12 @@ export class CareSrvesisComponent implements AfterViewInit {
       xPercent: -120,
       duration: 2
     }, '>');
-    // this.CareSrves.to(this, {
-    //   rotaiatxDeg: -Math.PI / 2,
-    //   duration: 2,
-    //   ease: "none"
-    // }, '<');
+    this.CareSrves.to(this, {
+      // rotaiatxDeg: -Math.PI / 2,
+      rotaiatxDeg: Math.PI / 2,
+      duration: 2,
+      ease: "none"
+    }, '<');
     this.CareSrves.fromTo('#CareSrvesText4', {
       xPercent: -120,
     }, {
@@ -221,8 +227,17 @@ export class CareSrvesisComponent implements AfterViewInit {
       xPercent: -120,
       duration: 2
     }, '>');
-    // this.CareSrves.to(this, {
-    //   rotaiatxDeg: -Math.PI / 2,
+    this.CareSrves.to(this, {
+      rotaiatzDeg: -Math.PI / 2,
+      duration: 2,
+      ease: "none"
+    }, '<');
+    // this.CareSrves.fromTo(this, {
+    //   rotaiatxDeg: Math.PI / 2,
+    //   // rotaiatyDeg: -Math.PI,
+    // }, {
+    //   rotaiatxDeg: -Math.PI,
+    //   // rotaiatyDeg: -Math.PI / 2,
     //   duration: 2,
     //   ease: "none"
     // }, '<');
@@ -244,11 +259,15 @@ export class CareSrvesisComponent implements AfterViewInit {
       xPercent: -120,
       duration: 2
     }, '>');
-    // this.CareSrves.to(this, {
-    //   rotaiatxDeg: -Math.PI / 2,
-    //   duration: 2,
-    //   ease: "none"
-    // }, '<');
+    this.CareSrves.fromTo(this, {
+      // rotaiatxDeg: Math.PI / 2,
+      rotaiatzDeg: -Math.PI / 2,
+    }, {
+      // rotaiatxDeg: Math.PI / 2,
+      rotaiatzDeg: -Math.PI,
+      duration: 2,
+      ease: "none"
+    }, '<');
     this.CareSrves.fromTo('#CareSrvesText6', {
       xPercent: -120,
     }, {
