@@ -2,14 +2,38 @@ import { AfterViewInit, Component } from '@angular/core';
 import { CubeComponent } from '../cube-comp/cube/cube.component'
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
+import { CubeDynamicComponent } from '../../cubedynamic/cubedynamic.component';
+
 gsap.registerPlugin(ScrollTrigger);
 @Component({
   selector: 'app-care-srvesis',
-  imports: [CubeComponent],
+  imports: [CubeComponent, CubeDynamicComponent],
   templateUrl: './care-srvesis.component.html',
   styleUrl: './care-srvesis.component.scss'
 })
 export class CareSrvesisComponent implements AfterViewInit {
+
+  /////
+
+  // images = [
+  //   './website materials/pranch/Grand Care/Care 1.jpg',
+  //   './website materials/pranch/Grand Care/Care 2.jpg',
+  //   './website materials/pranch/Grand Care/Care 3.jpg',
+  //   './website materials/pranch/Grand Care/Care 4.jpg',
+  //   './website materials/pranch/Grand Care/Care 5.jpg',
+  //   './website materials/pranch/Grand Care/Care 6.jpg',
+  //   './website materials/pranch/Grand VAS/VAS 1.jpg',
+  //   './website materials/pranch/Grand VAS/VAS 2.jpg',
+  //   './website materials/pranch/Grand VAS/VAS 3.jpg',
+  //   './website materials/pranch/Grand VAS/VAS 4.jpg',
+  //   './website materials/pranch/Grand VAS/VAS 5.jpg',
+  //   './website materials/pranch/Grand VAS/VAS 6.jpg',
+
+  // ];
+
+  // progressValue = 0; // من 0 إلى 1، حدثها باستخدام gsap
+
+  /////
   public CareSrves!: GSAPTimeline;
   rotaiatyDeg: number = 0
   rotaiatxDeg: number = 0
@@ -22,13 +46,16 @@ export class CareSrvesisComponent implements AfterViewInit {
         id: 'CareSrvesTrigger',
         trigger: '#CareSrves',
         start: 'top top',
-        end: '+=3500 bottom',
+        end: '+=7000 bottom',
         // end: () => `+=${this.CareSrves.duration() * 1000}`,
         scrub: true,
         pin: true,
         // markers: true,
         pinType: 'transform',
         scroller: "#smooth-wrapper",
+        // onUpdate: (self) => {
+        //   this.progressValue = self.progress;
+        // }
       }
     });
 
@@ -155,7 +182,6 @@ export class CareSrvesisComponent implements AfterViewInit {
       }
     }, '>');
     this.CareSrves.to(this, {
-      // rotaiatyDeg: -Math.PI / 2,
       rotaiatxDeg: -Math.PI / 2,
       duration: 2,
       ease: "none"
@@ -163,33 +189,71 @@ export class CareSrvesisComponent implements AfterViewInit {
     this.CareSrves.fromTo('#CareSrvesText3', {
       xPercent: -120,
     }, {
-      xPercent: -120,
+      xPercent: -300,
       duration: 2
     }, '>0.7');
 
-    // this.CareSrves.fromTo('#CareSrvesText1', {
-    //   yPercent: -128,
-    //   opacity: 1
-    // }, {
-    //   yPercent: -350,
-    //   // opacity: 0.2,
 
-    // }, '>+0.8');
+    gsap.set('#CareSrvesText4', { xPercent: 300 })
+    this.CareSrves.fromTo('#CareSrvesText4', {
+      xPercent: 300,
+    }, {
+      xPercent: -120,
+      duration: 2
+    }, '>');
+    // this.CareSrves.to(this, {
+    //   rotaiatxDeg: -Math.PI / 2,
+    //   duration: 2,
+    //   ease: "none"
+    // }, '<');
+    this.CareSrves.fromTo('#CareSrvesText4', {
+      xPercent: -120,
+    }, {
+      xPercent: -300,
+      duration: 2
+    }, '>0.7');
 
-    // const slides = gsap.utils.toArray(".slide");
 
-    // const horizontalScroll = gsap.to(slides, {
-    //   xPercent: -100 * (slides.length - 1),
-    //   ease: "none",
-    //   scrollTrigger: {
-    //     trigger: "#horizontalSection",
-    //     pin: true,
-    //     start: "200% 200%",
-    //     end: `+=${slides.length * 1000}px`,
-    //     scrub: true,
-    //     anticipatePin: 1,
-    //     markers: true
-    //   }
-    // })
+    gsap.set('#CareSrvesText5', { xPercent: 300 })
+    this.CareSrves.fromTo('#CareSrvesText5', {
+      xPercent: 300,
+    }, {
+      xPercent: -120,
+      duration: 2
+    }, '>');
+    // this.CareSrves.to(this, {
+    //   rotaiatxDeg: -Math.PI / 2,
+    //   duration: 2,
+    //   ease: "none"
+    // }, '<');
+    this.CareSrves.fromTo('#CareSrvesText5', {
+      xPercent: -120,
+    }, {
+      xPercent: -300,
+      duration: 2
+    }, '>0.7');
+
+
+
+
+
+    gsap.set('#CareSrvesText6', { xPercent: 300 })
+    this.CareSrves.fromTo('#CareSrvesText6', {
+      xPercent: 300,
+    }, {
+      xPercent: -120,
+      duration: 2
+    }, '>');
+    // this.CareSrves.to(this, {
+    //   rotaiatxDeg: -Math.PI / 2,
+    //   duration: 2,
+    //   ease: "none"
+    // }, '<');
+    this.CareSrves.fromTo('#CareSrvesText6', {
+      xPercent: -120,
+    }, {
+      xPercent: -120,
+      duration: 2
+    }, '>0.7');
   }
 }
