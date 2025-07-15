@@ -11,7 +11,7 @@ section {
 
     h1 {
         width: fit-content;
-        margin: 0 0 10rem 25rem;
+        margin: 0 0 6rem 25rem;
         font-size: 50px;
         font-weight: 700;
         position: relative;
@@ -22,13 +22,13 @@ section {
         }
 
         @media screen and (max-width: 1199px) {
-            margin: 0 0 10rem 15rem;
+            margin: 0 0 5rem 15rem;
             font-size: 40px;
         }
 
         @media screen and (max-width: 768px) {
-            margin: 0 0 10rem 5rem;
-            font-size: 40px;
+            margin: 0 0 3rem 5rem;
+            font-size: 30px;
         }
     }
 

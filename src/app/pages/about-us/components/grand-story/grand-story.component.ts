@@ -18,6 +18,12 @@ export class GrandStoryComponent {
 
   ngAfterViewInit() {
     this.initCombinedAnimation();
+
+    gsap.to(window, {
+      scrollTo: { y: 1950 },
+      duration: 5,    
+      ease: 'power2.out'
+    });
   }
 
   initCombinedAnimation() {
@@ -68,7 +74,6 @@ export class GrandStoryComponent {
     });
 
     this.secondSectionAnimation();
-
   }
 
   firstSectionAnimation() {
@@ -96,37 +101,37 @@ export class GrandStoryComponent {
     this.timeline.to('.firstSection', {
       yPercent: -100,
       ease: 'power2.out',
-    })
+    });
   }
 
   viewChars(duration: number = 1) {
     this.timeline.to('.char1', {
       opacity: 1,
-      duration: duration,
+      duration,
       ease: 'power2.out',
     });
 
     this.timeline.to('.char2', {
       opacity: 1,
-      duration: duration,
+      duration,
       ease: 'power2.out',
     });
 
     this.timeline.to('.char3', {
       opacity: 1,
-      duration: duration,
+      duration,
       ease: 'power2.out',
     });
 
     this.timeline.to('.char4', {
       opacity: 1,
-      duration: duration,
+      duration,
       ease: 'power2.out',
     });
 
     this.timeline.to('.char5', {
       opacity: 1,
-      duration: duration,
+      duration,
       ease: 'power2.out',
     });
   }
@@ -146,22 +151,18 @@ export class GrandStoryComponent {
       ease: 'power2.out',
     }, "-=0.2");
 
-
     this.timeline.to(split.words, {
       opacity: 0,
       duration: 0.1
-    }
-    );
+    });
 
     this.timeline.to(charSelector, {
       color: '#808080',
       transform: 'scale(1)'
     });
-
   }
 
   secondSectionAnimation() {
-
     this.timeline.to('.secondSection', {
       transform: 'translateY(-0%)',
       duration: 1,

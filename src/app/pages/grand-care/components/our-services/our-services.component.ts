@@ -21,7 +21,7 @@ export class OurServicesComponent {
     if (window.innerWidth > 1199) {
       this.start = 400;
       this.mide = 150;
-      this.end = 0;
+      this.end = -50;
     } else if (window.innerWidth <= 1199 && window.innerWidth > 991) {
       this.start = 400;
       this.mide = 100;
@@ -41,7 +41,7 @@ export class OurServicesComponent {
     if (window.innerWidth > 1199) {
       this.start = 400;
       this.mide = 150;
-      this.end = 0;
+      this.end = -50;
     } else if (window.innerWidth <= 1199 && window.innerWidth > 991) {
       this.start = 400;
       this.mide = 100;
