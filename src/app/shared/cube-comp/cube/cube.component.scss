@@ -1,9 +1,23 @@
-// .projects-container {
-//     width: 100vw;
-//     height: 100vh;
-//     display: block;
-//     position: relative;
-//     z-index: 10;
-// }
-
-// /*# sourceMappingURL=projects.component.css.map */
+.cube-canvas {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 400px;
+  max-height: 400px;
+  min-width: 200px;
+  min-height: 200px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  overflow: visible;
+}
+.cube-canvas canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+}

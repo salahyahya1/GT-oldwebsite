@@ -240,10 +240,10 @@ export class Section7Component {
   private createProductTriggers(animated1: any, animated2: any, animated3: any, animated4: any, animated5: any, animated6: any, animated7: any) {
     const productConfigs = [
       {
-        id: 'product1Trigger',
-        trigger: "#Product1Container",
-        start: "250% top",
-        end: "360% 10%",
+      id: 'product1Trigger',
+      trigger: "#Product1Container",
+      start: "250% top",
+      end: "360% 10%",
         animated: animated1,
         textId: "#productText",
         logoId: "#productLogo",
@@ -319,24 +319,24 @@ export class Section7Component {
         const trigger = ScrollTrigger.getById(config.id);
         if (logoDone && forwardDone && trigger?.isActive) {
           gsap.fromTo(config.textId, {
-            yPercent: 30,
-            autoAlpha: 0
-          }, {
-            yPercent: 20,
-            autoAlpha: 1,
+          yPercent: 30,
+          autoAlpha: 0
+        }, {
+          yPercent: 20,
+          autoAlpha: 1,
             duration: 0.4 // Reduced from 0.5
-          });
-        }
-      };
+        });
+      }
+    };
 
-      ScrollTrigger.create({
+    ScrollTrigger.create({
         id: config.id,
         trigger: config.trigger,
         start: config.start,
         end: config.end,
-        scrub: false,
-        scroller: "#smooth-wrapper",
-        onEnter: () => {
+      scrub: false,
+      scroller: "#smooth-wrapper",
+      onEnter: () => {
           if (config.show === 1) {
             this.show = 1;
             // this.enableClickEvent();
@@ -364,42 +364,42 @@ export class Section7Component {
           });
 
           gsap.fromTo(config.logoId, {
-            yPercent: 0,
-            filter: 'blur(5px)',
-            autoAlpha: 0
-          }, {
-            autoAlpha: 1,
-            filter: 'blur(0px)',
-            yPercent: 30,
+          yPercent: 0,
+          filter: 'blur(5px)',
+          autoAlpha: 0
+        }, {
+          autoAlpha: 1,
+          filter: 'blur(0px)',
+          yPercent: 30,
             duration: 0.4, // Reduced from 0.5
             delay: 0.4, // Reduced from 0.5
-            ease: 'none',
-            onComplete: () => {
+          ease: 'none',
+          onComplete: () => {
               logoDone = true;
               ShowText();
-            }
-          });
-        },
-        onLeave: () => {
+          }
+        });
+      },
+      onLeave: () => {
           config.animated.hideproduct();
           gsap.set([config.textId, config.logoId], {
-            autoAlpha: 0,
-            yPercent: 0,
-          });
-        },
-        onLeaveBack: () => {
+          autoAlpha: 0,
+          yPercent: 0,
+        });
+      },
+      onLeaveBack: () => {
           config.animated.hideproduct();
           gsap.set([config.textId, config.logoId], {
-            autoAlpha: 0,
-            yPercent: 0,
-          });
-        },
-        onEnterBack: () => {
+          autoAlpha: 0,
+          yPercent: 0,
+        });
+      },
+      onEnterBack: () => {
           config.animated.playForwardAnimation();
           config.animated.showproduct();
           gsap.set([config.textId, config.logoId], {
-            autoAlpha: 1,
-            filter: 'blur(0px)',
+          autoAlpha: 1,
+          filter: 'blur(0px)',
           });
 
           gsap.set(config.trigger, { zIndex: 2 });
@@ -449,9 +449,9 @@ export class Section7Component {
 
             }
 
-          });
-        }
-      });
+        });
+      }
+    });
 
       // this.show = 0;
       this.selectedProductId = productId;
@@ -489,9 +489,9 @@ export class Section7Component {
 
             }
 
-          });
-        }
-      });
+        });
+      }
+    });
 
       // this.show = 0;
       this.selectedProductId = productId;
