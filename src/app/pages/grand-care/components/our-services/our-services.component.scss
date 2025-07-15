@@ -10,8 +10,8 @@ section {
     }
 
     h1 {
-        width: 100%;
-        text-align: center;
+        width: fit-content;
+        margin: 0 0 10rem 25rem;
         font-size: 50px;
         font-weight: 700;
         position: relative;
@@ -27,7 +27,7 @@ section {
 
         div {
             position: absolute;
-            width: 40%;
+            width: 600px;
             display: block;
 
             h2 {
