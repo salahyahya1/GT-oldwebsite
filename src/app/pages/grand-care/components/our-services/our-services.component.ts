@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { VideoBackgroundComponent } from '../../../../shared/video-background/video-background.component';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
@@ -13,6 +13,49 @@ gsap.registerPlugin(ScrollTrigger);
 })
 export class OurServicesComponent {
   gsapTimeLine!: GSAPTimeline;
+  start: number = 400;
+  mide: number = 150;
+  end: number = -100;
+  @HostListener('window:resize', ['$event'])
+  onResize(event: Event) {
+    if (window.innerWidth > 1199) {
+      this.start = 400;
+      this.mide = 150;
+      this.end = 0;
+    } else if (window.innerWidth <= 1199 && window.innerWidth > 991) {
+      this.start = 400;
+      this.mide = 100;
+      this.end = -50;
+    } else if (window.innerWidth <= 991 && window.innerWidth > 768) {
+      this.start = 400;
+      this.mide = 110;
+      this.end = -50;
+    } else if (window.innerWidth <= 768) {
+      this.start = 500;
+      this.mide = 90;
+      this.end = -100;
+    }
+  }
+
+  constructor() {
+    if (window.innerWidth > 1199) {
+      this.start = 400;
+      this.mide = 150;
+      this.end = 0;
+    } else if (window.innerWidth <= 1199 && window.innerWidth > 991) {
+      this.start = 400;
+      this.mide = 100;
+      this.end = -50;
+    } else if (window.innerWidth <= 991 && window.innerWidth > 768) {
+      this.start = 400;
+      this.mide = 110;
+      this.end = -50;
+    } else if (window.innerWidth <= 768) {
+      this.start = 500;
+      this.mide = 90;
+      this.end = -100;
+    }
+  }
 
   ngAfterViewInit(): void {
     this.initAnimations();
@@ -39,9 +82,9 @@ export class OurServicesComponent {
       ease: 'power2.out',
     });
 
-    this.textAnimations('#text1', 400, 150, 0);
-    this.textAnimations('#text2', 400, 150, 0);
-    this.textAnimations('#text3', 400, 150, 0);
+    this.textAnimations('#text1', this.start, this.mide, this.end);
+    this.textAnimations('#text2', this.start, this.mide, this.end);
+    this.textAnimations('#text3', this.start, this.mide, this.end);
   }
 
   textAnimations(textSelector: string = '', s: number = 500, m: number = 100, e: number = -150, duration: number = 2) {
