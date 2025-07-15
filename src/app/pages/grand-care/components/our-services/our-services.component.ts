@@ -2,11 +2,12 @@ import { Component } from '@angular/core';
 import { VideoBackgroundComponent } from '../../../../shared/video-background/video-background.component';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
+import { BackgroundVideoComponent } from '../../../../shared/background-video/background-video.component';
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-our-services',
-  imports: [VideoBackgroundComponent],
+  imports: [BackgroundVideoComponent],
   templateUrl: './our-services.component.html',
   styleUrl: './our-services.component.scss'
 })
@@ -38,22 +39,28 @@ export class OurServicesComponent {
       ease: 'power2.out',
     });
 
-    this.gsapTimeLine.to('#text1', {
-      margin: '0 0 0 -90%',
-      duration: 5,
-      ease: 'power2.out',
-    });
+    this.textAnimations('#text1', 250, 120, 0);
+    this.textAnimations('#text2', 250, 120, 0);
+    this.textAnimations('#text3', 250, 120, 0);
+  }
 
-    this.gsapTimeLine.to('#text2', {
-      margin: '0 0 0 -90%',
-      duration: 5,
-      ease: 'power2.out',
-    }, '-=1');
-
-    this.gsapTimeLine.to('#text3', {
-      margin: '0 0 0 -90%',
-      duration: 5,
-      ease: 'power2.out',
-    }, '-=1');
+  textAnimations(textSelector: string = '', s: number = 500, m: number = 100, e: number = -150, duration: number = 2) {
+    gsap.set(textSelector, { xPercent: s })
+    this.gsapTimeLine.fromTo(textSelector, {
+      filter: 'blur(5px)',
+      xPercent: s,
+    }, {
+      filter: 'blur(0)',
+      xPercent: m,
+      duration: duration,
+    }, '>');
+    this.gsapTimeLine.fromTo(textSelector, {
+      filter: 'blur(0)',
+      xPercent: m,
+    }, {
+      filter: 'blur(5px)',
+      xPercent: e,
+      duration: duration
+    }, '>0.7');
   }
 }
