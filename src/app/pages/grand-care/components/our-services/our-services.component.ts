@@ -39,9 +39,9 @@ export class OurServicesComponent {
       ease: 'power2.out',
     });
 
-    this.textAnimations('#text1', 250, 120, 0);
-    this.textAnimations('#text2', 250, 120, 0);
-    this.textAnimations('#text3', 250, 120, 0);
+    this.textAnimations('#text1', 400, 150, 0);
+    this.textAnimations('#text2', 400, 150, 0);
+    this.textAnimations('#text3', 400, 150, 0);
   }
 
   textAnimations(textSelector: string = '', s: number = 500, m: number = 100, e: number = -150, duration: number = 2) {
