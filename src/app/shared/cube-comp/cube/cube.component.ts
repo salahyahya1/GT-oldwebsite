@@ -68,13 +68,13 @@ export class CubeComponent implements AfterViewInit, OnChanges, OnDestroy {
         this.renderer.setSize(width, height);
         //this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-        this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        this.renderer.toneMapping = THREE.NoToneMapping;
         this.renderer.toneMappingExposure = 1.0;
         this.renderer.shadowMap.enabled = true;
         this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         container.appendChild(this.renderer.domElement);
         const materials = this.preloadTextures();
-        this.setupLighting();
+        //this.setupLighting();
         this.createCube(materials);
         this.isInitialized = true;
     }
@@ -159,7 +159,7 @@ export class CubeComponent implements AfterViewInit, OnChanges, OnDestroy {
         this.scene.add(fillLight);
     }
 
-    private createCube(materials: THREE.MeshStandardMaterial[]): void {
+    private createCube(materials: THREE.MeshBasicMaterial[]): void {
         const geometry = new THREE.BoxGeometry(2.2, 2.2, 2.2); // Balanced cube size
         this.cube = new THREE.Mesh(geometry, materials);
         this.cube.castShadow = true;
