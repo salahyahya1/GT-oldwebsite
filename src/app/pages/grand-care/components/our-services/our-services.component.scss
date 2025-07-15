@@ -20,6 +20,16 @@ section {
         span {
             color: #1488d3;
         }
+
+        @media screen and (max-width: 1199px) {
+            margin: 0 0 10rem 15rem;
+            font-size: 40px;
+        }
+
+        @media screen and (max-width: 768px) {
+            margin: 0 0 10rem 5rem;
+            font-size: 40px;
+        }
     }
 
     .contianer {
@@ -39,6 +49,42 @@ section {
             p {
                 font-size: 35px;
                 line-height: 2;
+            }
+
+            @media screen and (max-width: 1199px) {
+                width: 500px;
+
+                h2 {
+                    font-size: 40px;
+                }
+
+                p {
+                    font-size: 30px;
+                }
+            }
+
+            @media screen and (max-width: 991px) {
+                width: 400px;
+
+                h2 {
+                    font-size: 35px;
+                }
+
+                p {
+                    font-size: 25px;
+                }
+            }
+
+            @media screen and (max-width: 768px) {
+                width: 350px;
+
+                h2 {
+                    font-size: 30px;
+                }
+
+                p {
+                    font-size: 20px;
+                }
             }
         }
 

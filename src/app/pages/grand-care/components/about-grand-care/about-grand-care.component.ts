@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
-import { VideoBackgroundComponent } from '../../../../shared/video-background/video-background.component';
 import SplitType from 'split-type';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
+import { BackgroundVideoComponent } from '../../../../shared/background-video/background-video.component';
 gsap.registerPlugin(ScrollTrigger);
 
 @Component({
   selector: 'app-about-grand-care',
-  imports: [VideoBackgroundComponent],
+  imports: [BackgroundVideoComponent],
   templateUrl: './about-grand-care.component.html',
   styleUrl: './about-grand-care.component.scss'
 })
