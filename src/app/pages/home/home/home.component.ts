@@ -25,7 +25,7 @@ import { show_Hide_navANDmenuService } from '../../../shared/services/show-hide-
 @Component({
   selector: 'app-home',
   imports: [
-    CareSrvesisComponent,
+    // CareSrvesisComponent,
     RouterModule,
     CommonModule,
     ReactiveFormsModule,
@@ -38,9 +38,9 @@ import { show_Hide_navANDmenuService } from '../../../shared/services/show-hide-
     Section5Component,
     Section6Component,
     Section7Component,
-    Section7cloneComponent,
+    // Section7cloneComponent,
     Section8Component,
-    CubeComponent,
+    // CubeComponent,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
@@ -57,7 +57,6 @@ export class HomeComponent {
   title = 'GrandTechnology';
 
   visibilityState: 'visible' | 'invisible' = 'visible';
-
 
   constructor(private activatedRoute: ActivatedRoute, private router: Router,
     private cdf: ChangeDetectorRef, private fb: FormBuilder, private smootherService: ScrollSmootherService, private visibilityService: show_Hide_navANDmenuService) {
@@ -90,7 +89,6 @@ export class HomeComponent {
     });
   }
 
-
   ngAfterViewInit(): void {
 
     const smoother = ScrollSmoother.create({
@@ -114,8 +112,6 @@ export class HomeComponent {
       ScrollTrigger.create({
         trigger: this.sections[0].wholeSectionId,
         start: 'top center',
-        // end: 'bottom center',
-        // markers: true,
         onEnter: () => {
           dot?.classList.add('scale-[2.5]');
           label?.classList.add('opacity-100');
@@ -135,18 +131,15 @@ export class HomeComponent {
       });
     }
   }
+
   toggleNavbar() {
-    console.log();
-    // this.menuButton.nativeElement.textContent = "CLOSE"
     this.menuButton.nativeElement.innerHTML = "<i class='fa fa-close'></i>"
     gsap.to('#navbarMenu', { width: 350, duration: 1 })
     if (this.navbarMenu.nativeElement.clientWidth == 0) {
-
     } else if (this.navbarMenu.nativeElement.clientWidth == 350 && this.menuButton.nativeElement.innerHTML.includes("fa-close")) {
       this.menuButton.nativeElement.innerHTML = "Menu"
       gsap.to('#navbarMenu', { width: 0, duration: 1 })
     }
-
   }
 
   sections = [
@@ -191,8 +184,6 @@ export class HomeComponent {
           ScrollTrigger.create({
             trigger: sectionEl,
             start: 'top center',
-            // end: 'bottom center',
-            // markers: true,
             onEnter: () => {
               dot?.classList.add('scale-[2.5]');
               label?.classList.add('opacity-100');
@@ -215,7 +206,6 @@ export class HomeComponent {
             trigger: sectionEl,
             start: 'top top',
             end: '+=5000 400%',
-            // markers: true,
             onEnter: () => {
               dot?.classList.add('scale-[2.5]');
               label?.classList.add('opacity-100');
@@ -238,7 +228,6 @@ export class HomeComponent {
             trigger: sectionEl,
             start: 'top top',
             end: '+=8400 bottom',
-            // markers: true,
             onEnter: () => {
               dot?.classList.add('scale-[2.5]');
               label?.classList.add('opacity-100');
@@ -262,7 +251,6 @@ export class HomeComponent {
             trigger: sectionEl,
             start: 'top top',
             end: '+=6200 bottom',
-            // markers: true,
             onEnter: () => {
               dot?.classList.add('scale-[2.5]');
               label?.classList.add('opacity-100');
@@ -289,7 +277,6 @@ export class HomeComponent {
             trigger: sectionEl,
             start: 'top top',
             end: '+=2500',
-            // markers: true,
             onEnter: () => {
               dot?.classList.add('scale-[2.5]');
               label?.classList.add('opacity-100');
