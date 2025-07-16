@@ -17,8 +17,8 @@ gsap.registerPlugin(ScrollTrigger);
   imports: [
     FooterComponent,
     CommonModule,
-    OurStoryComponent,
-    GrandTechnologyComponent,
+    // OurStoryComponent,
+    // GrandTechnologyComponent,
     TeamFamilyComponent,
     OurValuesComponent,
     OurMissionComponent,
@@ -28,14 +28,15 @@ gsap.registerPlugin(ScrollTrigger);
   styleUrl: './about-us-page.component.scss'
 })
 export class AboutUsPageComponent {
+
   visibilityState: 'visible' | 'invisible' = 'visible';
-  sections = [
-    { id: 'grandStory', label: 'Grand Story' },
-    { id: 'ceoLetter', label: 'CEO Letter' },
-    { id: 'ourMission', label: 'Our Mission' },
-    { id: 'vision', label: 'Vision' },
-    { id: 'ourValues', label: 'Values' },
-    { id: 'teamFamily', label: 'GT Family' },
+  sections: any[] = [
+    { id: 'grandStory', label: 'Grand Story', wholeSectionId: 'grandStory' },
+    { id: 'ceoLetter', label: 'CEO Letter', wholeSectionId: 'ceoLetter' },
+    { id: 'ourMission', label: 'Our Mission', wholeSectionId: 'ourMission' },
+    { id: 'vision', label: 'Vision', wholeSectionId: 'vision' },
+    { id: 'ourValues', label: 'Values', wholeSectionId: 'ourValues' },
+    { id: 'teamFamily', label: 'GT Family', wholeSectionId: 'teamFamily' },
   ];
 
   constructor(private visibilityService: show_Hide_navANDmenuService) {
@@ -63,7 +64,6 @@ export class AboutUsPageComponent {
         ScrollTrigger.refresh();
       });
     });
-
   }
 
   scrollToSection(sectionId: string) {
@@ -71,22 +71,141 @@ export class AboutUsPageComponent {
     if (target) {
       const smoother = (window as any).ScrollSmoother?.get?.();
       if (smoother) {
-        // لو ScrollSmoother شغال استخدم scrollTo بتاعه
         smoother.scrollTo(target, true, "top");
       } else {
-        // استخدم gsap scrollTo العادي
         gsap.to(window, {
           duration: 1,
           scrollTo: {
             y: target,
-            // offsetY: -200
             offsetY: 0
           },
           ease: 'power2.out'
         });
       }
     }
+    this.sections.forEach((section) => {
+      const sectionEl = document.getElementById(section.wholeSectionId);
+      const dotWrapper = document.getElementById('dot-' + section.wholeSectionId);
+      if (sectionEl && dotWrapper) {
+        const dot = dotWrapper.querySelector('.dot') as HTMLElement;
+        const label = dotWrapper.querySelector('.dot-label') as HTMLElement;
+        if (section.wholeSectionId == "section1") {
+          ScrollTrigger.create({
+            trigger: sectionEl,
+            start: 'top center',
+            onEnter: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onEnterBack: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onLeave: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            },
+            onLeaveBack: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            }
+          });
+        } else if (section.wholeSectionId == "section5") {
+          ScrollTrigger.create({
+            trigger: sectionEl,
+            start: 'top top',
+            end: '+=5000 400%',
+            onEnter: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onEnterBack: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onLeave: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            },
+            onLeaveBack: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            }
+          });
+        } else if (section.wholeSectionId == "section6") {
+          ScrollTrigger.create({
+            trigger: sectionEl,
+            start: 'top top',
+            end: '+=8400 bottom',
+            onEnter: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onEnterBack: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onLeave: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            },
+            onLeaveBack: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            }
+          });
 
+        } else if (section.wholeSectionId == "Product1Container") {
+          ScrollTrigger.create({
+            trigger: sectionEl,
+            start: 'top top',
+            end: '+=6200 bottom',
+            onEnter: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+              label?.classList.replace('text-white', 'text-black');
+            },
+            onEnterBack: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+              label?.classList.replace('text-white', 'text-black');
+            },
+            onLeave: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+              label?.classList.replace('text-black', 'text-white');
+            },
+            onLeaveBack: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+              label?.classList.replace('text-black', 'text-white');
+            }
+          });
+        } else if (section.wholeSectionId == "section8") {
+          ScrollTrigger.create({
+            trigger: sectionEl,
+            start: 'top top',
+            end: '+=2500',
+            onEnter: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onEnterBack: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onLeave: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            },
+            onLeaveBack: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            }
+          });
+        }
+      }
+    });
   }
 
   ngOnDestroy(): void {

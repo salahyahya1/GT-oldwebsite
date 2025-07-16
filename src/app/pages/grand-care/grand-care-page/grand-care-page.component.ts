@@ -6,10 +6,13 @@ import ScrollSmoother from 'gsap/ScrollSmoother';
 import { CareSrvesisComponent } from '../../../shared/care-srvesis/care-srvesis.component';
 import { OurServicesComponent } from '../components/our-services/our-services.component';
 import { FooterComponent } from '../../../sections/footer/footer.component';
-
+import { CommonModule } from '@angular/common';
+import gsap from 'gsap';
+gsap.registerPlugin(ScrollTrigger);
 @Component({
   selector: 'app-grand-care-page',
   imports: [
+    CommonModule,
     FooterComponent,
     AboutGrandCareComponent,
     CompanyStatsComponent,
@@ -20,6 +23,14 @@ import { FooterComponent } from '../../../sections/footer/footer.component';
   styleUrl: './grand-care-page.component.scss'
 })
 export class GrandCarePageComponent {
+
+  visibilityState: 'visible' | 'invisible' = 'visible';
+  sections = [
+    { id: 'grandCare', label: 'grand care', wholeSectionId: "grandCare" },
+    { id: 'section5', label: 'Numbers', wholeSectionId: "section5" },
+    { id: 'grandCare2', label: 'Divisions', wholeSectionId: "grandCare2" },
+    { id: 'CareSrves', label: 'Our Srves', wholeSectionId: "Care Srves" }
+  ];
 
   ngAfterViewInit(): void {
     ScrollSmoother.create({
@@ -36,6 +47,149 @@ export class GrandCarePageComponent {
       ScrollTrigger.refresh();
     });
 
+  }
+
+  scrollToSection(sectionId: string) {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      const smoother = (window as any).ScrollSmoother?.get?.();
+      if (smoother) {
+        smoother.scrollTo(target, true, "top");
+      } else {
+        gsap.to(window, {
+          duration: 1,
+          scrollTo: {
+            y: target,
+            offsetY: 0
+          },
+          ease: 'power2.out'
+        });
+      }
+    }
+    this.sections.forEach((section) => {
+      const sectionEl = document.getElementById(section.wholeSectionId);
+      const dotWrapper = document.getElementById('dot-' + section.wholeSectionId);
+      if (sectionEl && dotWrapper) {
+        const dot = dotWrapper.querySelector('.dot') as HTMLElement;
+        const label = dotWrapper.querySelector('.dot-label') as HTMLElement;
+
+        if (section.wholeSectionId == "section1") {
+          ScrollTrigger.create({
+            trigger: sectionEl,
+            start: 'top center',
+            onEnter: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onEnterBack: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onLeave: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            },
+            onLeaveBack: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            }
+          });
+        } else if (section.wholeSectionId == "section5") {
+          ScrollTrigger.create({
+            trigger: sectionEl,
+            start: 'top top',
+            end: '+=5000 400%',
+            onEnter: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onEnterBack: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onLeave: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            },
+            onLeaveBack: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            }
+          });
+        } else if (section.wholeSectionId == "section6") {
+          ScrollTrigger.create({
+            trigger: sectionEl,
+            start: 'top top',
+            end: '+=8400 bottom',
+            onEnter: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onEnterBack: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onLeave: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            },
+            onLeaveBack: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            }
+          });
+
+        } else if (section.wholeSectionId == "Product1Container") {
+          ScrollTrigger.create({
+            trigger: sectionEl,
+            start: 'top top',
+            end: '+=6200 bottom',
+            onEnter: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+              label?.classList.replace('text-white', 'text-black');
+            },
+            onEnterBack: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+              label?.classList.replace('text-white', 'text-black');
+            },
+            onLeave: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+              label?.classList.replace('text-black', 'text-white');
+            },
+            onLeaveBack: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+              label?.classList.replace('text-black', 'text-white');
+            }
+          });
+        } else if (section.wholeSectionId == "section8") {
+          ScrollTrigger.create({
+            trigger: sectionEl,
+            start: 'top top',
+            end: '+=2500',
+            onEnter: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onEnterBack: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onLeave: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            },
+            onLeaveBack: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            }
+          });
+        }
+      }
+    });
   }
 
   ngOnDestroy(): void {
