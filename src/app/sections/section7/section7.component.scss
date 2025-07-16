@@ -34,7 +34,11 @@
 
 .special-style {
     filter: brightness(1.2) contrast(1.1);
-    transform: scale(1.05);
+    // transform: scale(1.05);
     transition: all 0.4s ease;
     // transform: translateX(0);
+}
+
+.transl {
+    // transform: translate(-378px, -81px);
 }
