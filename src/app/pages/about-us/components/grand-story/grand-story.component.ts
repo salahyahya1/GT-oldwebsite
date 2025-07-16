@@ -21,7 +21,7 @@ export class GrandStoryComponent {
 
     gsap.to(window, {
       scrollTo: { y: 1950 },
-      duration: 5,    
+      duration: 3,    
       ease: 'power2.out'
     });
   }
