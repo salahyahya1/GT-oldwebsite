@@ -45,6 +45,8 @@ export class CubeComponent implements AfterViewInit, OnChanges, OnDestroy {
     private resizeHandler = this.handleResize.bind(this);
     private controls!: OrbitControls;
 
+
+
     ngAfterViewInit(): void {
         this.init3DScene();
         this.setupEventListeners();
