@@ -7,7 +7,10 @@ import { CubeDynamicComponent } from '../../cubedynamic/cubedynamic.component';
 gsap.registerPlugin(ScrollTrigger);
 @Component({
   selector: 'app-care-srvesis',
-  imports: [CubeComponent, CubeDynamicComponent],
+  imports: [
+    CubeComponent,
+    // CubeDynamicComponent
+  ],
   templateUrl: './care-srvesis.component.html',
   styleUrl: './care-srvesis.component.scss'
 })
