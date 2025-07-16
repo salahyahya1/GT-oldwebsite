@@ -4,25 +4,21 @@
         <div id="section1Textcontainer"
             class="bg-[#282828]  mx-auto  w-full h-full flex flex-col items-center justify-center relative z-[2]  text-white"
             style="font-weight: 700;">
-            <!-- <h1 id="animatedText" class=" mx-auto opacity-0  text-white" style="font-weight: 700;">HELLO</h1> -->
-            <!-- <div id="animatedHomeText" class="mx-auto ">
-                <span class="invisible inline-block">{{HomeText[interator]}} </span>
-                <span class="invisible inline-block"> {{HomeText[interator+1]}}</span>
-            </div> -->
+
             <div id="animatedHomeText" class="relative w-full  text-white font-bold text-7xl" style="font-weight: 700;">
 
-                <!-- المجموعة الأولى: Innovating Tomorrow -->
+
                 <div id="textGroup1" class="w-[60%] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                     <span id="text1" class="inline-block invisible">Innovating</span>
                     <span id="text2" class="inline-block pl-[10px] invisible">Tomorrow</span>
                 </div>
 
-                <!-- المجموعة الثانية: Today! -->
+
                 <div id="textGroup2" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                     <span id="text3" class="inline-block invisible">TODAY!</span>
                 </div>
 
-                <!-- المجموعة الثالثة: This is -->
+
                 <div id="textGroup3" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                     <span id="text4" class="inline-block invisible">THIS</span>
                     <span id="text5" class="inline-block pl-[120px] invisible">IS</span>
@@ -31,16 +27,6 @@
             </div>
 
 
-            <!-- <div class="text-center relative w-full">
-                <div class="absolute bg-red-700">
-                    <span>Innovating </span><span>Tomorrow,</span>
-                </div>
-
-                <span class="absolute bg-sky-700">Today!</span>
-                <div class="absolute bg-green-500">
-                    <span>This </span> <span>is</span>
-                </div>
-            </div> -->
 
             <div class="dots">
                 <span class="dot"></span>
@@ -48,13 +34,7 @@
                 <span class="dot"></span>
             </div>
         </div>
-        <!-- <div class="indicator z-[2]">
-            <div class="pointer flex items-center justify-center flex-col">
-                <p class="text-sm text-[#F7941D] pb-2">Scroll down to see more</p>
-                <i class="fa-regular fa-hand-point-down"></i>
 
-            </div>
-        </div> -->
         <div id="section2" class="flex h-[100vh] relative w-full z-[1]">
 
             <div class=" curtain curtain-left bg-[#282828] w-1/2 h-full ">
@@ -66,42 +46,40 @@
             <div class="grid grid-cols-6 grid-rows-6 gap-0.5 w-full h-full absolute -z-10">
                 <app-video-background class="col-span-12 col-start-1 row-start-1 row-end-8"
                     videoPath="./website materials/footages/footage1.mp4" [videoNumber]="0">
-                    <!-- <div
-                        class="pt-5 row-start-4 col-span-4 col-start-4  md:col-span-5 md:col-start-6 xl:col-span-10 xl:col-start-5 xl:row-start-7 xl:pe-[100px]">
-                        <img id="productLogo" src="/website materials/logo.gif" class="ms-18 h-60 w-60" />
-                    </div>
-                    <div
-                        class="hero-line row-start-4 col-span-4 col-start-4  md:col-span-5 md:col-start-6 xl:col-span-10 xl:col-start-2 xl:row-start-7 xl:pe-[100px]">
 
-                        <h1 style="opacity: 0;" class="w-full h-full">
-                            <span *ngFor="let char of characters" #charSpan class="char font-bold">{{ char }}</span>
-                        </h1>
-                    </div> -->
                     <div class="w-[100vw] h-[100vh] flex justify-center items-center">
                         <img src="./website materials/logos/GT LOGOS All Divisions (2)-09afterEdit.PNG"
                             class="w-[750px] h-[534px]">
                     </div>
-                    <!-- <h2 id="Section1H2Text"
+                </app-video-background>
+            </div>`
+        </div>
+    </div>
+</div>
+
+<!-- comment for using after-->
+
+<!-- <h2 id="Section1H2Text"
                         class="font-semibold row-start-5 col-span-6 col-start-5 md:col-span-5 md:col-start-6 lg:col-span-6 lg:row-span-2 lg:col-start-6 lg:row-start-4 xl:col-span-5 xl:col-start-7 xl:row-start-4 xl:pe-[100px]">
                         INNOVATING
                         TOMORROW,
                         TODAY!</h2> -->
-                    <!--normal-->
-                    <!-- <div class="w-[700px] overflow-hidden h-[100vh] row-start-6 mt-[29px] col-span-6 col-start-1">
+<!--normal-->
+<!-- <div class="w-[700px] overflow-hidden h-[100vh] row-start-6 mt-[29px] col-span-6 col-start-1">
                         <app-animated-sequence class="" componentId="comp11" [overFlow]="'overflow-hidden'"
                             [imageUrl]="'website materials/Robot/Sprite/11.png'" [totalFrames]="140"
                             [frameWidth]="717.5827" [frameHeight]="403.6402" [framesPerRow]="4" [spriteWidth]="2871"
                             [spriteHeight]="14127">
                         </app-animated-sequence>
                     </div> -->
-                    <!--1.5-->
-                    <!-- <app-animated-sequence class="row-start-3 col-span-6 col-start-1 me-[50px] mt-[27px]"
+<!--1.5-->
+<!-- <app-animated-sequence class="row-start-3 col-span-6 col-start-1 me-[50px] mt-[27px]"
                         componentId="comp11" [imageUrl]="'website materials/Robot/Sprite/11.png'" [totalFrames]="140"
                         [overFlow]="'overflow-hidden'" [frameWidth]="1076.37405" [frameHeight]="605.4603"
                         [framesPerRow]="4" [spriteWidth]="4306.5" [spriteHeight]="21190.5">
                     </app-animated-sequence> -->
-                    <!--2-->
-                    <!-- <div class="w-[1110px] overflow-hidden h-[100vh]  absolute">
+<!--2-->
+<!-- <div class="w-[1110px] overflow-hidden h-[100vh]  absolute">
                         <app-animated-sequence class="absolute top-[-55px] left-[-300px]" componentId="comp11"
                             [imageUrl]="'website materials/Robot/Sprite/11.png'" [totalFrames]="140"
                             [overFlow]="'overflow-hidden'" [frameWidth]="1435.1654" [frameHeight]="807.2804"
@@ -111,34 +89,34 @@
 
 
 
-                    <!-- <div class="w-[700px] overflow-hidden h-[100vh] row-start-6 mt-[29px] col-span-6 col-start-1"> -->
-                    <!-- <app-animated-sequence class="row-start-5 mt-[25px] col-span-6 col-start-1" componentId="comp11"
+<!-- <div class="w-[700px] overflow-hidden h-[100vh] row-start-6 mt-[29px] col-span-6 col-start-1"> -->
+<!-- <app-animated-sequence class="row-start-5 mt-[25px] col-span-6 col-start-1" componentId="comp11"
                         [overFlow]="'overflow-hidden'" [imageUrl]="'website materials/Robot/Sprite/Robot.png'"
                         [totalFrames]="140" [frameWidth]="800.8" [frameHeight]="450.37" [framesPerRow]="4"
                         [spriteWidth]="3207" [spriteHeight]="15782">
                     </app-animated-sequence> -->
-                    <!-- </div> -->
-                    <!-- <app-animated-sequence class="row-start-5 mt-[25px] col-span-6 col-start-1" componentId="comp11"
+<!-- </div> -->
+<!-- <app-animated-sequence class="row-start-5 mt-[25px] col-span-6 col-start-1" componentId="comp11"
                         [overFlow]="'overflow-hidden'" [imageUrl]="'website materials/Robot/Sprite/Robot.png'"
                         [totalFrames]="140" [frameWidth]="801.5" [frameHeight]="450" [framesPerRow]="4"
                         [spriteWidth]="3210" [spriteHeight]="15785">
                     </app-animated-sequence> -->
-                    <!-- <app-animated-sequence class="absolute top-[-18px] left-[-300px] " componentId="comp11"
+<!-- <app-animated-sequence class="absolute top-[-18px] left-[-300px] " componentId="comp11"
                         [overFlow]="'overflow-hidden'" [imageUrl]="'website materials/Robot/Sprite/Robot.png'"
                         [totalFrames]="140" [frameWidth]="1401.75" [frameHeight]=" 789.10000000000000000000000000001"
                         [framesPerRow]="4" [spriteWidth]="5612.25" [spriteHeight]="27618.5">
                     </app-animated-sequence> -->
-                    <!--normal-->
-                    <!-- <div id="robot_container" class="row-start-5 mt-[25px] col-span-6 col-start-1">
+<!--normal-->
+<!-- <div id="robot_container" class="row-start-5 mt-[25px] col-span-6 col-start-1">
                         <app-animated-sequence class="" componentId="comp11" [overFlow]="'overflow-hidden'"
                             [imageUrl]="'website materials/Robot/Sprite/22- hello-01.png'" [totalFrames]="88"
                             [frameWidth]="801" [frameHeight]="450.04545454545454545454545454545" [framesPerRow]="4"
                             [spriteWidth]="3203" [spriteHeight]="9901">
                         </app-animated-sequence>
                     </div> -->
-                    <!--1.75-->
-                    <!-- <div class="w-[1110px] overflow-hidden h-[100vh]  absolute"> -->
-                    <!-- <div id="robot_container" class="absolute top-[-57px] left-[-300px]  col-start-1">
+<!--1.75-->
+<!-- <div class="w-[1110px] overflow-hidden h-[100vh]  absolute"> -->
+<!-- <div id="robot_container" class="absolute top-[-57px] left-[-300px]  col-start-1">
                         <app-animated-sequence class="" componentId="comp11" [overFlow]="'overflow-hidden'"
                             [imageUrl]="'website materials/Robot/Sprite/22- hello-01.png'" [totalFrames]="88"
                             [frameWidth]="1401.75" [frameHeight]="787.57954545454545454545454545455" [framesPerRow]="4"
@@ -146,8 +124,15 @@
                         </app-animated-sequence>
 
                     </div> -->
-                </app-video-background>
-            </div>`
-        </div>
+
+<!-- <div class="triangles-background">
+    <div class="wrap">
     </div>
-</div>
+    <div class="flex justify-center items-center flex-col relative z-10">
+        <img src="./website materials/loading.gif" alt="">
+        <h2 id="Section1H2Text"
+            class="font-bold row-start-4 col-span-6 col-start-5 md:col-span-5 md:col-start-6 lg:col-span-6 lg:row-span-2 lg:col-start-6 lg:row-start-4 xl:col-span-5 xl:col-start-7 xl:row-start-4 xl:pe-[100px] text-7xl text-white">
+            GrandTechnology
+        </h2>
+    </div>
+</div> -->

@@ -90,7 +90,13 @@ export class HomeComponent {
     });
   }
 
-
+  sections = [
+    { id: 'section4Text2', label: 'About Us', wholeSectionId: "section4" },
+    { id: 'section5Text1', label: 'Numbers', wholeSectionId: "section5" },
+    { id: 'CircleButton', label: 'Divisions', wholeSectionId: "section6" },
+    { id: 'CircleButton2', label: 'Products', wholeSectionId: "Product1Container" },
+    { id: 'section8', label: 'Partners', wholeSectionId: "section8" },
+  ];
   ngAfterViewInit(): void {
 
     const smoother = ScrollSmoother.create({
@@ -110,10 +116,10 @@ export class HomeComponent {
     this.smootherService.setSmoother(smoother);
     const dot = document.getElementById('dot-' + this.sections[0].wholeSectionId)?.querySelector('.dot') as HTMLElement;
     const label = document.getElementById('dot-' + this.sections[0].wholeSectionId)?.querySelector('.dot-label') as HTMLElement;
-    if (this.sections[0].wholeSectionId == "section1") {
+    if (this.sections[0].wholeSectionId == "section4") {
       ScrollTrigger.create({
         trigger: this.sections[0].wholeSectionId,
-        start: 'top center',
+        start: '-100% center',
         // end: 'bottom center',
         // markers: true,
         onEnter: () => {
@@ -149,13 +155,7 @@ export class HomeComponent {
 
   }
 
-  sections = [
-    { id: 'section1', label: 'About Us', wholeSectionId: "section1" },
-    { id: 'section5Text1', label: 'Numbers', wholeSectionId: "section5" },
-    { id: 'CircleButton', label: 'Divisions', wholeSectionId: "section6" },
-    { id: 'CircleButton2', label: 'Products', wholeSectionId: "Product1Container" },
-    { id: 'section8', label: 'Partners', wholeSectionId: "section8" },
-  ];
+
 
   scrollToSection(sectionId: string) {
     const target = document.getElementById(sectionId);
@@ -187,10 +187,11 @@ export class HomeComponent {
         const label = dotWrapper.querySelector('.dot-label') as HTMLElement;
 
 
-        if (section.wholeSectionId == "section1") {
+        if (section.wholeSectionId == "section4") {
           ScrollTrigger.create({
-            trigger: sectionEl,
-            start: 'top center',
+            trigger: this.sections[0].id,
+            start: '-100% center',
+            end: '+=7050',
             // end: 'bottom center',
             // markers: true,
             onEnter: () => {

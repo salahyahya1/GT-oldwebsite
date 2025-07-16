@@ -1,0 +1,40 @@
+:host {
+    display: block;
+    height: 100vh;
+    width: 100vw;
+    background: black;
+    background-image: radial-gradient(circle at center, white 0%, #222 10%, black 60%);
+    overflow: hidden;
+}
+
+.wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    perspective: 800px;
+}
+
+.tri {
+    filter: grayscale(1);
+    opacity: 1;
+    transform-origin: center;
+    will-change: transform, opacity;
+}
+
+@keyframes anim {
+    0% {
+        opacity: 1;
+        transform: translate3d(0px, 0px, 1000px) scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate3d(0px, 0px, 0px) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(0px, 0px, -1500px) scale(1);
+    }
+}

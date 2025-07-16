@@ -220,3 +220,71 @@
   justify-content: start;
   color: white;
 }
+
+
+
+$total: 200;
+$time: 10s;
+
+html,
+body,
+.wrap {
+  height: 100%;
+}
+
+body {
+  background: black;
+  background-image: radial-gradient(circle at center, white 0%, #222 10%, black 60%);
+  overflow: hidden;
+}
+
+.wrap {
+  transform-style: preserve-3d;
+  perspective: 800px;
+}
+
+.tri {
+  height: 0;
+  width: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+@for $i from 1 through $total {
+  $size: random(50) * 1px;
+  $rotate: random(360) * 1deg;
+  $tx: random(1000) * 1px;
+  $ty: random(1000) * 1px;
+
+  .tri:nth-child(#{$i}) {
+    border-top: $size solid hsla(random(360), 100%, 50%, 1);
+    border-right: $size solid transparent;
+    border-left: $size solid transparent;
+    margin-left: -$size/2;
+    margin-top: -$size/2;
+    filter: grayscale(1);
+    transform: rotate($rotate) translate3d(0, 0, -1500px) scale(0);
+    animation: anim#{$i} $time infinite linear;
+    animation-delay: $i * -($time/$total);
+    opacity: 0;
+  }
+
+  @keyframes anim {
+    0% {
+      opacity: 1;
+      transform: translate3d(0, 0, -1500px) scale(0);
+    }
+
+    50% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    100% {
+      opacity: 0;
+      transform: translate3d(0, 0, 1000px) scale(0);
+    }
+  }
+
+}

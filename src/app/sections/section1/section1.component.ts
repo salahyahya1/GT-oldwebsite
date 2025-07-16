@@ -13,9 +13,10 @@ import { AnimatedSequenceComponent } from '../../shared/animated-sequence/animat
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 // gsap.registerPlugin(ScrollTrigger);
 import { timer } from 'rxjs';
+import { TriangleBgComponent } from './triangle-bg/triangle-bg.component';
 @Component({
   selector: 'app-section1',
-  imports: [CommonModule, VideoBackgroundComponent, AnimatedSequenceComponent],
+  imports: [CommonModule, VideoBackgroundComponent, AnimatedSequenceComponent, TriangleBgComponent],
   templateUrl: './section1.component.html',
   styleUrl: './section1.component.scss'
 })
@@ -47,6 +48,9 @@ export class Section1Component {
   }
 
   ngAfterViewInit(): void {
+
+
+
     requestAnimationFrame(() => {
       this.initAnimations();
     });
