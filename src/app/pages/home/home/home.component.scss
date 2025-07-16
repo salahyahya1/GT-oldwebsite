@@ -1,0 +1,7 @@
+.active-dot .dot {
+    @apply scale-[2.5];
+}
+
+.active-dot .dot-label {
+    @apply opacity-100;
+}

@@ -1,8 +1,12 @@
 <!-- زر "Let's Talk" -->
 <button (click)="openForm()"
-    class="fixed top-12 h-[70px] right-10 z-30 bg-[#fca61f] text-black px-7 py-2 rounded-lg font-semibold shadow-lg hover:bg-[#e9940f] transition">
+    class="fixed top-12 h-[70px] right-10 z-30 bg-[#fca61f] text-black md:min-w-[186px] w-[56px]  px-7 py-4 rounded-lg font-semibold shadow-lg hover:bg-[#e9940f] transition">
     Let's Talk
 </button>
+<!-- <button (click)="openForm()"
+    class="fixed top-12 h-[70px] right-10 z-30 bg-[#fca61f] text-black px-7 py-4 rounded-lg font-semibold shadow-lg hover:bg-[#e9940f] transition">
+    Let's Talk
+</button> -->
 
 <!-- الأوفرلاي والخلفية -->
 <form [formGroup]="contactForm" (ngSubmit)="onSubmit($event)" *ngIf="formVisible"

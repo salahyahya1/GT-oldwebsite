@@ -108,6 +108,32 @@ export class HomeComponent {
     });
 
     this.smootherService.setSmoother(smoother);
+    const dot = document.getElementById('dot-' + this.sections[0].wholeSectionId)?.querySelector('.dot') as HTMLElement;
+    const label = document.getElementById('dot-' + this.sections[0].wholeSectionId)?.querySelector('.dot-label') as HTMLElement;
+    if (this.sections[0].wholeSectionId == "section1") {
+      ScrollTrigger.create({
+        trigger: this.sections[0].wholeSectionId,
+        start: 'top center',
+        // end: 'bottom center',
+        // markers: true,
+        onEnter: () => {
+          dot?.classList.add('scale-[2.5]');
+          label?.classList.add('opacity-100');
+        },
+        onEnterBack: () => {
+          dot?.classList.add('scale-[2.5]');
+          label?.classList.add('opacity-100');
+        },
+        onLeave: () => {
+          dot?.classList.remove('scale-[2.5]');
+          label?.classList.remove('opacity-100');
+        },
+        onLeaveBack: () => {
+          dot?.classList.remove('scale-[2.5]');
+          label?.classList.remove('opacity-100');
+        }
+      });
+    }
   }
   toggleNavbar() {
     console.log();
@@ -124,11 +150,11 @@ export class HomeComponent {
   }
 
   sections = [
-    { id: 'section1', label: 'About Us' },
-    { id: 'section5', label: 'Numbers' },
-    { id: 'section6', label: 'Divisions' },
-    { id: 'section7', label: 'Products' },
-    { id: 'section8', label: 'Partners' },
+    { id: 'section1', label: 'About Us', wholeSectionId: "section1" },
+    { id: 'section5Text1', label: 'Numbers', wholeSectionId: "section5" },
+    { id: 'CircleButton', label: 'Divisions', wholeSectionId: "section6" },
+    { id: 'CircleButton2', label: 'Products', wholeSectionId: "Product1Container" },
+    { id: 'section8', label: 'Partners', wholeSectionId: "section8" },
   ];
 
   scrollToSection(sectionId: string) {
@@ -151,8 +177,142 @@ export class HomeComponent {
         });
       }
     }
+    this.sections.forEach((section) => {
+      const sectionEl = document.getElementById(section.wholeSectionId);
+      const dotWrapper = document.getElementById('dot-' + section.wholeSectionId);
+      console.log(sectionEl);
+      console.log(dotWrapper);
+      if (sectionEl && dotWrapper) {
+        const dot = dotWrapper.querySelector('.dot') as HTMLElement;
+        const label = dotWrapper.querySelector('.dot-label') as HTMLElement;
 
+
+        if (section.wholeSectionId == "section1") {
+          ScrollTrigger.create({
+            trigger: sectionEl,
+            start: 'top center',
+            // end: 'bottom center',
+            // markers: true,
+            onEnter: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onEnterBack: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onLeave: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            },
+            onLeaveBack: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            }
+          });
+        } else if (section.wholeSectionId == "section5") {
+          ScrollTrigger.create({
+            trigger: sectionEl,
+            start: 'top top',
+            end: '+=5000 400%',
+            // markers: true,
+            onEnter: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onEnterBack: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onLeave: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            },
+            onLeaveBack: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            }
+          });
+        } else if (section.wholeSectionId == "section6") {
+          ScrollTrigger.create({
+            trigger: sectionEl,
+            start: 'top top',
+            end: '+=8400 bottom',
+            // markers: true,
+            onEnter: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onEnterBack: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onLeave: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            },
+            onLeaveBack: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            }
+          });
+
+        } else if (section.wholeSectionId == "Product1Container") {
+          ScrollTrigger.create({
+            trigger: sectionEl,
+            start: 'top top',
+            end: '+=6200 bottom',
+            // markers: true,
+            onEnter: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+              label?.classList.replace('text-white', 'text-black');
+            },
+            onEnterBack: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+              label?.classList.replace('text-white', 'text-black');
+            },
+            onLeave: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+              label?.classList.replace('text-black', 'text-white');
+            },
+            onLeaveBack: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+              label?.classList.replace('text-black', 'text-white');
+            }
+          });
+        } else if (section.wholeSectionId == "section8") {
+          ScrollTrigger.create({
+            trigger: sectionEl,
+            start: 'top top',
+            end: '+=2500',
+            // markers: true,
+            onEnter: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onEnterBack: () => {
+              dot?.classList.add('scale-[2.5]');
+              label?.classList.add('opacity-100');
+            },
+            onLeave: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            },
+            onLeaveBack: () => {
+              dot?.classList.remove('scale-[2.5]');
+              label?.classList.remove('opacity-100');
+            }
+          });
+
+        }
+      }
+    });
   }
+
 
   showVideoContainerHandler() {
     this.showVideo = !this.showVideo;

@@ -9,11 +9,13 @@ import { OurMissionComponent } from '../components/our-mission/our-mission.compo
 import { GrandStoryComponent } from '../components/grand-story/grand-story.component';
 import { CommonModule } from '@angular/common';
 import { show_Hide_navANDmenuService } from '../../../shared/services/show-hide-navAndmenu';
+import { FooterComponent } from '../../../sections/footer/footer.component';
 import gsap from 'gsap';
 gsap.registerPlugin(ScrollTrigger);
 @Component({
   selector: 'app-about-us-page',
   imports: [
+    FooterComponent,
     CommonModule,
     OurStoryComponent,
     GrandTechnologyComponent,
@@ -61,6 +63,7 @@ export class AboutUsPageComponent {
         ScrollTrigger.refresh();
       });
     });
+
   }
 
   scrollToSection(sectionId: string) {
