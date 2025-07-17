@@ -257,6 +257,7 @@ export class HomeComponent {
             trigger: sectionEl,
             start: 'top top',
             end: '+=6200 bottom',
+            // markers: true,
             onEnter: () => {
               dot?.classList.add('scale-[2.5]');
               label?.classList.add('opacity-100');
