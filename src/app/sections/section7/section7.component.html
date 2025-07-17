@@ -39,7 +39,8 @@
                 class="col-start-9 row-start-4 col-span-3 row-span-4 pt-5 text-center translate-x-[-124px]">
                 <img id="productLogo" src="/website materials/product logos final/image.png"
                     class="ms-[22px] h-[100px] w-[350px]" alt="ss">
-                <p id="productText" class="col-start-9 row-start-4 col-span-3 row-span-5 text-xl pe-2 font-semibold">
+                <p id="productText"
+                    class="col-start-9 row-start-4 col-span-3 pt-[18px] row-span-5 text-xl pe-2 font-semibold">
                     <span class="text-1">Experience fantasy football like</span>
                     <span class="text-2">never before with Funtasy! Build</span>
                     <span class="text-3">your dream team, make real-time</span>
@@ -60,10 +61,10 @@
                 </app-animated-sequence>
 
                 <!-- </div> -->
-
             </div>
-            <div id="TextLogoContainer2" class="col-start-8 row-start-0 col-span-3 row-span-4 row-start-4 text-center">
-                <img id="productLogo2" src="/website materials/product logos final/logo.svg" class="ms-7 h-35 w-60"
+            <div id="TextLogoContainer2"
+                class="col-start-8 row-start-0 col-span-3 row-span-4 row-start-4 text-center translate-x-[-45px]">
+                <img id="productLogo2" src="/website materials/product logos final/logo.svg" class="ms-[54px] h-35 w-60"
                     alt="ss">
                 <p id="productText2" class="col-start-9 row-start-4 col-span-3 row-span-5 text-2xl pe-2 font-semibold">
                     Reward performance in real time. Incentify tracks tasks, shifts, and productivity—motivating teams
@@ -72,19 +73,25 @@
         </div>
         <div id="Product3Container" (click)="openDrawer(3)"
             class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
-            <div id="productContainer3" class=" col-start-3 row-start-2">
+            <div id="productContainer3" class=" col-start-3 row-start-2 translate-y-[-20px]">
                 <!-- <div class="translate-y-[75px] translate-x-[219px]"> -->
-                <app-animated-sequence componentId="comp3" [imageUrl]="currentImageUrl3" [totalFrames]="48"
+                <!-- <app-animated-sequence componentId="comp3" [imageUrl]="currentImageUrl3" [totalFrames]="48"
                     [frameWidth]="575" [frameHeight]="575" [framesPerRow]="5" [spriteWidth]="2875"
                     [spriteHeight]="5750">
+                </app-animated-sequence> -->
+                <app-animated-sequence componentId="comp3" [imageUrl]="currentImageUrl3" [totalFrames]="48"
+                    [frameWidth]="632.5" [frameHeight]="632.5" [framesPerRow]="5" [spriteWidth]="3162.5"
+                    [spriteHeight]="6325">
                 </app-animated-sequence>
+
+
                 <!-- </div> -->
 
             </div>
             <div id="TextLogoContainer3" class="col-start-8 col-span-3 row-span-4 row-start-4 text-center">
                 <img id="productLogo3" src="./website materials/product logos final/i library .jpg"
-                    class="w-[43%] m-auto" alt="ss">
-                <p id="productText3" class="col-start-9 row-start-4 col-span-3 row-span-5 text-2xl pe-2 font-semibold">
+                    class="w-[56%] m-auto" alt="ss">
+                <p id="productText3" class="col-start-9 row-start-4 col-span-4 row-span-5 text-2xl pe-2 font-semibold">
                     iLibrary gives you access to 70,000+ eBooks with smart features like AI explanations, bookmarks, and
                     translations. Discover new reads, get personal recommendations, and enjoy reading your way.</p>
             </div>
@@ -94,13 +101,24 @@
             class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
             <div class="productContainer4 col-start-3 row-start-2">
                 <!-- <div class="translate-y-[8px] translate-x-[261px]"> -->
-                <app-animated-sequence componentId="comp4" [imageUrl]="currentImageUrl4" [totalFrames]="33"
-                    [frameWidth]="600" [frameHeight]="600" [framesPerRow]="5" [spriteWidth]="3000"
-                    [spriteHeight]="4200">
-                </app-animated-sequence>
+                <!-- <app-animated-sequence componentId="comp4" [imageUrl]="currentImageUrl4" [totalFrames]="33"
+                    [frameWidth]="552" [frameHeight]="647.944" [framesPerRow]="5" [spriteWidth]="2760"
+                    [spriteHeight]="4538.608">
+                </app-animated-sequence> -->
+                <div class="translate-y-[-34px]">
+                    <!-- <app-animated-sequence componentId="comp4" [imageUrl]="currentImageUrl4" [totalFrames]="33"
+                        [frameWidth]="600" [frameHeight]="703.2" [framesPerRow]="5" [spriteWidth]="3000"
+                        [spriteHeight]="4922.4">
+                    </app-animated-sequence> -->
+                    <app-animated-sequence componentId="comp4" [imageUrl]="currentImageUrl4" [totalFrames]="33"
+                        [frameWidth]="552" [frameHeight]="647.944" [framesPerRow]="5" [spriteWidth]="2760"
+                        [spriteHeight]="4538.608">
+                    </app-animated-sequence>
+                </div>
                 <!-- </div> -->
             </div>
-            <div id="TextLogoContainer4" class="col-start-8 col-span-3 row-span-4 row-start-4 text-center">
+            <div id="TextLogoContainer4"
+                class="col-start-7 col-span-3 row-span-4 row-start-3 text-center  translate-x-[13px]">
                 <img id="productLogo4" src="/website materials/product logos final/brainiacsCroped.png"
                     class="ms-14 h-35 w-60" alt="ss">
                 <p id="productText4" class="col-start-9 row-start-4 col-span-3 row-span-5 text-2xl pe-2 font-semibold">
@@ -117,8 +135,8 @@
 
                 <!-- <div class="translate-y-[160px] translate-x-[35px]"> -->
                 <app-animated-sequence class="mt-18" componentId="comp5" [imageUrl]="currentImageUrl5"
-                    [totalFrames]="56" [frameWidth]="637.34375" [frameHeight]="358.9275" [framesPerRow]="4"
-                    [spriteWidth]="2549.375" [spriteHeight]="5025">
+                    [totalFrames]="56" [frameWidth]="796.6796875" [frameHeight]="448.659375" [framesPerRow]="4"
+                    [spriteWidth]="3186.71875" [spriteHeight]="6281.25">
                 </app-animated-sequence>
                 <!-- </div> -->
 
@@ -139,10 +157,12 @@
             class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
             <div class="productContainer6 col-start-6 row-start-4 ">
                 <!-- <div class="translate-y-[5px] translate-x-[278px]"> -->
-                <app-animated-sequence class="" componentId="comp6" [imageUrl]="currentImageUrl6" [totalFrames]="72"
-                    [frameWidth]="900" [frameHeight]="506" [framesPerRow]="4" [spriteWidth]="3600"
-                    [spriteHeight]="9108">
-                </app-animated-sequence>
+                <div class="translate-y-[-127px] translate-x-[-236px]">
+                    <app-animated-sequence class="" componentId="comp6" [imageUrl]="currentImageUrl6" [totalFrames]="72"
+                        [frameWidth]="1125" [frameHeight]="632.5" [framesPerRow]="4" [spriteWidth]="4500"
+                        [spriteHeight]="11385">
+                    </app-animated-sequence>
+                </div>
                 <!-- </div> -->
             </div>
             <div id="TextLogoContainer6" class="col-start-3 row-start-4 col-span-3 row-span-4 text-center">
@@ -161,12 +181,12 @@
         <div id="Product7Container"
             class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 col-span-12 col-start-1 row-start-13 relative">
             <div class="productContainer7 col-start-2 row-start-4 ">
-                <!-- <div class="translate-y-[128px] translate-x-[-3px]"> -->
-                <app-animated-sequence class="" componentId="comp7" [imageUrl]="currentImageUrl7" [totalFrames]="104"
-                    [frameWidth]="900" [frameHeight]="507" [framesPerRow]="4" [spriteWidth]="3600"
-                    [spriteHeight]="13156">
-                </app-animated-sequence>
-                <!-- </div> -->
+                <div class="translate-y-[-3px] translate-x-[-130px]">
+                    <app-animated-sequence class="" componentId="comp7" [imageUrl]="currentImageUrl7"
+                        [totalFrames]="104" [frameWidth]="900" [frameHeight]="506" [framesPerRow]="4"
+                        [spriteWidth]="3600" [spriteHeight]="13156">
+                    </app-animated-sequence>
+                </div>
 
 
 
