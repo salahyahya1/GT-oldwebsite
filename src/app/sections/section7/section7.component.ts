@@ -191,12 +191,14 @@ export class Section7Component {
       ease: 'none',
       duration: 1,
       onStart: () => {
-        gsap.set("#Product1Container", { zIndex: 2, backgroundColor: "white" })
+        setTimeout(() => {
+          gsap.set("#Product1Container", { zIndex: 2, backgroundColor: "white" })
+        }, 1000);
       },
       onComplete: () => {
         this.videoPath = "";
 
-        // gsap.set("#Product1Container", { zIndex: 2, backgroundColor: "white" })
+
       },
       onReverseComplete: () => {
         gsap.set("#Product1Container", { zIndex: 0, backgroundColor: "transparent" })
@@ -218,6 +220,9 @@ export class Section7Component {
         pin: true,
         pinType: 'transform',
         scroller: "#smooth-wrapper",
+        // onEnter: () => {
+        //   gsap.set("#Product1Container", { zIndex: 2, backgroundColor: "white" })
+        // },
         // onLeave: () => {
         //   this.disableClickEvent();
         // },
@@ -228,6 +233,12 @@ export class Section7Component {
         //   this.disableClickEvent();
         // },
       }
+      // , onStart: () => {
+      //   gsap.set("#Product1Container", { zIndex: 2, backgroundColor: "white" })
+      // }
+      // , onReverseComplete: () => {
+      //   gsap.set("#Product1Container", { zIndex: 0, backgroundColor: "transparent" })
+      // }
     });
 
     // Optimized product triggers with reduced redundancy

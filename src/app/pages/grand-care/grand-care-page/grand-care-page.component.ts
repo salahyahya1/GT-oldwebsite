@@ -26,10 +26,10 @@ export class GrandCarePageComponent {
 
   visibilityState: 'visible' | 'invisible' = 'visible';
   sections = [
-    { id: 'grandCare', label: 'grand care', wholeSectionId: "grandCare" },
+    { id: 'grandCare', label: 'Grand Care', wholeSectionId: "grandCare" },
     { id: 'section5Text2', label: 'Numbers', wholeSectionId: "section5Text2" },
-    { id: 'text1', label: 'Divisions', wholeSectionId: "text1" },
-    { id: 'CircleButton', label: 'Our Srves', wholeSectionId: "CircleButton" }
+    { id: 'text1', label: 'Why Grand Care', wholeSectionId: "text1" },
+    { id: 'CircleButton', label: 'Services', wholeSectionId: "CircleButton" }
   ];
 
   ngAfterViewInit(): void {
