@@ -280,6 +280,7 @@ export class Section4Component {
   characters2: string[] = [];
   private section4Timeline!: GSAPTimeline;
   videoid: number = -1;
+  splitText!: SplitText;
   appreadstatus: number = 1
   @ViewChildren('charSpan2') charSpans!: QueryList<ElementRef>;
   // @ViewChild('readButtonTrigger', { static: true }) readButtonTrigger!: ElementRef
@@ -303,6 +304,7 @@ export class Section4Component {
     if (this.section4Timeline) {
       this.section4Timeline.kill();
     }
+
     //main timeLine
     this.section4Timeline = gsap.timeline({
       id: 'section4TL',
@@ -348,7 +350,7 @@ export class Section4Component {
     this.section4Timeline.fromTo(
       '#section4Text',
       { opacity: 0, yPercent: 700, filter: 'blur(20px)', visibility: 'hidden' },
-      { opacity: 1, yPercent: 0, filter: 'blur(0px)', visibility: 'visible', duration: 0.7, ease: 'power2.inOut', onComplete: () => { this.videoid = 0 } }
+      { opacity: 1, yPercent: 0, filter: 'blur(0px)', visibility: 'visible', duration: 0.7, ease: 'power2.inOut' }
     );
 
     // 3. First circle animation (100% to 65%)
@@ -358,7 +360,7 @@ export class Section4Component {
     //   { drawSVG: '65% 100%', duration: 1, onStart: () => { this.videoid = 0 } },
     // );
 
-    // 4. section4Text2 comes from down
+    // 4. section4Text2 comes from down 
     this.section4Timeline.fromTo(
       '#section4Text2',
       { opacity: 0, yPercent: 700, filter: 'blur(20px)', visibility: 'hidden' },
@@ -384,7 +386,7 @@ export class Section4Component {
     this.section4Timeline.fromTo(
       '#section4Text2',
       { opacity: 1, yPercent: 0, filter: 'blur(0px)' },
-      { opacity: 0, yPercent: -300, filter: 'blur(20px)', ease: 'power2.inOut', duration: 0.5 }
+      { opacity: 0, yPercent: -300, filter: 'blur(20px)', ease: 'power2.inOut', duration: 0.5, onStart: () => { this.videoid = 0 } }
     );
 
 
@@ -425,9 +427,26 @@ export class Section4Component {
     //   { attr: { r: 230 } },
     //   { attr: { r: 260, cy: 255 }, duration: 1 }
     // ).add('circleText');;
-    this.section4Timeline.add('circleText');;
+
     // 11. Text sequence
-    this.animateTextSequence(this.section4Timeline, 'circleText');
+    this.section4Timeline.add('circleText');;
+    // this.animateTextSequence(this.section4Timeline, 'circleText');
+    document.fonts.ready.then(() => {
+      this.splitText = new SplitText('#CircleText2 h2', {
+        type: 'words,chars',
+        charsClass: 'char',
+        wordsClass: 'word',
+        linesClass: 'line',
+        preserveSpaces: true
+      });
+
+      requestAnimationFrame(() => {
+        this.section4Timeline.add('circleText');
+        this.animateTextSequence(this.section4Timeline, 'circleText');
+
+        requestAnimationFrame(() => ScrollTrigger.refresh());
+      });
+    });
   }
 
   animateTextSequence(tl: GSAPTimeline, startLabel: string) {
@@ -452,20 +471,15 @@ export class Section4Component {
     tl.set('#CircleText2', { opacity: 1 }, startLabel);
 
     document.fonts.ready.then(() => {
-      const split = new SplitText('#CircleText2 h2', {
-        type: 'words,chars',
-        charsClass: 'char',
-        wordsClass: 'word',
-        linesClass: 'line',
-        preserveSpaces: true
-      });
+
       tl.fromTo(
-        split.chars,
+        this.splitText.chars,
         { opacity: 0 },
         { opacity: 1, duration: 0, stagger: 0.01 },
         `${startLabel}+=${(elements2.length * 0.04)}`
       );
     });
+    ScrollTrigger.refresh();
   }
 
 

@@ -21,8 +21,12 @@
     }
 }
 
+// #CircleText2 {
+//     opacity: 0;
+// }
 #CircleText2 {
     opacity: 0;
+    transition: opacity 0.5s ease;
 }
 
 #section4Text2,
