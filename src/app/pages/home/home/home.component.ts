@@ -94,7 +94,7 @@ export class HomeComponent {
     { id: 'section5Text1', label: 'Numbers', wholeSectionId: "section5" },
     { id: 'CircleButton', label: 'Divisions', wholeSectionId: "section6" },
     { id: 'CircleButton2', label: 'Products', wholeSectionId: "Product1Container" },
-    { id: 'section8', label: 'Partners', wholeSectionId: "section8" },
+    { id: 'section8Text2', label: 'Partners', wholeSectionId: "section8" },
   ];
   ngAfterViewInit(): void {
 
@@ -113,32 +113,32 @@ export class HomeComponent {
     });
 
     this.smootherService.setSmoother(smoother);
-    const dot = document.getElementById('dot-' + this.sections[0].wholeSectionId)?.querySelector('.dot') as HTMLElement;
-    const label = document.getElementById('dot-' + this.sections[0].wholeSectionId)?.querySelector('.dot-label') as HTMLElement;
-    if (this.sections[0].wholeSectionId == "section4") {
-      ScrollTrigger.create({
-        trigger: this.sections[0].wholeSectionId,
-        start: '-100% center',
-        // end: 'bottom center',
-        // markers: true,
-        onEnter: () => {
-          dot?.classList.add('scale-[2.5]');
-          label?.classList.add('opacity-100');
-        },
-        onEnterBack: () => {
-          dot?.classList.add('scale-[2.5]');
-          label?.classList.add('opacity-100');
-        },
-        onLeave: () => {
-          dot?.classList.remove('scale-[2.5]');
-          label?.classList.remove('opacity-100');
-        },
-        onLeaveBack: () => {
-          dot?.classList.remove('scale-[2.5]');
-          label?.classList.remove('opacity-100');
-        }
-      });
-    }
+    // const dot = document.getElementById('dot-' + this.sections[0].wholeSectionId)?.querySelector('.dot') as HTMLElement;
+    // const label = document.getElementById('dot-' + this.sections[0].wholeSectionId)?.querySelector('.dot-label') as HTMLElement;
+    // if (this.sections[0].wholeSectionId == "section4") {
+    //   ScrollTrigger.create({
+    //     trigger: this.sections[0].wholeSectionId,
+    //     start: 'bottom center',
+    //     // end: 'bottom center',
+    //     markers: true,
+    //     onEnter: () => {
+    //       dot?.classList.add('scale-[2.5]');
+    //       label?.classList.add('opacity-100');
+    //     },
+    //     onEnterBack: () => {
+    //       dot?.classList.add('scale-[2.5]');
+    //       label?.classList.add('opacity-100');
+    //     },
+    //     onLeave: () => {
+    //       dot?.classList.remove('scale-[2.5]');
+    //       label?.classList.remove('opacity-100');
+    //     },
+    //     onLeaveBack: () => {
+    //       dot?.classList.remove('scale-[2.5]');
+    //       label?.classList.remove('opacity-100');
+    //     }
+    //   });
+    // }
   }
 
   toggleNavbar() {
@@ -158,7 +158,7 @@ export class HomeComponent {
     if (target) {
       const smoother = (window as any).ScrollSmoother?.get?.();
       if (smoother) {
-        // لو ScrollSmoother شغال استخدم scrollTo بتاعه
+        // لو ScrollSmoother شغال استخدم scrollTo بتاعهف
         smoother.scrollTo(target, true, "top");
       } else {
         // استخدم gsap scrollTo العادي
@@ -185,11 +185,11 @@ export class HomeComponent {
 
         if (section.wholeSectionId == "section4") {
           ScrollTrigger.create({
-            trigger: this.sections[0].id,
-            start: '-100% center',
+            trigger: this.sections[0].wholeSectionId,
+            start: 'top center',
             end: '+=7050',
             // end: 'bottom center',
-            // markers: true,
+            markers: true,
             onEnter: () => {
               dot?.classList.add('scale-[2.5]');
               label?.classList.add('opacity-100');
