@@ -544,25 +544,31 @@ export class Section7Component {
     if (!this.leftSideDrawerRef4) return;
     console.log("changed");
     ScrollTrigger.create({
-      trigger: '.drawer1-section3',
+      trigger: '.drawer4-section3',
       start: 'top center',
       end: 'bottom center',
       // markers: true,
-      scroller: '#drawer1ScrollContainer',
+      scroller: '#drawer4ScrollContainer',
       onEnter: () => {
         const image = this.leftSideDrawerRef4.nativeElement;
         image.src =
-          './products/FUNTASY/mockups/MOCKUP (1).jpg';
-        image.classList.add('special-style')
-        console.log(image.classList);
+          './products/brainiacs/MOCKUPS/MOCKUP (1).jpg';
+        image.classList.remove('translate-x-[-378px]')
+        image.classList.remove('translate-y-[-81px]')
+        image.classList.add('translate-x-[-396px]')
+        image.classList.add('translate-y-[-50px]')
+        image.classList.add('w-[80%]')
 
       },
       onLeaveBack: () => {
         const image = this.leftSideDrawerRef4.nativeElement;
         image.src =
-          './products/FUNTASY/mockups/MOCKUP (2).jpg';
-
-        image.classList.remove('special-style');
+          './products/brainiacs/MOCKUPS/MOCKUP (2).jpg';
+        image.classList.add('translate-x-[-378px]')
+        image.classList.add('translate-y-[-81px]')
+        image.classList.remove('translate-x-[-396px]')
+        image.classList.remove('translate-y-[-50px]')
+        image.classList.remove('w-[80%]')
       },
       // scroller: '#smooth-wrapper',
       // markers: true,

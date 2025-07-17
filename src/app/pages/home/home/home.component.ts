@@ -189,7 +189,7 @@ export class HomeComponent {
             start: 'top center',
             end: '+=7050',
             // end: 'bottom center',
-            markers: true,
+            // markers: true,
             onEnter: () => {
               dot?.classList.add('scale-[2.5]');
               label?.classList.add('opacity-100');
