@@ -36,7 +36,6 @@ export class FollowMouseButtonComponent implements AfterViewInit {
   onClick() {
     this.playClicked.emit();
 
-    console.log("dnsnd");
 
   }
 }

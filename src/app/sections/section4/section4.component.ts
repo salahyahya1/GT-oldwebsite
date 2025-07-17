@@ -279,7 +279,7 @@ export class Section4Component {
   fullText = 'More Than Tech';
   characters2: string[] = [];
   private section4Timeline!: GSAPTimeline;
-  videoid: number = 1
+  videoid: number = -1;
   appreadstatus: number = 1
   @ViewChildren('charSpan2') charSpans!: QueryList<ElementRef>;
   // @ViewChild('readButtonTrigger', { static: true }) readButtonTrigger!: ElementRef

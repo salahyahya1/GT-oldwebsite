@@ -39,7 +39,7 @@ export class Section1Component {
     "is" // 5
   ]
   interator = 0;
-  play = 1
+  play!: number;
   ngOnInit() {
     // Split string into array of characters, preserving spaces
     this.characters = this.fullText.split('')
@@ -176,7 +176,7 @@ export class Section1Component {
                           scale: 2.5,
                           visibility: "visible",
                           onComplete: () => {
-                            this.play = 0
+                            this.play = 1
                           }
                         })
                       }
