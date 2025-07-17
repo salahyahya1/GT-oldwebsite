@@ -4,13 +4,16 @@ import { MenubarComponent } from './core/components/menubar/menubar.component';
 import { NavbarComponent } from './core/components/navbar/navbar.component';
 import { show_Hide_navANDmenuService } from './shared/services/show-hide-navAndmenu'
 import { CommonModule } from '@angular/common';
+import { AiChatbotComponent } from './shared/ai-chatbot/ai-chatbot.component';
+
 @Component({
   selector: 'app-root',
   imports: [
     RouterModule,
     MenubarComponent,
     NavbarComponent,
-    CommonModule
+    CommonModule,
+    AiChatbotComponent
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'

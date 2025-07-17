@@ -1,0 +1,219 @@
+<!-- Floating Chat Button - Just Robot Head -->
+<div class="chatbot-toggle" 
+     [class.active]="isOpen" 
+     (click)="toggleChat()"
+     *ngIf="!isOpen">
+  
+  <!-- Animated Robot Head Only -->
+  <div class="robot-head-only">
+    <div class="robot-head-container">
+      <div class="robot-head-main">
+        <div class="robot-face">
+          <div class="robot-eyes">
+            <div class="robot-eye left-eye">
+              <div class="eye-pupil" [ngStyle]="getRobotEyeStyle('left')"></div>
+              <div class="eye-shine"></div>
+            </div>
+            <div class="robot-eye right-eye">
+              <div class="eye-pupil" [ngStyle]="getRobotEyeStyle('right')"></div>
+              <div class="eye-shine"></div>
+            </div>
+          </div>
+          <div class="robot-mouth">
+            <div class="mouth-line"></div>
+          </div>
+        </div>
+        <div class="robot-antenna">
+          <div class="antenna-base"></div>
+          <div class="antenna-tip"></div>
+        </div>
+      </div>
+      <div class="robot-body">
+        <div class="body-panel"></div>
+        <div class="body-lights">
+          <div class="light light-1"></div>
+          <div class="light light-2"></div>
+          <div class="light light-3"></div>
+        </div>
+      </div>
+      
+      <!-- Holographic Rings -->
+      <div class="holographic-ring ring-1"></div>
+      <div class="holographic-ring ring-2"></div>
+      <div class="holographic-ring ring-3"></div>
+    </div>
+  </div>
+  
+  <div class="notification-badge" *ngIf="messages.length > 1">{{messages.length - 1}}</div>
+  
+  <!-- Particle System for Button -->
+  <div class="button-particles">
+    <div class="particle" *ngFor="let i of [1,2,3,4,5]"></div>
+  </div>
+</div>
+
+<!-- Backdrop Blur Overlay -->
+<div class="chatbot-backdrop" *ngIf="isOpen" (click)="toggleChat()"></div>
+
+<!-- Chat Window -->
+<div class="chatbot-container" *ngIf="isOpen" #chatContainer>
+  <div class="chatbot-window" [class.minimized]="isMinimized">
+    
+    <!-- Header -->
+    <div class="chatbot-header">
+      <div class="header-info">
+        <div class="ai-avatar">
+          <div class="avatar-inner">
+            <!-- Enhanced 3D Robot Character -->
+            <div class="enhanced-robot-avatar" #robotHead>
+              <div class="robot-head">
+                <div class="robot-face">
+                  <div class="robot-eyes">
+                    <div class="robot-eye left-eye">
+                      <div class="eye-pupil" [ngStyle]="getRobotEyeStyle('left')"></div>
+                      <div class="eye-shine"></div>
+                    </div>
+                    <div class="robot-eye right-eye">
+                      <div class="eye-pupil" [ngStyle]="getRobotEyeStyle('right')"></div>
+                      <div class="eye-shine"></div>
+                    </div>
+                  </div>
+                  <div class="robot-mouth">
+                    <div class="mouth-line"></div>
+                  </div>
+                </div>
+                <div class="robot-antenna">
+                  <div class="antenna-base"></div>
+                  <div class="antenna-tip"></div>
+                </div>
+              </div>
+              <div class="robot-body">
+                <div class="body-panel"></div>
+                <div class="body-lights">
+                  <div class="light light-1"></div>
+                  <div class="light light-2"></div>
+                  <div class="light light-3"></div>
+                </div>
+              </div>
+              
+              <!-- 3D Holographic Effect -->
+              <div class="holographic-ring ring-1"></div>
+              <div class="holographic-ring ring-2"></div>
+              <div class="holographic-ring ring-3"></div>
+            </div>
+          </div>
+        </div>
+        <div class="header-text">
+          <h3>GT Robot Assistant</h3>
+          <span class="status">
+            <div class="status-dot"></div>
+            <span class="status-text">Online</span>
+          </span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="minimize-btn" (click)="minimizeChat()" title="Minimize">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 12L18 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="close-btn" (click)="toggleChat()" title="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Messages Area -->
+    <div class="messages-container" #messagesContainer *ngIf="!isMinimized">
+      <div class="messages-list">
+        
+        <!-- Messages -->
+        <div *ngFor="let message of messages" 
+             class="message" 
+             [class.user-message]="message.isUser"
+             [class.ai-message]="!message.isUser"
+             [class.entering]="message.animationState === 'entering'">
+          
+          <div class="message-avatar" *ngIf="!message.isUser">
+            <div class="ai-avatar-small">
+              <div class="small-robot">
+                <div class="small-robot-head">
+                  <div class="small-eyes">
+                    <div class="small-eye"></div>
+                    <div class="small-eye"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="message-content">
+            <div class="message-bubble" [innerHTML]="formatMessage(message.text)">
+            </div>
+            <div class="message-time">
+              {{ message.timestamp | date:'HH:mm' }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="message ai-message typing-message" *ngIf="isTyping">
+          <div class="message-avatar">
+            <div class="ai-avatar-small">
+              <div class="small-robot">
+                <div class="small-robot-head">
+                  <div class="small-eyes">
+                    <div class="small-eye"></div>
+                    <div class="small-eye"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="message-content">
+            <div class="message-bubble typing-bubble">
+              <div class="typing-indicator">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-container" *ngIf="!isMinimized">
+      <div class="input-wrapper">
+        <textarea 
+          [(ngModel)]="currentMessage"
+          (keydown)="onKeyPress($event)"
+          placeholder="Type your message..."
+          class="message-input"
+          rows="1"
+          [disabled]="isProcessing"></textarea>
+        <button 
+          class="send-btn" 
+          (click)="sendMessage()"
+          [disabled]="!currentMessage.trim() || isTyping || isProcessing"
+          [class.processing]="isProcessing">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="input-footer">
+        <span class="powered-by">Powered by GT AI</span>
+        <span class="processing-indicator" *ngIf="isProcessing">Processing...</span>
+      </div>
+    </div>
+
+  </div>
+  
+  <!-- Particle System Container -->
+  <div class="particle-container" #particleContainer></div>
+</div> 
