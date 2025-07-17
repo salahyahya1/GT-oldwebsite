@@ -27,9 +27,9 @@ export class GrandCarePageComponent {
   visibilityState: 'visible' | 'invisible' = 'visible';
   sections = [
     { id: 'grandCare', label: 'grand care', wholeSectionId: "grandCare" },
-    { id: 'section5', label: 'Numbers', wholeSectionId: "section5" },
-    { id: 'grandCare2', label: 'Divisions', wholeSectionId: "grandCare2" },
-    { id: 'CareSrves', label: 'Our Srves', wholeSectionId: "Care Srves" }
+    { id: 'section5Text2', label: 'Numbers', wholeSectionId: "section5Text2" },
+    { id: 'text1', label: 'Divisions', wholeSectionId: "text1" },
+    { id: 'CircleButton', label: 'Our Srves', wholeSectionId: "CircleButton" }
   ];
 
   ngAfterViewInit(): void {
@@ -94,7 +94,7 @@ export class GrandCarePageComponent {
               label?.classList.remove('opacity-100');
             }
           });
-        } else if (section.wholeSectionId == "section5") {
+        } else if (section.wholeSectionId == "section5Text2") {
           ScrollTrigger.create({
             trigger: sectionEl,
             start: 'top top',
