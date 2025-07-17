@@ -41,15 +41,15 @@ export class OurServicesComponent {
     if (window.innerWidth > 1199) {
       this.start = 400;
       this.mide = 150;
-      this.end = -50;
+      this.end = -60;
     } else if (window.innerWidth <= 1199 && window.innerWidth > 991) {
       this.start = 400;
       this.mide = 100;
-      this.end = -50;
+      this.end = -60;
     } else if (window.innerWidth <= 991 && window.innerWidth > 768) {
       this.start = 400;
       this.mide = 110;
-      this.end = -50;
+      this.end = -60;
     } else if (window.innerWidth <= 768) {
       this.start = 500;
       this.mide = 90;

@@ -1,5 +1,5 @@
 <div id="grandCare2">
-    <app-background-video videoPath="./grand-care/ed1 f.mp4">
+    <!-- <app-background-video videoPath="./grand-care/ed1 f.mp4">
         <section class="col-span-12 row-span-12 row-start-3" id="grandCareSection">
             <h1>Why <span>Grand Care</span></h1>
             <div class="contianer">
@@ -18,5 +18,33 @@
             </div>
             <img src="/grand-care/Footage 2 trans element 2.gif" alt="">
         </section>
-    </app-background-video>
+    </app-background-video> -->
+    <div class="video-container w-screen h-screen">
+        <video id="videoBackground" #videoBackground muted loop playsinline>
+            <source src="./grand-care/ed1 f.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="h-[111vh] w-[50%] z-[-5] bg-[#292725] top-[-10.8%] right-0" style="position: absolute;"></div>
+        <div class="content grid grid-cols-12 grid-rows-12 gap-1 w-full h-full">
+            <section class="col-span-12 row-span-12 row-start-3" id="grandCareSection">
+                <h1>Why <span>Grand Care</span></h1>
+                <div class="contianer">
+                    <div id="text1">
+                        <h2>Flexibility</h2>
+                        <p>We adapt to clients’ needs, offering project based and long-term contracts business models
+                        </p>
+                    </div>
+                    <div id="text2">
+                        <h2>Domain Expertise</h2>
+                        <p>Over 15 years of experience in multiple industries </p>
+                    </div>
+                    <div id="text3">
+                        <h2>Customized Solutions</h2>
+                        <p>unique solutions customized to serve your needs</p>
+                    </div>
+                </div>
+                <img src="/grand-care/Footage 2 trans element 2.gif" id="grandTechImage" alt="">
+            </section>
+        </div>
+    </div>
 </div>

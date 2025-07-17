@@ -11,8 +11,8 @@ section {
 
     h1 {
         width: fit-content;
-        margin: 0 0 6rem 25rem;
-        font-size: 50px;
+        margin: 0 0 6rem 11rem;
+        font-size: 67px;
         font-weight: 700;
         position: relative;
         z-index: 99999;
@@ -105,4 +105,34 @@ img {
     left: 0;
     object-fit: cover;
     z-index: 999;
+}
+
+
+.video-container {
+    position: relative;
+    width: 100%;
+    // overflow: hidden;
+}
+
+video {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    z-index: -1;
+    object-fit: cover;
+    // object-position: -50% 60%;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+}
+
+#videoBackground {
+    transform: translateX(-352px);
+    overflow: visible;
+}
+
+#grandTechImage {
+    transform: translateX(-349px);
 }
