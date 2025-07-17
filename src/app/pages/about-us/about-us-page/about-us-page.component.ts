@@ -36,7 +36,7 @@ export class AboutUsPageComponent {
     { id: 'ceoLetter', label: 'CEO Letter', wholeSectionId: 'ceoLetter' },
     { id: 'ourMission', label: 'Our Mission', wholeSectionId: 'ourMission' },
     // { id: 'vision', label: 'Vision', wholeSectionId: 'vision' },
-    { id: 'ourValuesText1', label: 'Values', wholeSectionId: 'ourValues' },
+    { id: 'ourValuesText1', label: 'Our Values', wholeSectionId: 'ourValues' },
     { id: 'teamFamilyTitle', label: 'GT Family', wholeSectionId: 'teamFamily' },
   ];
 
