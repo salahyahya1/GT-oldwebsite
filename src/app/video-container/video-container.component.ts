@@ -14,7 +14,7 @@ export class VideoContainerComponent implements OnInit {
 
   ngOnInit() {
     // Set the video source only when the modal is opened
-    this.videoSrc = '/website materials/GT Video.mp4';
+    this.videoSrc = '/website materials/bb.mp4';
   }
 
   closeModal() {
