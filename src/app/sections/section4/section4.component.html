@@ -1,9 +1,15 @@
-<div id="section4" class="relative  ">
-  <div class="content ">
-    <app-video-background class="col-span-12 col-start-1 row-start-1 row-end-12"
-      videoPath="./website materials/footages/Nested Sequence 082 (1).mp4" [videoNumber]="videoid">
-      <p id="section4Text" class="text-white text-6xl ps-2 row-start-3 col-span-6 col-start-3 font-bold">The Grand
-        Beginning
+<div id="section4" class="relative">
+  <div class="content">
+    <app-video-background
+      class="col-span-12 col-start-1 row-start-1 row-end-12"
+      videoPath="./website materials/footages/Nested Sequence 082 (1).mp4"
+      [videoNumber]="videoid"
+    >
+      <p
+        id="section4Text"
+        class="text-white text-6xl ps-2 row-start-3 col-span-6 col-start-3 font-bold"
+      >
+        The Grand Beginning
         <!-- <span
           id="fourth" class="relative inline-block">&nbsp;—
         </span> -->
@@ -14,27 +20,35 @@
                 style="transform: rotate(-90deg); transform-origin: center;" />
         </svg> -->
 
-      <p id="section4Text2" class="text-white text-3xl row-start-6 col-span-5 col-start-7">
-        Founded in 2005 with a small team and a big belief: that technology could reshape the world. From those first
-        lines of code, Grand grew—crossing borders, transforming industries, and changing lives—into something far
-        greater than just tech.
+      <p
+        id="section4Text2"
+        class="text-white text-3xl row-start-6 col-span-5 col-start-7"
+      >
+        Founded in 2005 with a small team and a big belief: that technology
+        could reshape the world. From those first lines of code, Grand
+        grew—crossing borders, transforming industries, and changing lives—into
+        something far greater than just tech.
       </p>
-      <div id="CircleTextContainer"
-        class="text-white text-center row-start-5 col-span-6 col-start-4 px-[74px] ms-[-11px] z-[5]">
+      <div
+        id="CircleTextContainer"
+        class="text-white text-center row-start-5 col-span-6 col-start-4 px-[74px] ms-[-11px] z-[5]"
+      >
         <div id="CircleText1">
           <h1 class="w-full h-full text-5xl font-bold pb-[15px]">
-            <span #charSpan2 class="char" *ngFor="let char of characters2">{{ char }}</span>
+            <span #charSpan2 class="char" *ngFor="let char of characters2">{{
+              char
+            }}</span>
           </h1>
         </div>
         <div id="CircleText2">
           <h2 class="w-full h-full pb-2 text-3xl">
-            Grand exists to move the world forward—connecting nations, scaling businesses, and empowering people. Our
-            work goes beyond code, shaping how the world lives, works, and grows.</h2>
+            Grand exists to move the world forward—connecting nations, scaling
+            businesses, and empowering people. Our work goes beyond code,
+            shaping how the world lives, works, and grows.
+          </h2>
         </div>
       </div>
     </app-video-background>
-
-
   </div>
   <!-- <div class="image">
 
@@ -43,7 +57,6 @@
       <app-read-button [textColor]="'text-white'" [opacity]="appreadstatus" class="translate-y-176"></app-read-button>
     </div>
   </div> -->
-
 </div>
 <!-- <div class="h-[100vh] grid grid-cols-12 grid-rows-12 gap-0.5 gy-2 w-full">
     <img src="/website materials/Untitled-4-10 1.jpg" class="h-[100vh] w-[800px]">
