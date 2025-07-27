@@ -28,7 +28,7 @@ export class MediaLoaderService {
     progress: 0,
     message: ''
   });
-
+loadend:boolean=false;
   public loader$ = this.loaderSubject.asObservable();
 
   // قائمة بجميع الصور والفيديوهات في الموقع
@@ -155,6 +155,7 @@ export class MediaLoaderService {
     });
 
     this.loadAllMedia();
+this.loadend=true;
   }
 
   private loadAllMedia() {

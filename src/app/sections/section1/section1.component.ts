@@ -14,6 +14,7 @@ gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 // gsap.registerPlugin(ScrollTrigger);
 import { timer } from 'rxjs';
 import { TriangleBgComponent } from './triangle-bg/triangle-bg.component';
+import { MediaLoaderService } from '../../shared/services/media_loader.service';
 @Component({
   selector: 'app-section1',
   imports: [CommonModule, VideoBackgroundComponent, AnimatedSequenceComponent, TriangleBgComponent],
@@ -25,7 +26,7 @@ export class Section1Component {
   characters: string[] = [];
   private sectionId = 'section1';
   private ctx!: gsap.Context;
-  constructor(private animationService: AnimationControlService, private robotControlService: RobotControlService) { }
+  constructor(private animationService: AnimationControlService, private robotControlService: RobotControlService,   private mediaLoaderService: MediaLoaderService) { }
   @ViewChildren(AnimatedSequenceComponent) animatedSequences!: QueryList<AnimatedSequenceComponent>;
   @ViewChildren('charSpan') charSpans!: QueryList<ElementRef>;
   @ViewChild('grandText', { static: false }) grandTextEl!: ElementRef;
@@ -53,7 +54,7 @@ export class Section1Component {
 
 
     requestAnimationFrame(() => {
-      this.initAnimations();
+    this.checkWhenReady()
     });
   }
   initAnimations() {
@@ -506,6 +507,18 @@ export class Section1Component {
     }
 
     console.log("section1 destroyed and animations cleared");
+  }
+
+  checkWhenReady() {
+    const check = () => {
+      if (this.mediaLoaderService.loadend === true) {
+        this.initAnimations();
+      } else {
+        requestAnimationFrame(check); // استمر في التشيك
+      }
+    };
+  
+    requestAnimationFrame(check); // ابدأ التشيك
   }
 
 }
