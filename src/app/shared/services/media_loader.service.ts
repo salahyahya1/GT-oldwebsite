@@ -218,23 +218,60 @@ this.loadend=true;
     img.src = src;
   }
 
-  private loadVideo(src: string, index: number) {
-    const video = document.createElement('video');
-    video.muted = true;
-    video.preload = 'auto';
+//   private loadVideo(src: string, index: number) {
+//     const video = document.createElement('video');
+//     video.muted = true;
+//     video.preload = 'auto';
   
-    video.oncanplaythrough = () => {
-      this.mediaItems[index].loaded = true;
-    };
+//     video.oncanplaythrough = () => {
+//       this.mediaItems[index].loaded = true;
+//     };
   
-    video.onerror = () => {
+//     video.onerror = () => {
+//       this.mediaItems[index].error = true;
+//       this.mediaItems[index].loaded = true;
+//     };
+  
+//     video.src = src;
+//   }
+
+private async loadVideo(src: string, index: number) {
+    try {
+      const response = await fetch(src);
+      
+      if (!response.ok) throw new Error('فشل التحميل');
+  
+      const blob = await response.blob();
+  
+      // إنشاء فيديو من الـ Blob
+      const videoUrl = URL.createObjectURL(blob);
+      const video = document.createElement('video');
+  
+      video.muted = true;
+      video.preload = 'auto';
+      video.src = videoUrl;
+  
+      // ننتظر لحد ما يجهز
+      video.oncanplaythrough = () => {
+        this.mediaItems[index].loaded = true;
+        URL.revokeObjectURL(videoUrl); // تنظيف بعد التحميل
+      };
+  
+      video.onerror = () => {
+        this.mediaItems[index].error = true;
+        this.mediaItems[index].loaded = true;
+        URL.revokeObjectURL(videoUrl);
+      };
+  
+      // نجبر المتصفح على تحميل الفيديو ببدء التشغيل ثم إيقافه
+      video.load();
+    } catch (error) {
       this.mediaItems[index].error = true;
       this.mediaItems[index].loaded = true;
-    };
-  
-    video.src = src;
+      console.error('Error loading video:', error);
+    }
   }
-
+  
   getLoadingState() {
     return this.loaderSubject.value;
   }
