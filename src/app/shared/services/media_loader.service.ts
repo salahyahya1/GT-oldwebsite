@@ -195,6 +195,7 @@ this.loadend=true;
             progress: 100,
             message: 'Downloaded successfully!'
           });
+          this.loadend = true;
         }, 2000);
       }
     };
@@ -220,17 +221,17 @@ this.loadend=true;
   private loadVideo(src: string, index: number) {
     const video = document.createElement('video');
     video.muted = true;
-    video.preload = 'metadata';
-    
-    video.onloadedmetadata = () => {
+    video.preload = 'auto';
+  
+    video.oncanplaythrough = () => {
       this.mediaItems[index].loaded = true;
     };
-    
+  
     video.onerror = () => {
       this.mediaItems[index].error = true;
       this.mediaItems[index].loaded = true;
     };
-    
+  
     video.src = src;
   }
 
