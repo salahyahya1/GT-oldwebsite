@@ -1,7 +1,11 @@
-<div [ngClass]="{
+<app-media-loader></app-media-loader>
+<div
+  [ngClass]="{
     'opacity-100 pointer-events-auto': visibilityState === 'visible',
     'opacity-0 pointer-events-none': visibilityState === 'invisible'
-  }" class="transition-opacity duration-500 ease-in-out">
+  }"
+  class="transition-opacity duration-500 ease-in-out"
+>
   <app-navbar></app-navbar>
   <app-menubar></app-menubar>
 </div>

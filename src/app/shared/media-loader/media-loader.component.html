@@ -1,0 +1,32 @@
+<div *ngIf="isLoading" class="media-loader-overlay">
+  <div class="media-loader-container">
+    <div class="loader-content">
+      <!-- Logo -->
+      <div class="logo-container">
+        <img
+          src="./website materials/loading.gif"
+          alt="Grand Technology"
+          class="logo"
+        />
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-section">
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="progress"></div>
+        </div>
+        <p class="progress-text">{{ message }}</p>
+      </div>
+
+      <!-- Loading Animation -->
+      <div class="loading-animation">
+        <div class="spinner"></div>
+      </div>
+
+      <!-- Loading Tips -->
+      <div class="loading-tips">
+        <p class="tip-text">{{ currentTip }}</p>
+      </div>
+    </div>
+  </div>
+</div>
