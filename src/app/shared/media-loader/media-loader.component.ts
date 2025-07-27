@@ -35,7 +35,6 @@ export class MediaLoaderComponent implements OnInit {
       
       // تغيير النص حسب النسبة المئوية
       this.updateTip();
-
     });
   }
 
