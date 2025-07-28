@@ -50,9 +50,6 @@ export class Section1Component {
   }
 
   ngAfterViewInit(): void {
-
-
-
     requestAnimationFrame(() => {
     this.checkWhenReady()
     });

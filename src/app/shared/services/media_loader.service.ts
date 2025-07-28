@@ -248,7 +248,7 @@ private async loadVideo(src: string, index: number) {
       const video = document.createElement('video');
   
       video.muted = true;
-      video.preload = 'auto';
+      video.preload = 'metadata';
       video.src = videoUrl;
   
       // ننتظر لحد ما يجهز
