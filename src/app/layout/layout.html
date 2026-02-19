@@ -15,8 +15,9 @@
   [crossEnabled]="true"
   [crossEveryX]="1"
   [crossEveryY]="1"
-  [crossSize]="14"
-  [crossOpacity]="0.75"
+  [crossSize]="22"
+  [crossLineWidth]="1.5"
+  [crossOpacity]="0.9"
 
   [tracerEnabled]="true"
   [tracerMode]="'lines'"
@@ -24,15 +25,18 @@
   [tracerThickness]="2.5"
   [tracerGlowBlur]="22"
   [tracerOpacity]="1.0"
-  [tracerTailLength]="280"
+  [tracerTailLength]="300"
+
+  [tracersPerLine]="2"
+  [tracerRandomize]="true"
+  [tracerMinSpeed]="120"
+  [tracerMaxSpeed]="380"
+  [tracerMinTailRatio]="1.0"
+  [tracerMaxTailRatio]="1.0"
+  [tracerFullLine]="true"
 
   [colTracerDelays]="[0, 0.8, 1.6, 2.4, 3.2, 4.0]"
-  [colTracerSpeeds]="[]"
-  [colTracerDirections]="[-1, 1, -1, 1, -1, 1]"
-
-  [rowTracerDelays]="[0, 1.2, 2.4, 3.6]"
-  [rowTracerSpeeds]="[]"
-  [rowTracerDirections]="[-1, 1, -1, 1]">
+  [rowTracerDelays]="[0, 1.2, 2.4, 3.6]">
 </app-gt-grid-background>
 
 <!-- <app-loader (done)="onLoaderDone()"></app-loader> -->
