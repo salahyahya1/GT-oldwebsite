@@ -501,8 +501,7 @@ import {
   ɵɵvalidateAttribute,
   ɵɵviewQuery,
   ɵɵviewQuerySignal
-} from "./chunk-RYNAQVWN.js";
-import "./chunk-GOMI4DH3.js";
+} from "./chunk-2WBDY7DO.js";
 export {
   ANIMATION_MODULE_TYPE,
   APP_BOOTSTRAP_LISTENER,

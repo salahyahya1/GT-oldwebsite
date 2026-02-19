@@ -1,62 +1,56 @@
 {
-  "hash": "884cb839",
-  "configHash": "bd57207e",
+  "hash": "23df37d2",
+  "configHash": "27a7a325",
   "lockfileHash": "8530d1ed",
-  "browserHash": "fd7b0c11",
+  "browserHash": "edce3686",
   "optimized": {
     "@angular/common": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
       "file": "@angular_common.js",
-      "fileHash": "1ca39fb6",
+      "fileHash": "df3eff3d",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "ba34f552",
+      "fileHash": "9eb0b312",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "56d9e1fd",
+      "fileHash": "6b077092",
       "needsInterop": false
     },
     "@angular/platform-server/init": {
       "src": "../../../../../../node_modules/@angular/platform-server/fesm2022/init.mjs",
       "file": "@angular_platform-server_init.js",
-      "fileHash": "12ba3daa",
+      "fileHash": "889ad6d9",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "3f2e3a6a",
+      "fileHash": "0ace4fc9",
       "needsInterop": false
     },
     "@angular/ssr": {
       "src": "../../../../../../node_modules/@angular/ssr/fesm2022/ssr.mjs",
       "file": "@angular_ssr.js",
-      "fileHash": "dc3d7874",
+      "fileHash": "09011941",
       "needsInterop": false
     },
     "@angular/ssr/node": {
       "src": "../../../../../../node_modules/@angular/ssr/fesm2022/node.mjs",
       "file": "@angular_ssr_node.js",
-      "fileHash": "d9af6107",
+      "fileHash": "b7215389",
       "needsInterop": false
     },
     "express": {
       "src": "../../../../../../node_modules/express/index.js",
       "file": "express.js",
-      "fileHash": "3a97b6fa",
+      "fileHash": "1069ca60",
       "needsInterop": true
-    },
-    "gsap": {
-      "src": "../../../../../../node_modules/gsap/index.js",
-      "file": "gsap.js",
-      "fileHash": "eaa4a55b",
-      "needsInterop": false
     }
   },
   "chunks": {
