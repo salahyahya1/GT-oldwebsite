@@ -1,0 +1,95 @@
+:host {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+  }
+  
+  .loader {
+    position: fixed;
+    inset: 0;
+    background: #050505;
+    overflow: hidden;
+  }
+  
+  .panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50%;
+    will-change: transform;
+  }
+  
+  .panel--top {
+    top: 0;
+    border-bottom: 1px solid rgba(255, 200, 0, 0.15);
+  }
+  
+  .panel--bottom {
+    bottom: 0;
+    border-top: 1px solid rgba(255, 200, 0, 0.15);
+  }
+  
+  /* neon-ish frame (temporary) */
+  .decor {
+    position: absolute;
+    inset: 20px;
+    border-radius: 18px;
+    border: 2px solid rgba(255, 200, 0, 0.65);
+    box-shadow:
+      0 0 10px rgba(255, 200, 0, 0.35),
+      0 0 30px rgba(255, 200, 0, 0.18);
+    background: radial-gradient(closest-side, rgba(255,200,0,0.08), transparent 65%);
+  }
+  
+  /* title */
+  .title {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: 700;
+    letter-spacing: 6px;
+    font-size: clamp(20px, 3vw, 46px);
+    color: rgba(255, 200, 0, 0.9);
+    text-shadow: 0 0 12px rgba(255, 200, 0, 0.25);
+    opacity: 0.9;
+  }
+  
+  /* center HUD */
+  .hud {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  
+  .counter {
+    font-size: 88px;
+    line-height: 1;
+    letter-spacing: 4px;
+    color: rgba(255, 220, 80, 0.95);
+    text-shadow:
+      0 0 10px rgba(255, 200, 0, 0.25),
+      0 0 24px rgba(255, 200, 0, 0.18);
+  }
+  
+  .subtitle {
+    margin-top: 12px;
+    font-size: 16px;
+    letter-spacing: 5px;
+    color: rgba(255, 220, 120, 0.75);
+  }
+  
+  .cursor {
+    display: inline-block;
+    margin-left: 6px;
+    animation: blink 0.8s steps(1) infinite;
+  }
+  
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  

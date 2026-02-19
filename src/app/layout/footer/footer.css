@@ -1,0 +1,156 @@
+ .gt-grid-bg{
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-color: #050505;
+    overflow: hidden;
+
+  }
+  
+ .gt-grid-bg::before{
+    content:"";
+    position:absolute;
+    inset:-40px;
+    background:
+      repeating-linear-gradient(
+        to right,
+        rgba(255, 140, 0, 0.10) 0px,
+        rgba(255, 140, 0, 0.10) 1px,
+        transparent 1px,
+        transparent 36px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        rgba(255, 140, 0, 0.10) 0px,
+        rgba(255, 140, 0, 0.10) 1px,
+        transparent 1px,
+        transparent 36px
+      ),
+  
+      repeating-linear-gradient(
+        to right,
+        rgba(255, 140, 0, 0.22) 0px,
+        rgba(255, 140, 0, 0.22) 2px,
+        transparent 2px,
+        transparent 180px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        rgba(255, 140, 0, 0.22) 0px,
+        rgba(255, 140, 0, 0.22) 2px,
+        transparent 2px,
+        transparent 180px
+      );
+  
+    filter: drop-shadow(0 0 6px rgba(255,140,0,.25))
+            drop-shadow(0 0 18px rgba(255,140,0,.12));
+    opacity: .95;
+  }
+   
+  /* لمعة خطوط كبيرة/scan + vignette */
+  /* .gt-grid-bg::after{
+    content:"";
+    position:absolute;
+    inset:-40px;
+   */
+    /* background: */
+      /* moving vertical glow line */
+      /* linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(255,140,0,.0) 45%,
+        rgba(255,140,0,.25) 50%,
+        rgba(255,140,0,.0) 55%,
+        transparent 100%
+      ),
+       */
+  
+    /* mix-blend-mode: screen; */
+    /* opacity: .85; */
+  
+    /* animation: gtScan 6s linear infinite; */
+  /* } */
+  
+  /* @keyframes gtScan{
+    0%   { transform: translateX(-30%) translateY(-20%); }
+    100% { transform: translateX(30%) translateY(20%); }
+  }
+   */
+  /* Crosses (+) كـ SVG pattern فوق الجريد */
+  /* .gt-grid-bg .gt-crosses{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    opacity:.9;
+  } */
+  
+  /* لو عايز تحط الـ crosses من غير عناصر زيادة، استخدم background-image svg */
+  /* .gt-grid-bg{
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220' viewBox='0 0 360 220'%3E%3Cg stroke='%23ff8c00' stroke-width='3' stroke-linecap='round' opacity='0.9'%3E%3Cpath d='M90 40 v18'/%3E%3Cpath d='M81 49 h18'/%3E%3Cpath d='M180 60 v18'/%3E%3Cpath d='M171 69 h18'/%3E%3Cpath d='M270 40 v18'/%3E%3Cpath d='M261 49 h18'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 360px 220px;
+    background-position: 0 0;
+  } */
+  .gt-grid-bg{
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #050505;
+    overflow: hidden;
+  
+    /* defaults */
+    --cols: 18;
+    --rows: 10;
+    --majorEvery: 5;
+  
+    /* cell size will be computed by JS */
+    --cellX: 60px;
+    --cellY: 60px;
+  
+    --thinA: .10;
+    --majorA: .22;
+  }
+  
+  .gt-grid-bg::before{
+    content:"";
+    position:absolute;
+    inset:-40px;
+    background:
+      /* thin grid */
+      repeating-linear-gradient(
+        to right,
+        rgba(255,140,0,var(--thinA)) 0px,
+        rgba(255,140,0,var(--thinA)) 1px,
+        transparent 1px,
+        transparent var(--cellX)
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        rgba(255,140,0,var(--thinA)) 0px,
+        rgba(255,140,0,var(--thinA)) 1px,
+        transparent 1px,
+        transparent var(--cellY)
+      ),
+  
+      /* major grid (every N cells) */
+      repeating-linear-gradient(
+        to right,
+        rgba(255,140,0,var(--majorA)) 0px,
+        rgba(255,140,0,var(--majorA)) 2px,
+        transparent 2px,
+        transparent calc(var(--cellX) * var(--majorEvery))
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        rgba(255,140,0,var(--majorA)) 0px,
+        rgba(255,140,0,var(--majorA)) 2px,
+        transparent 2px,
+        transparent calc(var(--cellY) * var(--majorEvery))
+      );
+  
+    filter: drop-shadow(0 0 6px rgba(255,140,0,.25))
+            drop-shadow(0 0 18px rgba(255,140,0,.12));
+    opacity: .95;
+  }
+  
