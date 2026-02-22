@@ -1,43 +1,61 @@
 <!-- ── Animated grid background (z-index: -1, pointer-events: none) ── -->
-<app-gt-grid-background
-  [majorCols]="5"
-  [minorPerMajor]="5"
+<div class="bg-black size-full h-screen flex items-center justify-center relative">
+  <div class="relative"
+    [style.width]="'gridContainer.ContainerWidth'  | translate"
+    [style.height]="'gridContainer.ContainerHeight' | translate"
+  >
+    <app-gt-grid-background
+      [majorCols]="    'grid.majorCols'     | translate"
+      [minorPerMajor]= "'grid.minorPerMajor' | translate"
 
-  [thinLineWidth]="0.5"
-  [majorLineWidth]="1.5"
-  [thinOpacity]="0.12"
-  [majorOpacity]="0.55"
-  [backgroundColor]="'#050505'"
-  [lineColor]="'#ff8c00'"
-  [glowBlur]="10"
-  [vignetteStrength]="0.65"
+      [thinLineWidth]=  "'grid.thinLineWidth'  | translate"
+      [majorLineWidth]= "'grid.majorLineWidth' | translate"
+      [thinOpacity]=    "'grid.thinOpacity'    | translate"
+      [majorOpacity]=   "'grid.majorOpacity'   | translate"
+      [backgroundColor]="'grid.backgroundColor' | translate"
+      [lineColor]=      "'grid.lineColor'       | translate"
+      [glowBlur]=       "'grid.glowBlur'        | translate"
+      [vignetteStrength]="'grid.vignetteStrength' | translate"
 
-  [crossEnabled]="true"
-  [crossEveryX]="1"
-  [crossEveryY]="1"
-  [crossSize]="22"
-  [crossLineWidth]="1.5"
-  [crossOpacity]="0.9"
+      [crossEnabled]=   "'grid.crossEnabled'   | translate"
+      [crossEveryX]=    "'grid.crossEveryX'    | translate"
+      [crossEveryY]=    "'grid.crossEveryY'    | translate"
+      [crossSize]=      "'grid.crossSize'      | translate"
+      [crossLineWidth]= "'grid.crossLineWidth' | translate"
+      [crossOpacity]=   "'grid.crossOpacity'   | translate"
 
-  [tracerEnabled]="true"
-  [tracerMode]="'lines'"
-  [tracerSpeed]="220"
-  [tracerThickness]="2.5"
-  [tracerGlowBlur]="22"
-  [tracerOpacity]="1.0"
-  [tracerTailLength]="300"
+      [tracerEnabled]=    "'grid.tracerEnabled'    | translate"
+      [tracerMode]=       "'grid.tracerMode'        | translate"
+      [tracerSpeed]=      "'grid.tracerSpeed'       | translate"
+      [tracerThickness]=  "'grid.tracerThickness'   | translate"
+      [tracerGlowBlur]=   "'grid.tracerGlowBlur'    | translate"
+      [tracerOpacity]=    "'grid.tracerOpacity'     | translate"
+      [tracerTailLength]= "'grid.tracerTailLength'  | translate"
 
-  [tracersPerLine]="2"
-  [tracerRandomize]="true"
-  [tracerMinSpeed]="120"
-  [tracerMaxSpeed]="380"
-  [tracerMinTailRatio]="1.0"
-  [tracerMaxTailRatio]="1.0"
-  [tracerFullLine]="true"
+      [tracersPerLine]=     "'grid.tracersPerLine'     | translate"
+      [tracerRandomize]=    "'grid.tracerRandomize'    | translate"
+      [tracerMinSpeed]=     "'grid.tracerMinSpeed'     | translate"
+      [tracerMaxSpeed]=     "'grid.tracerMaxSpeed'     | translate"
+      [tracerMinTailRatio]= "'grid.tracerMinTailRatio' | translate"
+      [tracerMaxTailRatio]= "'grid.tracerMaxTailRatio' | translate"
+      [tracerFullLine]=     "'grid.tracerFullLine'     | translate"
 
-  [colTracerDelays]="[0, 0.8, 1.6, 2.4, 3.2, 4.0]"
-  [rowTracerDelays]="[0, 1.2, 2.4, 3.6]">
-</app-gt-grid-background>
+      [colTracerDelays]= "'grid.colTracerDelays' | translate"
+      [rowTracerDelays]= "'grid.rowTracerDelays' | translate">
+    </app-gt-grid-background>
+  </div>
+  <div class="flex items-center justify-center gap-5 absolute w-full h-full">
+<div class="">
+  <p class="text-white">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius distinctio et laboriosam earum, officiis inventore ullam amet excepturi voluptates eligendi aliquam quaerat minus corrupti nobis esse. Aperiam eveniet debitis hic quia voluptas cum sunt, officia rerum suscipit et obcaecati praesentium sed dicta neque ea at excepturi cupiditate totam doloribus cumque?</p>
+</div>
+<div class="">
+  <p class="text-white">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius distinctio et laboriosam earum, officiis inventore ullam amet excepturi voluptates eligendi aliquam quaerat minus corrupti nobis esse. Aperiam eveniet debitis hic quia voluptas cum sunt, officia rerum suscipit et obcaecati praesentium sed dicta neque ea at excepturi cupiditate totam doloribus cumque?</p>
+</div>
+<div class="">
+  <p class="text-white">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius distinctio et laboriosam earum, officiis inventore ullam amet excepturi voluptates eligendi aliquam quaerat minus corrupti nobis esse. Aperiam eveniet debitis hic quia voluptas cum sunt, officia rerum suscipit et obcaecati praesentium sed dicta neque ea at excepturi cupiditate totam doloribus cumque?</p>
+</div>
+  </div>
+</div>
 
 <!-- <app-loader (done)="onLoaderDone()"></app-loader> -->
 <!-- <router-outlet></router-outlet> -->

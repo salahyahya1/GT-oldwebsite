@@ -7,33 +7,32 @@ import {
   OnDestroy,
   PLATFORM_ID,
   ViewChild,
+  booleanAttribute,
   inject,
+  numberAttribute,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
 export type TracerMode = 'lines' | 'snake' | 'random-walk' | 'perimeter';
 
-interface Point   { x: number; y: number; }
+/** Transform for @Input() number[] — accepts a real array OR a JSON string. */
+function toNumArray(v: number[] | string): number[] {
+  if (Array.isArray(v)) return v;
+  try { return JSON.parse(v as string) as number[]; } catch { return []; }
+}
+
+interface Point     { x: number; y: number; }
 interface MajorNode { col: number; row: number; }
 
-/**
- * State for ONE tracer instance on a single line.
- *
- * Cycle model (direction = 1):
- *   rawPos  ∈ [0, lineLength + 2·tailLength)
- *   headPos = rawPos − tailLength   → starts off-screen (−tailLength), exits at lineLength
- *
- * direction = −1 mirrors: headPos = (lineLength + tailLength) − rawPos
- */
 interface TracerInstance {
   rawPos:     number;
   headPos:    number;
   speed:      number;
   delay:      number;
   lineLength: number;
-  direction:  number;  // 1 = top→bottom / left→right   −1 = reverse
-  tailLength: number;  // per-instance tail (can be full line = lineLength)
-  alpha:      number;  // opacity multiplier [0..1]
+  direction:  number;   // 1 = top→bottom / left→right   −1 = reverse
+  tailLength: number;   // per-instance tail (can be full line = lineLength)
+  alpha:      number;   // opacity multiplier [0..1]
 }
 
 @Component({
@@ -47,87 +46,67 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
   @ViewChild('bgCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
 
   // ── Grid ──────────────────────────────────────────────────────────────────
-  @Input() majorCols     = 5;
-  @Input() minorPerMajor = 5;
+  @Input({ transform: numberAttribute }) majorCols     = 5;
+  @Input({ transform: numberAttribute }) minorPerMajor = 5;
 
   // ── Lines ─────────────────────────────────────────────────────────────────
-  @Input() thinLineWidth  = 0.5;
-  @Input() majorLineWidth = 1.5;
-  @Input() thinOpacity    = 0.12;
-  @Input() majorOpacity   = 0.55;
+  @Input({ transform: numberAttribute }) thinLineWidth  = 0.5;
+  @Input({ transform: numberAttribute }) majorLineWidth = 1.5;
+  @Input({ transform: numberAttribute }) thinOpacity    = 0.12;
+  @Input({ transform: numberAttribute }) majorOpacity   = 0.55;
 
   // ── Colors ────────────────────────────────────────────────────────────────
   @Input() backgroundColor = '#050505';
   @Input() lineColor        = '#ff8c00';
 
   // ── Glow / Vignette ───────────────────────────────────────────────────────
-  @Input() glowBlur         = 10;
-  @Input() vignetteStrength = 0.65;
+  @Input({ transform: numberAttribute }) glowBlur         = 10;
+  @Input({ transform: numberAttribute }) vignetteStrength = 0.65;
 
   // ── Crosses ───────────────────────────────────────────────────────────────
-  @Input() crossEnabled   = true;
-  @Input() crossEveryX    = 1;
-  @Input() crossEveryY    = 1;
-  @Input() crossSize      = 22;   // bigger by default
-  @Input() crossLineWidth = 1.5;
-  @Input() crossOpacity   = 0.8;
+  @Input({ transform: booleanAttribute }) crossEnabled   = true;
+  @Input({ transform: numberAttribute  }) crossEveryX    = 1;
+  @Input({ transform: numberAttribute  }) crossEveryY    = 1;
+  @Input({ transform: numberAttribute  }) crossSize      = 22;
+  @Input({ transform: numberAttribute  }) crossLineWidth = 1.5;
+  @Input({ transform: numberAttribute  }) crossOpacity   = 0.8;
 
   // ── Tracer — global ───────────────────────────────────────────────────────
-  @Input() tracerEnabled  = true;
+  @Input({ transform: booleanAttribute }) tracerEnabled   = true;
   @Input() tracerMode: TracerMode = 'lines';
-  @Input() tracerSpeed    = 220;   // px/s fallback
-  @Input() tracerThickness = 2.5;
-  @Input() tracerGlowBlur  = 22;
-  @Input() tracerOpacity   = 1.0;
-  @Input() tracerTailLength = 300; // fallback when not full-line
+  @Input({ transform: numberAttribute }) tracerSpeed      = 220;
+  @Input({ transform: numberAttribute }) tracerThickness  = 2.5;
+  @Input({ transform: numberAttribute }) tracerGlowBlur   = 22;
+  @Input({ transform: numberAttribute }) tracerOpacity    = 1.0;
+  @Input({ transform: numberAttribute }) tracerTailLength = 300;
 
-  // ── Tracer — 'lines' mode per-line overrides ───────────────────────────
-  @Input() colTracerSpeeds:     number[] = [];
-  @Input() colTracerDelays:     number[] = [];
-  @Input() colTracerDirections: number[] = [];
-  @Input() rowTracerSpeeds:     number[] = [];
-  @Input() rowTracerDelays:     number[] = [];
-  @Input() rowTracerDirections: number[] = [];
+  // ── Tracer — 'lines' mode per-line overrides ──────────────────────────────
+  @Input({ transform: toNumArray }) colTracerSpeeds:     number[] = [];
+  @Input({ transform: toNumArray }) colTracerDelays:     number[] = [];
+  @Input({ transform: toNumArray }) colTracerDirections: number[] = [];
+  @Input({ transform: toNumArray }) rowTracerSpeeds:     number[] = [];
+  @Input({ transform: toNumArray }) rowTracerDelays:     number[] = [];
+  @Input({ transform: toNumArray }) rowTracerDirections: number[] = [];
 
   // ── Tracer — multi-instance / random behaviour ────────────────────────────
-  /**
-   * How many tracer instances run simultaneously on each major line.
-   * Each instance gets randomised speed, direction, tail-length and delay offset.
-   */
-  @Input() tracersPerLine = 2;
-
-  /**
-   * Enable randomised multi-tracer behaviour (like the reference video).
-   * When true the following min/max inputs control the random ranges.
-   */
-  @Input() tracerRandomize = true;
-
-  @Input() tracerMinSpeed    = 120;  // px/s
-  @Input() tracerMaxSpeed    = 380;  // px/s
-
-  /**
-   * Tail-length expressed as a fraction of the line's length.
-   * 0.1 = 10 % short flicker,  1.0 = entire line (draw-in effect).
-   */
-  @Input() tracerMinTailRatio = 0.15;
-  @Input() tracerMaxTailRatio = 1.0;
-
-  /**
-   * When true, every instance draws from the entry edge to the current head
-   * position — the full line gets "revealed" as the tracer advances.
-   * Overrides tracerMinTailRatio / tracerMaxTailRatio.
-   */
-  @Input() tracerFullLine = false;
+  @Input({ transform: numberAttribute  }) tracersPerLine     = 2;
+  @Input({ transform: booleanAttribute }) tracerRandomize    = true;
+  @Input({ transform: numberAttribute  }) tracerMinSpeed     = 120;
+  @Input({ transform: numberAttribute  }) tracerMaxSpeed     = 380;
+  @Input({ transform: numberAttribute  }) tracerMinTailRatio = 0.15;
+  @Input({ transform: numberAttribute  }) tracerMaxTailRatio = 1.0;
+  @Input({ transform: booleanAttribute }) tracerFullLine     = false;
 
   // ── Internals ─────────────────────────────────────────────────────────────
   private readonly platformId = inject(PLATFORM_ID);
   private readonly ngZone     = inject(NgZone);
+  private readonly hostRef    = inject(ElementRef<HTMLElement>);
 
   private canvas!: HTMLCanvasElement;
   private ctx!:    CanvasRenderingContext2D;
   private dpr = 1;
 
-  /** Cached RGB of lineColor. */
+  /** Cached RGB components of lineColor for gradient construction. */
   private lcR = 255; private lcG = 140; private lcB = 0;
 
   private W = 0; private H = 0;
@@ -138,9 +117,10 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
 
   private rafId    = 0;
   private lastTime = 0;
-  private resizeObs?: ResizeObserver;
+  private resizeObs?:       ResizeObserver;
+  private intersectionObs?: IntersectionObserver;
 
-  // ── 'lines' mode: 2-D array [lineIndex][instanceIndex] ──────────────────
+  // ── 'lines' mode: 2-D array [lineIndex][instanceIndex] ────────────────────
   private colInstances: TracerInstance[][] = [];
   private rowInstances: TracerInstance[][] = [];
   /** Monotonically increasing time — never reset on resize. */
@@ -177,6 +157,7 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
     }
 
     this.setupResize();
+    this.setupVisibility();
     this.resize();
     this.initTracer();
 
@@ -189,6 +170,7 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
     if (!isPlatformBrowser(this.platformId)) return;
     cancelAnimationFrame(this.rafId);
     this.resizeObs?.disconnect();
+    this.intersectionObs?.disconnect();
   }
 
   // ── Resize ────────────────────────────────────────────────────────────────
@@ -198,22 +180,39 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
       this.resize();
       this.onResizeUpdateTracers();
     });
-    this.resizeObs.observe(document.documentElement);
+    this.resizeObs.observe(this.hostRef.nativeElement);
+  }
+
+  /** Pause/resume RAF when the component leaves/enters the viewport. */
+  private setupVisibility(): void {
+    this.intersectionObs = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        if (!this.rafId) this.ngZone.runOutsideAngular(() => {
+          this.rafId = requestAnimationFrame(t => this.loop(t));
+        });
+      } else {
+        cancelAnimationFrame(this.rafId);
+        this.rafId = 0;
+      }
+    });
+    this.intersectionObs.observe(this.hostRef.nativeElement);
   }
 
   private resize(): void {
-    this.W = window.innerWidth;
-    this.H = window.innerHeight;
+    const rect = this.hostRef.nativeElement.getBoundingClientRect();
+
+    this.W = Math.max(1, rect.width);
+    this.H = Math.max(1, rect.height);
 
     this.majorW = this.W / this.majorCols;
-    this.majorH = this.majorW;                       // square major cells
+    this.majorH = this.majorW;   // square major cells
 
     this.minorW = this.majorW / this.minorPerMajor;
-    this.minorH = this.majorH / this.minorPerMajor;
+    this.minorH = this.minorW;   // square minor cells
 
     this.numMajorRows = Math.ceil(this.H / this.majorH);
     this.numMinorCols = this.majorCols    * this.minorPerMajor;
-    this.numMinorRows = Math.ceil(this.H / this.minorH);
+    this.numMinorRows = this.numMajorRows * this.minorPerMajor;
 
     this.canvas.style.width  = `${this.W}px`;
     this.canvas.style.height = `${this.H}px`;
@@ -277,8 +276,8 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
 
   /**
    * Generate `tracersPerLine` instances for one major line.
-   * When `tracerRandomize` is true, speed/direction/tailLength/alpha/delay
-   * are all independently randomised per instance to create organic motion.
+   * When `tracerRandomize` is true each instance gets independent
+   * speed / direction / tailLength / alpha / delay for organic motion.
    */
   private spawnInstances(lineIdx: number, lineLength: number, axis: 'col' | 'row'): TracerInstance[] {
     const speeds     = axis === 'col' ? this.colTracerSpeeds     : this.rowTracerSpeeds;
@@ -286,28 +285,23 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
     const directions = axis === 'col' ? this.colTracerDirections : this.rowTracerDirections;
 
     return Array.from({ length: this.tracersPerLine }, (_, instanceIdx) => {
-      let speed:     number;
-      let delay:     number;
-      let direction: number;
-      let tailLength: number;
-      let alpha:     number;
+      let speed: number, delay: number, direction: number, tailLength: number, alpha: number;
 
       if (this.tracerRandomize) {
         speed     = this.rnd(this.tracerMinSpeed, this.tracerMaxSpeed);
         direction = Math.random() < 0.5 ? 1 : -1;
-        // Instance 0 uses the configured line delay; others get a random offset on top
         const baseDelay = this.pick(delays, lineIdx, 0);
-        delay     = baseDelay + (instanceIdx === 0 ? 0 : this.rnd(0.3, 4.5));
-        alpha     = this.rnd(0.5, 1.0);
+        delay      = baseDelay + (instanceIdx === 0 ? 0 : this.rnd(0.3, 4.5));
+        alpha      = this.rnd(0.5, 1.0);
         tailLength = this.tracerFullLine
           ? lineLength
           : lineLength * this.rnd(this.tracerMinTailRatio, this.tracerMaxTailRatio);
       } else {
         const flatIdx = lineIdx * this.tracersPerLine + instanceIdx;
-        speed     = this.pick(speeds,     flatIdx, this.tracerSpeed);
-        delay     = this.pick(delays,     flatIdx, 0);
-        direction = this.pick(directions, flatIdx, 1);
-        alpha     = 1.0;
+        speed      = this.pick(speeds,     flatIdx, this.tracerSpeed);
+        delay      = this.pick(delays,     flatIdx, 0);
+        direction  = this.pick(directions, flatIdx, 1);
+        alpha      = 1.0;
         tailLength = this.tracerFullLine ? lineLength : this.tracerTailLength;
       }
 
@@ -341,16 +335,16 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
   private buildPerimeterPath(): void {
     const maxY = this.numMajorRows * this.majorH;
     this.tracerPath = [
-      { x: 0, y: 0 },
-      { x: this.majorCols * this.majorW, y: 0 },
+      { x: 0,                         y: 0    },
+      { x: this.majorCols * this.majorW, y: 0    },
       { x: this.majorCols * this.majorW, y: maxY },
-      { x: 0, y: maxY },
-      { x: 0, y: 0 },
+      { x: 0,                         y: maxY },
+      { x: 0,                         y: 0    },
     ];
   }
 
   private computePathMetrics(): void {
-    this.tracerSegLengths = [];
+    this.tracerSegLengths  = [];
     this.tracerTotalLength = 0;
     for (let i = 0; i < this.tracerPath.length - 1; i++) {
       const len = Math.hypot(
@@ -366,9 +360,9 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
 
   private pickNextMajorNode(from: MajorNode): MajorNode {
     const dirs: MajorNode[] = [];
-    if (from.col > 0)                dirs.push({ col: from.col - 1, row: from.row });
-    if (from.col < this.majorCols)   dirs.push({ col: from.col + 1, row: from.row });
-    if (from.row > 0)                dirs.push({ col: from.col, row: from.row - 1 });
+    if (from.col > 0)                 dirs.push({ col: from.col - 1, row: from.row });
+    if (from.col < this.majorCols)    dirs.push({ col: from.col + 1, row: from.row });
+    if (from.row > 0)                 dirs.push({ col: from.col, row: from.row - 1 });
     if (from.row < this.numMajorRows) dirs.push({ col: from.col, row: from.row + 1 });
     return dirs[Math.floor(Math.random() * dirs.length)];
   }
@@ -423,7 +417,6 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
     ctx.save();
     ctx.strokeStyle = this.lineColor;
 
-    // Minor lines
     ctx.globalAlpha = this.thinOpacity;
     ctx.lineWidth   = this.thinLineWidth;
     ctx.shadowBlur  = 0;
@@ -440,11 +433,10 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
     }
     ctx.stroke();
 
-    // Major lines
-    ctx.globalAlpha  = this.majorOpacity;
-    ctx.lineWidth    = this.majorLineWidth;
-    ctx.shadowColor  = this.lineColor;
-    ctx.shadowBlur   = this.glowBlur;
+    ctx.globalAlpha = this.majorOpacity;
+    ctx.lineWidth   = this.majorLineWidth;
+    ctx.shadowColor = this.lineColor;
+    ctx.shadowBlur  = this.glowBlur;
     ctx.beginPath();
     for (let c = 0; c <= this.majorCols; c++) {
       const x = this.snap(c * this.majorW);
@@ -492,9 +484,9 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
     const advance = (s: TracerInstance) => {
       const active = this.globalTime - s.delay;
       if (active <= 0) return;
-      const cycle   = s.lineLength + 2 * s.tailLength;
-      s.rawPos      = (active * s.speed) % cycle;
-      s.headPos     = s.direction === 1
+      const cycle = s.lineLength + 2 * s.tailLength;
+      s.rawPos    = (active * s.speed) % cycle;
+      s.headPos   = s.direction === 1
         ? s.rawPos - s.tailLength
         : (s.lineLength + s.tailLength) - s.rawPos;
     };
@@ -521,43 +513,34 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
   /**
    * Vertical tracer — 2 draw calls:
    *  1. LinearGradient fillRect  → fading tail body
-   *  2. Glowing stroke           → bright head
+   *  2. Glowing stroke           → bright head tip
    */
   private drawVerticalTracer(ctx: CanvasRenderingContext2D, lineX: number, s: TracerInstance): void {
     const { headPos, direction: dir, lineLength, tailLength, alpha } = s;
 
     const tailTipY  = dir === 1 ? headPos - tailLength : headPos + tailLength;
-    const segTop    = Math.min(headPos, tailTipY);
-    const segBottom = Math.max(headPos, tailTipY);
-
-    const visTop    = Math.max(0, segTop);
-    const visBottom = Math.min(lineLength, segBottom);
+    const visTop    = Math.max(0, Math.min(headPos, tailTipY));
+    const visBottom = Math.min(lineLength, Math.max(headPos, tailTipY));
     if (visBottom <= visTop) return;
 
     const half    = this.tracerThickness / 2;
     const opacity = this.tracerOpacity * alpha;
     const { lcR: r, lcG: g, lcB: b } = this;
 
-    // Brightness at y: 0 at tail tip → 1 at head
     const bri = (y: number) =>
       Math.max(0, Math.min(1, dir === 1
         ? (y - tailTipY) / tailLength
         : (tailTipY - y) / tailLength));
 
-    // ── Body ────────────────────────────────────────────────────────────────
-    const aTop    = bri(visTop)    * opacity;
-    const aBottom = bri(visBottom) * opacity;
-
     ctx.save();
     const grad = ctx.createLinearGradient(lineX, visTop, lineX, visBottom);
-    grad.addColorStop(0, `rgba(${r},${g},${b},${aTop.toFixed(3)})`);
-    grad.addColorStop(1, `rgba(${r},${g},${b},${aBottom.toFixed(3)})`);
-    ctx.fillStyle  = grad;
+    grad.addColorStop(0, `rgba(${r},${g},${b},${(bri(visTop)    * opacity).toFixed(3)})`);
+    grad.addColorStop(1, `rgba(${r},${g},${b},${(bri(visBottom) * opacity).toFixed(3)})`);
+    ctx.fillStyle   = grad;
     ctx.globalAlpha = 1;
     ctx.fillRect(lineX - half, visTop, this.tracerThickness, visBottom - visTop);
     ctx.restore();
 
-    // ── Head glow (only while on screen) ────────────────────────────────────
     if (headPos >= 0 && headPos <= lineLength) {
       const glowLen  = Math.min(visBottom - visTop, tailLength * 0.18);
       const glowFrom = dir === 1 ? headPos - glowLen : headPos;
@@ -582,12 +565,9 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
   private drawHorizontalTracer(ctx: CanvasRenderingContext2D, lineY: number, s: TracerInstance): void {
     const { headPos, direction: dir, lineLength, tailLength, alpha } = s;
 
-    const tailTipX  = dir === 1 ? headPos - tailLength : headPos + tailLength;
-    const segLeft   = Math.min(headPos, tailTipX);
-    const segRight  = Math.max(headPos, tailTipX);
-
-    const visLeft   = Math.max(0, segLeft);
-    const visRight  = Math.min(lineLength, segRight);
+    const tailTipX = dir === 1 ? headPos - tailLength : headPos + tailLength;
+    const visLeft  = Math.max(0, Math.min(headPos, tailTipX));
+    const visRight = Math.min(lineLength, Math.max(headPos, tailTipX));
     if (visRight <= visLeft) return;
 
     const half    = this.tracerThickness / 2;
@@ -599,20 +579,15 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
         ? (x - tailTipX) / tailLength
         : (tailTipX - x) / tailLength));
 
-    // ── Body ────────────────────────────────────────────────────────────────
-    const aLeft  = bri(visLeft)  * opacity;
-    const aRight = bri(visRight) * opacity;
-
     ctx.save();
     const grad = ctx.createLinearGradient(visLeft, lineY, visRight, lineY);
-    grad.addColorStop(0, `rgba(${r},${g},${b},${aLeft.toFixed(3)})`);
-    grad.addColorStop(1, `rgba(${r},${g},${b},${aRight.toFixed(3)})`);
+    grad.addColorStop(0, `rgba(${r},${g},${b},${(bri(visLeft)  * opacity).toFixed(3)})`);
+    grad.addColorStop(1, `rgba(${r},${g},${b},${(bri(visRight) * opacity).toFixed(3)})`);
     ctx.fillStyle   = grad;
     ctx.globalAlpha = 1;
     ctx.fillRect(visLeft, lineY - half, visRight - visLeft, this.tracerThickness);
     ctx.restore();
 
-    // ── Head glow ────────────────────────────────────────────────────────────
     if (headPos >= 0 && headPos <= lineLength) {
       const glowLen  = Math.min(visRight - visLeft, tailLength * 0.18);
       const glowFrom = dir === 1 ? headPos - glowLen : headPos;
@@ -652,12 +627,13 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
     const samples = 80;
 
     ctx.save();
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.lineCap   = 'round';
+    ctx.lineJoin  = 'round';
     ctx.lineWidth = this.tracerThickness;
 
     for (let i = 0; i < samples; i++) {
       const t0 = i / samples;
-      const p0 = this.pointAtDist((tail + t0 * tailLen) % total);
+      const p0 = this.pointAtDist((tail + t0              * tailLen) % total);
       const p1 = this.pointAtDist((tail + (i + 1) / samples * tailLen) % total);
 
       ctx.globalAlpha = t0 * this.tracerOpacity;
@@ -678,7 +654,8 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
       const seg = this.tracerSegLengths[i];
       if (acc + seg >= dist) {
         const t = (dist - acc) / seg;
-        const a = this.tracerPath[i]; const b = this.tracerPath[i + 1];
+        const a = this.tracerPath[i];
+        const b = this.tracerPath[i + 1];
         return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
       }
       acc += seg;
@@ -697,9 +674,9 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
       const left   = segLen - this.rwDist;
 
       if (remaining >= left) {
-        remaining -= left;
-        this.rwDist   = 0;
-        this.rwNode   = { ...this.rwTarget };
+        remaining   -= left;
+        this.rwDist  = 0;
+        this.rwNode  = { ...this.rwTarget };
         this.rwTarget = this.pickNextMajorNode(this.rwNode);
         this.rwTrail.push({ ...to });
       } else {
@@ -716,7 +693,8 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
     if (trail.length < 2) return;
 
     ctx.save();
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.lineCap   = 'round';
+    ctx.lineJoin  = 'round';
     ctx.lineWidth = this.tracerThickness;
 
     const n = trail.length;
@@ -744,7 +722,7 @@ export class GtGridBackground implements AfterViewInit, OnDestroy {
     grad.addColorStop(1,    `rgba(0,0,0,${this.vignetteStrength})`);
     ctx.save();
     ctx.globalAlpha = 1;
-    ctx.fillStyle = grad;
+    ctx.fillStyle   = grad;
     ctx.fillRect(0, 0, W, H);
     ctx.restore();
   }

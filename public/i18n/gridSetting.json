@@ -1,0 +1,45 @@
+{
+  "gridContainer": {
+    "ContainerWidth": "100%",
+    "ContainerHeight": "100%"
+  },
+  "grid": {
+    "majorCols": "5",
+    "minorPerMajor": "5",
+
+    "thinLineWidth": "0.5",
+    "majorLineWidth": "1.5",
+    "thinOpacity": "0.12",
+    "majorOpacity": "0.55",
+    "backgroundColor": "#050505",
+    "lineColor": "#ff8c00",
+    "glowBlur": "10",
+    "vignetteStrength": "0.65",
+
+    "crossEnabled": "true",
+    "crossEveryX": "1",
+    "crossEveryY": "1",
+    "crossSize": "22",
+    "crossLineWidth": "2.5",
+    "crossOpacity": "0.9",
+
+    "tracerEnabled": "true",
+    "tracerMode": "lines",
+    "tracerSpeed": "220",
+    "tracerThickness": "2.5",
+    "tracerGlowBlur": "22",
+    "tracerOpacity": "1.0",
+    "tracerTailLength": "300",
+
+    "tracersPerLine": "2",
+    "tracerRandomize": "true",
+    "tracerMinSpeed": "120",
+    "tracerMaxSpeed": "380",
+    "tracerMinTailRatio": "1.0",
+    "tracerMaxTailRatio": "1.0",
+    "tracerFullLine": "true",
+
+    "colTracerDelays": "[0, 0.8, 1.6, 2.4, 3.2, 4.0]",
+    "rowTracerDelays": "[0, 1.2, 2.4, 3.6]"
+  }
+}
