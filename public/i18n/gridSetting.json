@@ -45,7 +45,6 @@
   "grid2": {
     "majorCols": "5",
     "minorPerMajor": "5",
-
     "thinLineWidth": "0.5",
     "majorLineWidth": "1.5",
     "thinOpacity": "0.12",
@@ -54,7 +53,6 @@
     "lineColor": "#ff8c00",
     "glowBlur": "1",
     "vignetteStrength": "0.65",
-
     "crossEnabled": "true",
     "crossEveryX": "1",
     "crossEveryY": "1",
@@ -135,4 +133,5 @@
     "tracerFullLine": "false",
     "tracerDelays": "[]"
   }
+  
 }
