@@ -1,7 +1,7 @@
 {
   "gridContainer": {
-    "ContainerWidth": "100%",
-    "ContainerHeight": "100%"
+    "ContainerWidth": "300px",
+    "ContainerHeight": "300px"
   },
   "grid": {
     "majorCols": "5",
@@ -13,7 +13,7 @@
     "majorOpacity": "0.55",
     "backgroundColor": "#050505",
     "lineColor": "#ff8c00",
-    "glowBlur": "10",
+    "glowBlur": "1",
     "vignetteStrength": "0.65",
 
     "crossEnabled": "true",
@@ -27,7 +27,7 @@
     "tracerMode": "lines",
     "tracerSpeed": "220",
     "tracerThickness": "2.5",
-    "tracerGlowBlur": "22",
+    "tracerGlowBlur": "1",
     "tracerOpacity": "1.0",
     "tracerTailLength": "300",
 
