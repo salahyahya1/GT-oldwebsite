@@ -41,5 +41,98 @@
 
     "colTracerDelays": "[0, 0.8, 1.6, 2.4, 3.2, 4.0]",
     "rowTracerDelays": "[0, 1.2, 2.4, 3.6]"
+  },
+  "grid2": {
+    "majorCols": "5",
+    "minorPerMajor": "5",
+
+    "thinLineWidth": "0.5",
+    "majorLineWidth": "1.5",
+    "thinOpacity": "0.12",
+    "majorOpacity": "0.55",
+    "backgroundColor": "#050505",
+    "lineColor": "#ff8c00",
+    "glowBlur": "1",
+    "vignetteStrength": "0.65",
+
+    "crossEnabled": "true",
+    "crossEveryX": "1",
+    "crossEveryY": "1",
+    "crossSize": "22",
+    "crossLineWidth": "2.5",
+    "crossOpacity": "0.9",
+
+    "tracerEnabled": "true",
+    "tracerMode": "lines",
+    "tracerSpeed": "220",
+    "tracerThickness": "2.5",
+    "tracerGlowBlur": "1",
+    "tracerOpacity": "1.0",
+    "tracerTailLength": "300",
+
+    "tracersPerLine": "2",
+    "tracerRandomize": "true",
+    "tracerMinSpeed": "120",
+    "tracerMaxSpeed": "380",
+    "tracerMinTailRatio": "1.0",
+    "tracerMaxTailRatio": "1.0",
+    "tracerFullLine": "true",
+
+    "colTracerDelays": "[0, 0.8, 1.6, 2.4, 3.2, 4.0]",
+    "rowTracerDelays": "[0, 1.2, 2.4, 3.6]"
+  },
+  "box": {
+    "backgroundColor": "#050505",
+    "lineColor": "#ff8c00",
+
+    "thinLineWidth": "0.5",
+    "thinOpacity": "0.18",
+    "majorLineWidth": "1.4",
+    "majorOpacity": "0.85",
+    "glowBlur": "10",
+    "vignetteStrength": "0.65",
+
+    "cols": "8",
+    "rows": "0",
+    "backRatio": "0.65",
+    "vpXRatio": "0.5",
+    "vpYRatio": "0.5",
+
+    "floorCols": "8",
+    "floorDepth": "0",
+    "ceilCols": "8",
+    "ceilDepth": "0",
+    "leftRows": "0",
+    "leftDepth": "0",
+    "rightRows": "0",
+    "rightDepth": "0",
+
+    "showFloor": "true",
+    "showCeil": "false",
+    "showLeft": "true",
+    "showRight": "true",
+    "showBack": "true",
+
+    "crossEnabled": "false",
+    "crossEveryX": "1",
+    "crossEveryY": "1",
+    "crossSize": "14",
+    "crossLineWidth": "1.5",
+    "crossOpacity": "0.85",
+
+    "tracerEnabled": "true",
+    "tracerThickness": "2.0",
+    "tracerGlowBlur": "18",
+    "tracerOpacity": "1.0",
+    "tracerTailLength": "150",
+
+    "tracersPerLine": "2",
+    "tracerRandomize": "true",
+    "tracerMinSpeed": "80",
+    "tracerMaxSpeed": "300",
+    "tracerMinTailRatio": "0.25",
+    "tracerMaxTailRatio": "0.85",
+    "tracerFullLine": "false",
+    "tracerDelays": "[]"
   }
 }
