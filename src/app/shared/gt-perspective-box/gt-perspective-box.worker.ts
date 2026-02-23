@@ -41,6 +41,7 @@ interface Cfg {
   tracerMinSpeed: number; tracerMaxSpeed: number;
   tracerMinTailRatio: number; tracerMaxTailRatio: number;
   tracerFullLine: boolean; tracerDelays: number[];
+  maxDpr: number;
 }
 
 // ── Module state ──────────────────────────────────────────────────────────────
@@ -51,8 +52,13 @@ let bx1 = 0, bx2 = 0, by1 = 0, by2 = 0, _rows = 4;
 let _FC = 8, _FR = 10, _CC = 8, _CR = 10, _LC = 4, _LR = 10, _RC = 4, _RR = 10;
 let lcR = 255, lcG = 140, lcB = 0;
 let globalTime = 0, lastTime = 0, accumulator = 0;
-const FRAME_DT = 1 / 30;
-let rafId = 0, isPaused = false;
+const FRAME_DT = 1 / 20;  // 20 FPS — imperceptible for slow background, 33% less work vs 30 FPS
+// Two independent pause sources: intersection (scrolled off) and visibility (tab hidden).
+// Loop stops if EITHER is active; resumes only when BOTH are clear.
+let pausedByIntersection = false;
+let pausedByVisibility   = false;
+let rafId = 0;
+function isRunning() { return !pausedByIntersection && !pausedByVisibility; }
 let staticCanvas: OffscreenCanvas | null = null;
 let staticDirty = true;
 let vignetteGrad: CanvasGradient | null = null;
@@ -84,6 +90,7 @@ let cfg: Cfg = {
   tracerMinSpeed: 100, tracerMaxSpeed: 320,
   tracerMinTailRatio: 0.2, tracerMaxTailRatio: 0.9,
   tracerFullLine: false, tracerDelays: [],
+  maxDpr: 1,
 };
 
 // ── Message handler ───────────────────────────────────────────────────────────
@@ -109,15 +116,23 @@ self.onmessage = (e: MessageEvent) => {
       vignetteGrad = null;
       initTracers();
       break;
+    // 'pause'/'resume' — sent by IntersectionObserver (component scrolled off/on screen)
     case 'pause':
-      isPaused = true;
-      workerCaf(rafId);
-      rafId = 0;
+      pausedByIntersection = true;
+      workerCaf(rafId); rafId = 0;
       break;
     case 'resume':
-      if (!isPaused) return;
-      isPaused = false;
-      if (!rafId) startLoop();
+      pausedByIntersection = false;
+      if (isRunning() && !rafId) startLoop();
+      break;
+    // 'hide'/'show' — sent by document.visibilitychange (browser tab hidden/visible)
+    case 'hide':
+      pausedByVisibility = true;
+      workerCaf(rafId); rafId = 0;
+      break;
+    case 'show':
+      pausedByVisibility = false;
+      if (isRunning() && !rafId) startLoop();
       break;
   }
 };
@@ -128,7 +143,9 @@ function applyConfig(): void {
 
 // ── Geometry ──────────────────────────────────────────────────────────────────
 function handleResize(newW: number, newH: number, newDpr: number): void {
-  W = Math.max(1, newW); H = Math.max(1, newH); dpr = newDpr;
+  W = Math.max(1, newW); H = Math.max(1, newH);
+  // Cap DPR for background use: 1× is indistinguishable behind content and saves 4× memory/GPU fill.
+  dpr = Math.min(newDpr, cfg.maxDpr > 0 ? cfg.maxDpr : newDpr);
   const vpX = W * cfg.vpXRatio;
   const vpY = H * cfg.vpYRatio;
   const bw  = Math.max(1, W * cfg.backRatio);
@@ -223,7 +240,7 @@ function startLoop(): void {
 }
 
 function loop(time: number): void {
-  if (isPaused) return;
+  if (!isRunning()) return;
   rafId = workerRaf(loop);
   const wallDt = lastTime > 0 ? Math.min((time - lastTime) / 1000, 0.1) : 0;
   lastTime = time;
@@ -343,10 +360,10 @@ function draw(dt: number): void {
       ctx.save(); clipFace(face); for (const s of byFace[face]) drawTracerBody(s); ctx.restore();
     }
 
-    // Glow simulation: 3 concentric strokes — NO ctx.filter (avoids Chrome GPU/Skia fallback)
-    // Outer halo → mid halo → crisp center. Pure geometry, always hardware-accelerated.
+    // Glow simulation: 2 concentric strokes — NO ctx.filter (avoids Chrome GPU/Skia fallback)
+    // Halo → crisp center. Pure geometry, always hardware-accelerated.
     const gPasses = cfg.tracerGlowBlur > 0
-      ? [[cfg.tracerThickness * 6, 0.08], [cfg.tracerThickness * 3, 0.22], [cfg.tracerThickness, 1.0]]
+      ? [[cfg.tracerThickness * 4, 0.18], [cfg.tracerThickness, 1.0]]
       : [[cfg.tracerThickness, 1.0]];
 
     for (const [gw, ga] of gPasses) {

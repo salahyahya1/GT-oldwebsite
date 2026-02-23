@@ -34,6 +34,7 @@ interface Cfg {
   tracersPerLine: number; tracerRandomize: boolean;
   tracerMinSpeed: number; tracerMaxSpeed: number;
   tracerMinTailRatio: number; tracerMaxTailRatio: number; tracerFullLine: boolean;
+  maxDpr: number;
 }
 
 // ── State ─────────────────────────────────────────────────────────────────────
@@ -44,8 +45,11 @@ let majorW = 0, majorH = 0, minorW = 0, minorH = 0;
 let numMajorRows = 0, numMinorCols = 0, numMinorRows = 0;
 let lcR = 255, lcG = 140, lcB = 0;
 let globalTime = 0, lastTime = 0, accumulator = 0;
-const FRAME_DT = 1 / 30;
-let rafId = 0, isPaused = false;
+const FRAME_DT = 1 / 20;  // 20 FPS — imperceptible for slow background, 33% less work vs 30 FPS
+let pausedByIntersection = false;
+let pausedByVisibility   = false;
+let rafId = 0;
+function isRunning() { return !pausedByIntersection && !pausedByVisibility; }
 let staticCanvas: OffscreenCanvas | null = null;
 let staticDirty = true;
 let vignetteGrad: CanvasGradient | null = null;
@@ -79,6 +83,7 @@ let cfg: Cfg = {
   tracersPerLine: 2, tracerRandomize: true,
   tracerMinSpeed: 120, tracerMaxSpeed: 380,
   tracerMinTailRatio: 0.15, tracerMaxTailRatio: 1.0, tracerFullLine: false,
+  maxDpr: 1,
 };
 
 // ── Message handler ───────────────────────────────────────────────────────────
@@ -104,12 +109,20 @@ self.onmessage = (e: MessageEvent) => {
       initTracer();
       break;
     case 'pause':
-      isPaused = true; workerCaf(rafId); rafId = 0;
+      pausedByIntersection = true;
+      workerCaf(rafId); rafId = 0;
       break;
     case 'resume':
-      if (!isPaused) return;
-      isPaused = false;
-      if (!rafId) startLoop();
+      pausedByIntersection = false;
+      if (isRunning() && !rafId) startLoop();
+      break;
+    case 'hide':
+      pausedByVisibility = true;
+      workerCaf(rafId); rafId = 0;
+      break;
+    case 'show':
+      pausedByVisibility = false;
+      if (isRunning() && !rafId) startLoop();
       break;
   }
 };
@@ -120,7 +133,8 @@ function applyConfig(): void {
 
 // ── Geometry ──────────────────────────────────────────────────────────────────
 function handleResize(newW: number, newH: number, newDpr: number): void {
-  W = Math.max(1, newW); H = Math.max(1, newH); dpr = newDpr;
+  W = Math.max(1, newW); H = Math.max(1, newH);
+  dpr = Math.min(newDpr, cfg.maxDpr > 0 ? cfg.maxDpr : newDpr);
   majorW = W / cfg.majorCols; majorH = majorW;
   minorW = majorW / cfg.minorPerMajor; minorH = minorW;
   numMajorRows = Math.ceil(H / majorH);
@@ -223,7 +237,7 @@ function majorNodeToPoint(n: MajorNode): Point { return {x: n.col*majorW, y: n.r
 // ── RAF loop ──────────────────────────────────────────────────────────────────
 function startLoop(): void { lastTime=0; accumulator=0; rafId=workerRaf(loop); }
 function loop(time: number): void {
-  if (isPaused) return;
+  if (!isRunning()) return;
   rafId = workerRaf(loop);
   const wallDt = lastTime>0 ? Math.min((time-lastTime)/1000, 0.1) : 0;
   lastTime=time; accumulator+=wallDt;
@@ -305,9 +319,9 @@ function updateLineTracers(dt: number): void {
 function drawLineTracers(): void {
   for(let c=0;c<colInstances.length;c++){const x=c*majorW;for(const s of colInstances[c]){if(globalTime>=s.delay)drawVBody(x,s);}}
   for(let r=0;r<rowInstances.length;r++){const y=r*majorH;for(const s of rowInstances[r]){if(globalTime>=s.delay)drawHBody(y,s);}}
-  // Glow simulation: 3 concentric strokes — NO ctx.filter (avoids Chrome GPU/Skia fallback)
+  // Glow simulation: 2 concentric strokes — NO ctx.filter (avoids Chrome GPU/Skia fallback)
   const gPasses = cfg.tracerGlowBlur > 0
-    ? [[cfg.tracerThickness * 6, 0.08], [cfg.tracerThickness * 3, 0.22], [cfg.tracerThickness, 1.0]]
+    ? [[cfg.tracerThickness * 4, 0.18], [cfg.tracerThickness, 1.0]]
     : [[cfg.tracerThickness, 1.0]];
   for (const [gw, ga] of gPasses) {
     ctx.save();

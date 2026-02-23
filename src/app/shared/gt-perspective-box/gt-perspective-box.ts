@@ -99,6 +99,13 @@ export class GtPerspectiveBox implements AfterViewInit, OnChanges, OnDestroy {
   @Input({ transform: booleanAttribute }) tracerFullLine     = false;
   @Input({ transform: toNumArray }) tracerDelays: number[] = [];
 
+  /**
+   * Cap the device pixel ratio used for the canvas.
+   * Default 1 — saves 4× GPU memory vs DPR=2 with no visible difference behind content.
+   * Set to 0 to use the native DPR.
+   */
+  @Input({ transform: numberAttribute }) maxDpr = 1;
+
   // ── Internals ─────────────────────────────────────────────────────────────
   private readonly platformId = inject(PLATFORM_ID);
   private readonly hostRef    = inject(ElementRef<HTMLElement>);
@@ -107,6 +114,10 @@ export class GtPerspectiveBox implements AfterViewInit, OnChanges, OnDestroy {
   private resizeObs?:       ResizeObserver;
   private intersectionObs?: IntersectionObserver;
   private workerReady = false;
+
+  // Stops the worker loop when the browser tab is hidden; restores when visible again.
+  private readonly onVisibilityChange = () =>
+    this.worker?.postMessage({ type: document.hidden ? 'hide' : 'show' });
 
   // ── Lifecycle ─────────────────────────────────────────────────────────────
 
@@ -139,6 +150,7 @@ export class GtPerspectiveBox implements AfterViewInit, OnChanges, OnDestroy {
     this.workerReady = true;
     this.setupResize();
     this.setupVisibility();
+    document.addEventListener('visibilitychange', this.onVisibilityChange);
   }
 
   ngOnChanges(): void {
@@ -151,6 +163,7 @@ export class GtPerspectiveBox implements AfterViewInit, OnChanges, OnDestroy {
     this.worker?.terminate();
     this.resizeObs?.disconnect();
     this.intersectionObs?.disconnect();
+    document.removeEventListener('visibilitychange', this.onVisibilityChange);
   }
 
   // ── Observers ─────────────────────────────────────────────────────────────
@@ -202,6 +215,7 @@ export class GtPerspectiveBox implements AfterViewInit, OnChanges, OnDestroy {
       tracerMinSpeed:    this.tracerMinSpeed,     tracerMaxSpeed:   this.tracerMaxSpeed,
       tracerMinTailRatio: this.tracerMinTailRatio, tracerMaxTailRatio: this.tracerMaxTailRatio,
       tracerFullLine:    this.tracerFullLine,     tracerDelays:     this.tracerDelays,
+      maxDpr:            this.maxDpr,
     };
   }
 }

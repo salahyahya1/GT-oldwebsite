@@ -82,6 +82,9 @@ export class GtGridBackground implements AfterViewInit, OnChanges, OnDestroy {
   @Input({ transform: numberAttribute  }) tracerMaxTailRatio = 1.0;
   @Input({ transform: booleanAttribute }) tracerFullLine     = false;
 
+  /** Cap the device pixel ratio. Default 1 — saves 4× GPU memory vs DPR=2. Set to 0 for native DPR. */
+  @Input({ transform: numberAttribute }) maxDpr = 1;
+
   // ── Internals ─────────────────────────────────────────────────────────────
   private readonly platformId = inject(PLATFORM_ID);
   private readonly hostRef    = inject(ElementRef<HTMLElement>);
@@ -90,6 +93,9 @@ export class GtGridBackground implements AfterViewInit, OnChanges, OnDestroy {
   private resizeObs?:       ResizeObserver;
   private intersectionObs?: IntersectionObserver;
   private workerReady = false;
+
+  private readonly onVisibilityChange = () =>
+    this.worker?.postMessage({ type: document.hidden ? 'hide' : 'show' });
 
   // ── Lifecycle ─────────────────────────────────────────────────────────────
 
@@ -122,6 +128,7 @@ export class GtGridBackground implements AfterViewInit, OnChanges, OnDestroy {
     this.workerReady = true;
     this.setupResize();
     this.setupVisibility();
+    document.addEventListener('visibilitychange', this.onVisibilityChange);
   }
 
   ngOnChanges(): void {
@@ -134,6 +141,7 @@ export class GtGridBackground implements AfterViewInit, OnChanges, OnDestroy {
     this.worker?.terminate();
     this.resizeObs?.disconnect();
     this.intersectionObs?.disconnect();
+    document.removeEventListener('visibilitychange', this.onVisibilityChange);
   }
 
   // ── Observers ─────────────────────────────────────────────────────────────
@@ -185,6 +193,7 @@ export class GtGridBackground implements AfterViewInit, OnChanges, OnDestroy {
       tracerMinSpeed:    this.tracerMinSpeed,  tracerMaxSpeed:   this.tracerMaxSpeed,
       tracerMinTailRatio: this.tracerMinTailRatio, tracerMaxTailRatio: this.tracerMaxTailRatio,
       tracerFullLine:    this.tracerFullLine,
+      maxDpr:            this.maxDpr,
     };
   }
 }
