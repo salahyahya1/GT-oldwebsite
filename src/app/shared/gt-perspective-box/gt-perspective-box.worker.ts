@@ -1,0 +1,471 @@
+/// <reference lib="webworker" />
+export {};  // makes this file an ES module — prevents global-scope conflicts with other worker files
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+function lerp(a: number, b: number, t: number) { return a + (b - a) * t; }
+function dist(x1: number, y1: number, x2: number, y2: number) { return Math.hypot(x2 - x1, y2 - y1); }
+function rnd(min: number, max: number) { return min + Math.random() * (max - min); }
+function pick(arr: number[], idx: number, fallback: number) {
+  return arr.length > 0 ? arr[idx % arr.length] : fallback;
+}
+function parseHex(hex: string): [number, number, number] {
+  const h = hex.replace('#', '');
+  if (h.length !== 6) return [255, 140, 0];
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+
+// ── Face constants ─────────────────────────────────────────────────────────────
+const FLOOR = 0, CEIL = 1, LEFT = 2, RIGHT = 3, BACK = 4;
+
+// ── Types ─────────────────────────────────────────────────────────────────────
+interface Seg { x1: number; y1: number; x2: number; y2: number; len: number; face: number; }
+interface TracerInst {
+  x1: number; y1: number; x2: number; y2: number; len: number;
+  rawPos: number; headPx: number;
+  speed: number; delay: number; direction: number; tailLen: number; alpha: number;
+}
+interface Cfg {
+  cols: number; rows: number; backRatio: number; vpXRatio: number; vpYRatio: number;
+  floorCols: number; floorDepth: number; ceilCols: number; ceilDepth: number;
+  leftRows: number; leftDepth: number; rightRows: number; rightDepth: number;
+  showFloor: boolean; showCeil: boolean; showLeft: boolean; showRight: boolean; showBack: boolean;
+  depthDivs: number;
+  thinLineWidth: number; majorLineWidth: number; thinOpacity: number; majorOpacity: number;
+  backgroundColor: string; lineColor: string;
+  glowBlur: number; vignetteStrength: number;
+  crossEnabled: boolean; crossEveryX: number; crossEveryY: number;
+  crossSize: number; crossLineWidth: number; crossOpacity: number;
+  tracerEnabled: boolean; tracerSpeed: number; tracerThickness: number;
+  tracerGlowBlur: number; tracerOpacity: number; tracerTailLength: number;
+  tracersPerLine: number; tracerRandomize: boolean;
+  tracerMinSpeed: number; tracerMaxSpeed: number;
+  tracerMinTailRatio: number; tracerMaxTailRatio: number;
+  tracerFullLine: boolean; tracerDelays: number[];
+  maxDpr: number;
+}
+
+// ── Module state ──────────────────────────────────────────────────────────────
+let canvas!: OffscreenCanvas;
+let ctx!: OffscreenCanvasRenderingContext2D;
+let W = 0, H = 0, dpr = 1;
+let bx1 = 0, bx2 = 0, by1 = 0, by2 = 0, _rows = 4;
+let _FC = 8, _FR = 10, _CC = 8, _CR = 10, _LC = 4, _LR = 10, _RC = 4, _RR = 10;
+let lcR = 255, lcG = 140, lcB = 0;
+let globalTime = 0, lastTime = 0, accumulator = 0;
+const FRAME_DT = 1 / 20;  // 20 FPS — imperceptible for slow background, 33% less work vs 30 FPS
+// Two independent pause sources: intersection (scrolled off) and visibility (tab hidden).
+// Loop stops if EITHER is active; resumes only when BOTH are clear.
+let pausedByIntersection = false;
+let pausedByVisibility   = false;
+let rafId = 0;
+function isRunning() { return !pausedByIntersection && !pausedByVisibility; }
+let staticCanvas: OffscreenCanvas | null = null;
+let staticDirty = true;
+let vignetteGrad: CanvasGradient | null = null;
+let allSegs: Seg[] = [];
+let tracerGroups: TracerInst[][] = [];
+
+// RAF compat: available in workers with OffscreenCanvas (Chrome/Firefox), falls back to setTimeout
+const workerRaf = (typeof requestAnimationFrame !== 'undefined')
+  ? (cb: FrameRequestCallback) => requestAnimationFrame(cb)
+  : (cb: FrameRequestCallback) => setTimeout(() => cb(performance.now()), 16) as unknown as number;
+const workerCaf = (typeof cancelAnimationFrame !== 'undefined')
+  ? (id: number) => cancelAnimationFrame(id)
+  : (id: number) => clearTimeout(id);
+
+let cfg: Cfg = {
+  cols: 8, rows: 0, backRatio: 0.4, vpXRatio: 0.5, vpYRatio: 0.5,
+  floorCols: 0, floorDepth: 0, ceilCols: 0, ceilDepth: 0,
+  leftRows: 0, leftDepth: 0, rightRows: 0, rightDepth: 0,
+  showFloor: true, showCeil: true, showLeft: true, showRight: true, showBack: true,
+  depthDivs: 10,
+  thinLineWidth: 0.5, majorLineWidth: 1.2, thinOpacity: 0.25, majorOpacity: 0.9,
+  backgroundColor: '#0a0a0a', lineColor: '#ff8c00',
+  glowBlur: 8, vignetteStrength: 0.65,
+  crossEnabled: true, crossEveryX: 1, crossEveryY: 1,
+  crossSize: 14, crossLineWidth: 1.5, crossOpacity: 0.8,
+  tracerEnabled: true, tracerSpeed: 220, tracerThickness: 2.0,
+  tracerGlowBlur: 18, tracerOpacity: 1.0, tracerTailLength: 150,
+  tracersPerLine: 2, tracerRandomize: true,
+  tracerMinSpeed: 100, tracerMaxSpeed: 320,
+  tracerMinTailRatio: 0.2, tracerMaxTailRatio: 0.9,
+  tracerFullLine: false, tracerDelays: [],
+  maxDpr: 1,
+};
+
+// ── Message handler ───────────────────────────────────────────────────────────
+self.onmessage = (e: MessageEvent) => {
+  switch (e.data.type) {
+    case 'init':
+      canvas = e.data.canvas as OffscreenCanvas;
+      ctx    = canvas.getContext('2d') as OffscreenCanvasRenderingContext2D;
+      cfg    = { ...cfg, ...e.data.config };
+      applyConfig();
+      handleResize(e.data.W, e.data.H, e.data.dpr);
+      initTracers();
+      startLoop();
+      break;
+    case 'resize':
+      handleResize(e.data.W, e.data.H, e.data.dpr);
+      initTracers();
+      break;
+    case 'config':
+      cfg = { ...cfg, ...e.data.config };
+      applyConfig();
+      staticDirty  = true;
+      vignetteGrad = null;
+      initTracers();
+      break;
+    // 'pause'/'resume' — sent by IntersectionObserver (component scrolled off/on screen)
+    case 'pause':
+      pausedByIntersection = true;
+      workerCaf(rafId); rafId = 0;
+      break;
+    case 'resume':
+      pausedByIntersection = false;
+      if (isRunning() && !rafId) startLoop();
+      break;
+    // 'hide'/'show' — sent by document.visibilitychange (browser tab hidden/visible)
+    case 'hide':
+      pausedByVisibility = true;
+      workerCaf(rafId); rafId = 0;
+      break;
+    case 'show':
+      pausedByVisibility = false;
+      if (isRunning() && !rafId) startLoop();
+      break;
+  }
+};
+
+function applyConfig(): void {
+  [lcR, lcG, lcB] = parseHex(cfg.lineColor);
+}
+
+// ── Geometry ──────────────────────────────────────────────────────────────────
+function handleResize(newW: number, newH: number, newDpr: number): void {
+  W = Math.max(1, newW); H = Math.max(1, newH);
+  // Cap DPR for background use: 1× is indistinguishable behind content and saves 4× memory/GPU fill.
+  dpr = Math.min(newDpr, cfg.maxDpr > 0 ? cfg.maxDpr : newDpr);
+  const vpX = W * cfg.vpXRatio;
+  const vpY = H * cfg.vpYRatio;
+  const bw  = Math.max(1, W * cfg.backRatio);
+  const cs  = cfg.cols > 0 ? bw / cfg.cols : bw;
+  _rows     = cfg.rows > 0 ? cfg.rows : Math.max(1, Math.round(H * cfg.backRatio / cs));
+  const bh  = _rows * cs;
+  bx1 = vpX - bw / 2; bx2 = vpX + bw / 2;
+  by1 = vpY - bh / 2; by2 = vpY + bh / 2;
+  updateFaceCounts();
+  canvas.width  = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  vignetteGrad = null;
+  staticDirty  = true;
+  staticCanvas = null; // recreate at new size
+}
+
+function updateFaceCounts(): void {
+  const bwPx = Math.max(1, W * cfg.backRatio);
+  const bhPx = Math.max(1, _rows * (bwPx / Math.max(1, cfg.cols)));
+  const FC = cfg.floorCols || cfg.cols;
+  const CC = cfg.ceilCols  || cfg.cols;
+  const LC = cfg.leftRows  || _rows;
+  const RC = cfg.rightRows || _rows;
+  const floorH = Math.max(1, H - by2);
+  const ceilH  = Math.max(1, by1);
+  const leftW  = Math.max(1, bx1);
+  const rightW = Math.max(1, W - bx2);
+  _FC = FC;  _FR = cfg.floorDepth || Math.max(2, Math.round(floorH * FC / bwPx));
+  _CC = CC;  _CR = cfg.ceilDepth  || Math.max(2, Math.round(ceilH  * CC / bwPx));
+  _LC = LC;  _LR = cfg.leftDepth  || Math.max(2, Math.round(leftW  * LC / bhPx));
+  _RC = RC;  _RR = cfg.rightDepth || Math.max(2, Math.round(rightW * RC / bhPx));
+}
+
+// ── Segments + tracer init ────────────────────────────────────────────────────
+function buildAllSegments(): void {
+  updateFaceCounts();
+  allSegs = [];
+  const add = (x1: number, y1: number, x2: number, y2: number, face: number) =>
+    allSegs.push({ x1, y1, x2, y2, len: dist(x1, y1, x2, y2), face });
+
+  const sf = cfg.showFloor, sc = cfg.showCeil, sl = cfg.showLeft, sr = cfg.showRight, sb = cfg.showBack;
+  const [FC, FR, CC, CR, LC, LR, RC, RR] = [_FC, _FR, _CC, _CR, _LC, _LR, _RC, _RR];
+
+  if (sf) for (let i = 0; i <= FC; i++) { const s = i/FC; add(lerp(0,W,s),H,     lerp(bx1,bx2,s),by2, FLOOR); }
+  if (sc) for (let i = 0; i <= CC; i++) { const s = i/CC; add(lerp(0,W,s),0,     lerp(bx1,bx2,s),by1, CEIL);  }
+  if (sl) for (let i = 0; i <= LC; i++) { const s = i/LC; add(0,lerp(0,H,s),     bx1,lerp(by1,by2,s),  LEFT);  }
+  if (sr) for (let i = 0; i <= RC; i++) { const s = i/RC; add(W,lerp(0,H,s),     bx2,lerp(by1,by2,s),  RIGHT); }
+  if (sf) for (let d = 1; d < FR; d++) { const t = d/FR; add(lerp(bx1,0,t),lerp(by2,H,t),lerp(bx2,W,t),lerp(by2,H,t),FLOOR); }
+  if (sc) for (let d = 1; d < CR; d++) { const t = d/CR; add(lerp(bx1,0,t),lerp(by1,0,t),lerp(bx2,W,t),lerp(by1,0,t),CEIL);  }
+  if (sl) for (let d = 1; d < LR; d++) { const t = d/LR; add(lerp(bx1,0,t),lerp(by1,0,t),lerp(bx1,0,t),lerp(by2,H,t),LEFT);  }
+  if (sr) for (let d = 1; d < RR; d++) { const t = d/RR; add(lerp(bx2,W,t),lerp(by1,0,t),lerp(bx2,W,t),lerp(by2,H,t),RIGHT); }
+  if (sb) {
+    for (let c = 0; c <= cfg.cols; c++) { const x=lerp(bx1,bx2,c/cfg.cols); add(x,by1,x,by2,BACK); }
+    for (let r = 0; r <= _rows;    r++) { const y=lerp(by1,by2,r/_rows);     add(bx1,y,bx2,y,BACK); }
+  }
+}
+
+function initTracers(): void {
+  buildAllSegments();
+  tracerGroups = allSegs.map((_, i) => spawnGroup(i));
+}
+
+function spawnGroup(idx: number): TracerInst[] {
+  const seg = allSegs[idx];
+  if (!seg || seg.len < 2) return [];
+  return Array.from({ length: cfg.tracersPerLine }, (_, k) => {
+    let speed: number, delay: number, direction: number, tailLen: number, alpha: number;
+    if (cfg.tracerRandomize) {
+      speed     = rnd(cfg.tracerMinSpeed, cfg.tracerMaxSpeed);
+      direction = Math.random() < 0.5 ? 1 : -1;
+      delay     = pick(cfg.tracerDelays, idx, 0) + (k === 0 ? 0 : rnd(0.3, 5.0));
+      alpha     = rnd(0.45, 1.0);
+      tailLen   = cfg.tracerFullLine ? seg.len : seg.len * rnd(cfg.tracerMinTailRatio, cfg.tracerMaxTailRatio);
+    } else {
+      speed     = cfg.tracerSpeed;
+      delay     = pick(cfg.tracerDelays, idx, 0);
+      direction = 1;
+      alpha     = 1.0;
+      tailLen   = cfg.tracerFullLine ? seg.len : Math.min(cfg.tracerTailLength, seg.len);
+    }
+    return { x1: seg.x1, y1: seg.y1, x2: seg.x2, y2: seg.y2, len: seg.len,
+             rawPos: 0, headPx: direction === 1 ? -tailLen : seg.len + tailLen,
+             speed, delay, direction, tailLen, alpha };
+  });
+}
+
+// ── RAF loop ──────────────────────────────────────────────────────────────────
+function startLoop(): void {
+  lastTime = 0; accumulator = 0;
+  rafId = workerRaf(loop);
+}
+
+function loop(time: number): void {
+  if (!isRunning()) return;
+  rafId = workerRaf(loop);
+  const wallDt = lastTime > 0 ? Math.min((time - lastTime) / 1000, 0.1) : 0;
+  lastTime = time;
+  accumulator += wallDt;
+  if (accumulator < FRAME_DT) return;
+  accumulator -= FRAME_DT;
+  if (accumulator > FRAME_DT) accumulator = 0;
+  draw(FRAME_DT);
+}
+
+// ── Update ────────────────────────────────────────────────────────────────────
+function update(dt: number): void {
+  globalTime += dt;
+  for (const group of tracerGroups) {
+    for (const s of group) {
+      const active = globalTime - s.delay;
+      if (active <= 0) continue;
+      const cycle = s.len + 2 * s.tailLen;
+      s.rawPos = (active * s.speed) % cycle;
+      s.headPx = s.direction === 1 ? s.rawPos - s.tailLen : (s.len + s.tailLen) - s.rawPos;
+    }
+  }
+}
+
+// ── Static layer ──────────────────────────────────────────────────────────────
+function buildStaticLayer(): void {
+  if (!staticCanvas) staticCanvas = new OffscreenCanvas(canvas.width, canvas.height);
+  else { staticCanvas.width = canvas.width; staticCanvas.height = canvas.height; }
+  const c = staticCanvas.getContext('2d') as OffscreenCanvasRenderingContext2D;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawStaticContent(c);
+  staticDirty = false;
+}
+
+function drawStaticContent(c: OffscreenCanvasRenderingContext2D): void {
+  const bw = bx2 - bx1, bh = by2 - by1;
+  const sf = cfg.showFloor, sc2 = cfg.showCeil, sl = cfg.showLeft, sr = cfg.showRight, sb = cfg.showBack;
+  const [FC, FR, CC, CR, LC, LR, RC, RR] = [_FC, _FR, _CC, _CR, _LC, _LR, _RC, _RR];
+
+  c.fillStyle = cfg.backgroundColor;
+  c.fillRect(0, 0, W, H);
+
+  // Thin grid lines
+  c.save();
+  c.strokeStyle = cfg.lineColor; c.lineWidth = cfg.thinLineWidth; c.globalAlpha = cfg.thinOpacity;
+  if (cfg.glowBlur > 0) { c.shadowColor = cfg.lineColor; c.shadowBlur = cfg.glowBlur * 0.3; }
+  c.beginPath();
+  if (sf) {
+    for (let i=1;i<FC;i++){const s=i/FC;c.moveTo(lerp(0,W,s),H);c.lineTo(lerp(bx1,bx2,s),by2);}
+    for (let d=1;d<FR;d++){const t=d/FR;c.moveTo(lerp(bx1,0,t),lerp(by2,H,t));c.lineTo(lerp(bx2,W,t),lerp(by2,H,t));}
+  }
+  if (sc2) {
+    for (let i=1;i<CC;i++){const s=i/CC;c.moveTo(lerp(0,W,s),0);c.lineTo(lerp(bx1,bx2,s),by1);}
+    for (let d=1;d<CR;d++){const t=d/CR;c.moveTo(lerp(bx1,0,t),lerp(by1,0,t));c.lineTo(lerp(bx2,W,t),lerp(by1,0,t));}
+  }
+  if (sl) {
+    for (let i=1;i<LC;i++){const s=i/LC;c.moveTo(0,lerp(0,H,s));c.lineTo(bx1,lerp(by1,by2,s));}
+    for (let d=1;d<LR;d++){const t=d/LR;c.moveTo(lerp(bx1,0,t),lerp(by1,0,t));c.lineTo(lerp(bx1,0,t),lerp(by2,H,t));}
+  }
+  if (sr) {
+    for (let i=1;i<RC;i++){const s=i/RC;c.moveTo(W,lerp(0,H,s));c.lineTo(bx2,lerp(by1,by2,s));}
+    for (let d=1;d<RR;d++){const t=d/RR;c.moveTo(lerp(bx2,W,t),lerp(by1,0,t));c.lineTo(lerp(bx2,W,t),lerp(by2,H,t));}
+  }
+  if (sb) {
+    for (let col=1;col<cfg.cols;col++){const x=lerp(bx1,bx2,col/cfg.cols);c.moveTo(x,by1);c.lineTo(x,by2);}
+    for (let row=1;row<_rows;   row++){const y=lerp(by1,by2,row/_rows);    c.moveTo(bx1,y);c.lineTo(bx2,y);}
+  }
+  c.stroke();
+  c.restore();
+
+  // Major frame
+  c.save();
+  c.strokeStyle = cfg.lineColor; c.lineWidth = cfg.majorLineWidth; c.globalAlpha = cfg.majorOpacity;
+  if (cfg.glowBlur > 0) { c.shadowColor = cfg.lineColor; c.shadowBlur = cfg.glowBlur; }
+  c.beginPath();
+  if (sf)       { c.moveTo(0,H);  c.lineTo(W,H); }
+  if (sc2)      { c.moveTo(0,0);  c.lineTo(W,0); }
+  if (sl)       { c.moveTo(0,0);  c.lineTo(0,H); }
+  if (sr)       { c.moveTo(W,0);  c.lineTo(W,H); }
+  if (sb)       c.rect(bx1, by1, bw, bh);
+  if (sc2||sl)  { c.moveTo(bx1,by1); c.lineTo(0,0); }
+  if (sc2||sr)  { c.moveTo(bx2,by1); c.lineTo(W,0); }
+  if (sf||sl)   { c.moveTo(bx1,by2); c.lineTo(0,H); }
+  if (sf||sr)   { c.moveTo(bx2,by2); c.lineTo(W,H); }
+  c.stroke();
+  c.restore();
+
+  // Crosses (clipped to back wall)
+  if (cfg.crossEnabled) {
+    c.save();
+    c.beginPath(); c.rect(bx1, by1, bw, bh); c.clip();
+    drawCrosses(c);
+    c.restore();
+  }
+}
+
+// ── Main draw ─────────────────────────────────────────────────────────────────
+function draw(dt: number): void {
+  if (staticDirty) buildStaticLayer();
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.drawImage(staticCanvas!, 0, 0, W, H);
+
+  if (cfg.tracerEnabled) {
+    update(dt);
+
+    const byFace: TracerInst[][] = [[], [], [], [], []];
+    for (let i = 0; i < allSegs.length; i++) {
+      for (const inst of tracerGroups[i]) {
+        if (globalTime >= inst.delay) byFace[allSegs[i].face].push(inst);
+      }
+    }
+
+    // Pass 1 — gradient tail bodies
+    for (let face = 0; face < 5; face++) {
+      if (!byFace[face].length) continue;
+      ctx.save(); clipFace(face); for (const s of byFace[face]) drawTracerBody(s); ctx.restore();
+    }
+
+    // Glow simulation: 2 concentric strokes — NO ctx.filter (avoids Chrome GPU/Skia fallback)
+    // Halo → crisp center. Pure geometry, always hardware-accelerated.
+    const gPasses = cfg.tracerGlowBlur > 0
+      ? [[cfg.tracerThickness * 4, 0.18], [cfg.tracerThickness, 1.0]]
+      : [[cfg.tracerThickness, 1.0]];
+
+    for (const [gw, ga] of gPasses) {
+      ctx.save();
+      ctx.strokeStyle = cfg.lineColor; ctx.lineWidth = gw as number; ctx.lineCap = 'round';
+      for (let face = 0; face < 5; face++) {
+        if (!byFace[face].length) continue;
+        ctx.save(); clipFace(face); for (const s of byFace[face]) drawTracerHead(s, ga as number); ctx.restore();
+      }
+      ctx.restore();
+    }
+  }
+
+  drawVignette();
+}
+
+// ── Clip face ─────────────────────────────────────────────────────────────────
+function clipFace(face: number): void {
+  ctx.beginPath();
+  switch (face) {
+    case FLOOR: ctx.moveTo(0,H);   ctx.lineTo(bx1,by2); ctx.lineTo(bx2,by2); ctx.lineTo(W,H);   break;
+    case CEIL:  ctx.moveTo(0,0);   ctx.lineTo(W,0);     ctx.lineTo(bx2,by1); ctx.lineTo(bx1,by1);break;
+    case LEFT:  ctx.moveTo(0,0);   ctx.lineTo(bx1,by1); ctx.lineTo(bx1,by2); ctx.lineTo(0,H);   break;
+    case RIGHT: ctx.moveTo(W,0);   ctx.lineTo(W,H);     ctx.lineTo(bx2,by2); ctx.lineTo(bx2,by1);break;
+    case BACK:  ctx.rect(bx1, by1, bx2 - bx1, by2 - by1); break;
+  }
+  ctx.closePath(); ctx.clip();
+}
+
+// ── Crosses ───────────────────────────────────────────────────────────────────
+function drawCrosses(c: OffscreenCanvasRenderingContext2D): void {
+  c.save();
+  c.strokeStyle = cfg.lineColor; c.lineWidth = cfg.crossLineWidth;
+  c.globalAlpha = cfg.crossOpacity; c.shadowColor = cfg.lineColor;
+  c.shadowBlur  = cfg.glowBlur * 1.2; c.lineCap = 'round';
+  const half = cfg.crossSize / 2;
+  c.beginPath();
+  for (let col = 0; col <= cfg.cols; col += cfg.crossEveryX) {
+    for (let row = 0; row <= _rows; row += cfg.crossEveryY) {
+      const x = lerp(bx1, bx2, col / cfg.cols);
+      const y = lerp(by1, by2, row / _rows);
+      c.moveTo(x-half, y); c.lineTo(x+half, y);
+      c.moveTo(x, y-half); c.lineTo(x, y+half);
+    }
+  }
+  c.stroke();
+  c.restore();
+}
+
+// ── Tracer body ───────────────────────────────────────────────────────────────
+function drawTracerBody(s: TracerInst): void {
+  const { x1, y1, x2, y2, len, headPx, direction, tailLen, alpha } = s;
+  if (len <= 0) return;
+  const tailTip = headPx - direction * tailLen;
+  const vf = Math.max(0, Math.min(headPx, tailTip));
+  const vb = Math.min(len, Math.max(headPx, tailTip));
+  if (vb <= vf) return;
+  const at = (px: number) => ({ x: x1+(px/len)*(x2-x1), y: y1+(px/len)*(y2-y1) });
+  const opacity = cfg.tracerOpacity * alpha;
+  const bri = (px: number) => Math.max(0, Math.min(1, direction===1 ? (px-tailTip)/tailLen : (tailTip-px)/tailLen));
+  const pF = at(vf), pB = at(vb);
+  const aF = bri(vf)*opacity, aB = bri(vb)*opacity;
+  ctx.save();
+  const grad = ctx.createLinearGradient(pF.x, pF.y, pB.x, pB.y);
+  grad.addColorStop(0, `rgba(${lcR},${lcG},${lcB},${aF.toFixed(3)})`);
+  grad.addColorStop(1, `rgba(${lcR},${lcG},${lcB},${aB.toFixed(3)})`);
+  ctx.strokeStyle = grad; ctx.lineWidth = cfg.tracerThickness; ctx.lineCap = 'butt'; ctx.globalAlpha = 1;
+  ctx.beginPath(); ctx.moveTo(pF.x, pF.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
+  ctx.restore();
+}
+
+// ── Tracer head (caller sets strokeStyle/lineWidth) ───────────────────────────
+function drawTracerHead(s: TracerInst, passAlpha = 1.0): void {
+  const { x1, y1, x2, y2, len, headPx, direction, tailLen, alpha } = s;
+  if (len <= 0 || headPx < 0 || headPx > len) return;
+  const tailTip = headPx - direction * tailLen;
+  const vf = Math.max(0, Math.min(headPx, tailTip));
+  const vb = Math.min(len, Math.max(headPx, tailTip));
+  if (vb <= vf) return;
+  const at = (px: number) => ({ x: x1+(px/len)*(x2-x1), y: y1+(px/len)*(y2-y1) });
+  const glowPx = Math.min(vb-vf, tailLen*0.18);
+  const gFrom = direction===1 ? headPx-glowPx : headPx;
+  const gTo   = direction===1 ? headPx        : headPx+glowPx;
+  const gF = at(gFrom), gT = at(gTo);
+  ctx.save();
+  ctx.globalAlpha = cfg.tracerOpacity * alpha * passAlpha;
+  ctx.beginPath(); ctx.moveTo(gF.x, gF.y); ctx.lineTo(gT.x, gT.y); ctx.stroke();
+  ctx.restore();
+}
+
+// ── Vignette ──────────────────────────────────────────────────────────────────
+function drawVignette(): void {
+  if (cfg.vignetteStrength <= 0) return;
+  if (!vignetteGrad) {
+    const g = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W,H)*0.75);
+    g.addColorStop(0,    'rgba(0,0,0,0)');
+    g.addColorStop(0.55, 'rgba(0,0,0,0)');
+    g.addColorStop(1,    `rgba(0,0,0,${cfg.vignetteStrength})`);
+    vignetteGrad = g;
+  }
+  ctx.save();
+  ctx.globalAlpha = 1; ctx.fillStyle = vignetteGrad;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}

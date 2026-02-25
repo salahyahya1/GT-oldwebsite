@@ -1,0 +1,33 @@
+/* :host {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gt-bg-canvas {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+} */
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gt-grid-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+} */

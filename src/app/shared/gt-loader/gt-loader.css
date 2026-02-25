@@ -1,0 +1,231 @@
+/* ─── DSEG7 font (7-segment LCD display style, same as screenshots) ──────────
+   Falls back to Courier New if CDN unavailable.
+   ──────────────────────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'DSEG7';
+  src: url('https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7ClassicMini-Bold.woff2') format('woff2');
+  font-weight: bold;
+  font-display: swap;
+}
+
+/* ─── CSS custom props ────────────────────────────────────────────────────── */
+:host {
+  --gold:      #FFC200;
+  --gold-glow: rgba(255,194,0,0.75);
+  --bg:        #060606;
+  --shape-bg:  rgba(6,6,6,0.96);
+}
+
+/* ─── Root overlay ─────────────────────────────────────────────────────────── */
+.loader-root {
+  position:   fixed;
+  inset:      0;
+  z-index:    9999;
+  background: var(--bg);
+  overflow:   hidden;
+  contain:    layout style paint;
+  will-change: opacity;
+}
+
+.loader-exit {
+  animation: loaderOut 0.75s ease-in forwards;
+  pointer-events: none;
+}
+@keyframes loaderOut {
+  0%   { opacity:1;  transform:scale(1);    }
+  50%  { opacity:.5; transform:scale(1.02); }
+  100% { opacity:0;  transform:scale(1.05); }
+}
+
+/* ─── SVG HUD helpers ──────────────────────────────────────────────────────── */
+.hud-svg {
+  position: absolute;
+  inset:    0;
+  width:    100%;
+  height:   100%;
+  pointer-events: none;
+}
+
+/* Fill for hex-capsule shapes (dark backing so shapes look solid) */
+.s-fill   { fill: var(--shape-bg); stroke: none; }
+
+/* Stroke base — all shapes share these stroke settings */
+.s-stroke { fill: none; stroke: var(--gold); stroke-linecap: butt; stroke-linejoin: miter; }
+
+.s-thin   { stroke-width: 1.5; stroke-opacity: 0.55; }
+.s-med    { stroke-width: 2.5; stroke-opacity: 0.85; }
+.s-major  { stroke-width: 3;   stroke-opacity: 1;    }
+.s-badge  { stroke-width: 4;   stroke-opacity: 1;    }
+
+/* ─── Tagline text ─────────────────────────────────────────────────────────── */
+/*
+  SVG Row-0 badge occupies viewBox y=0..130.
+  On screen that maps to top 0 – (130/1080 * 100vh) = 12vh.
+  We centre the text in that band.
+*/
+.tagline-wrap {
+  position:  absolute;
+  top:       0;
+  left:      0;
+  right:     0;
+  height:    12vh;
+  display:   flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.tagline {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size:   clamp(0.75rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow:
+    0 0 6px  rgba(255,194,0,1),
+    0 0 18px rgba(255,194,0,0.7),
+    0 0 36px rgba(255,194,0,0.35);
+  white-space: nowrap;
+}
+
+/* ─── Counter number ───────────────────────────────────────────────────────── */
+/*
+  SVG counter badge spans viewBox y=440..600, centre y=520.
+  As percentage of 1080: 520/1080 = 48.1%.
+  We position the HTML number to match that centre.
+*/
+.counter-wrap {
+  position:  absolute;
+  top:       48.1%;
+  left:      50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+
+.counter-num {
+  font-family: 'DSEG7', 'Courier New', Courier, monospace;
+  font-size:   clamp(3.5rem, 10vw, 8rem);
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  /* layered glow matching screenshots */
+  text-shadow:
+    0 0 8px  rgba(255,194,0,1),
+    0 0 20px rgba(255,194,0,0.9),
+    0 0 45px rgba(255,194,0,0.6),
+    0 0 90px rgba(255,194,0,0.25);
+  /* stable 3-char width so counter doesn't jump layout */
+  min-width: 3ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Hazard bar ───────────────────────────────────────────────────────────── */
+/*
+  SVG hazard frame spans viewBox y=650..700, centre y=675.
+  As percentage: 675/1080 = 62.5%.
+  HTML hazard bar sits here; width matches SVG frame inner width ≈ (1545-375)/1920.
+*/
+.hazard-wrap {
+  position:  absolute;
+  top:       62.5%;
+  left:      50%;
+  transform: translate(-50%, -50%);
+  width:     61%;       /* (1545-375)/1920 ≈ 61% */
+  height:    clamp(24px, 3.2vw, 48px);
+  overflow:  hidden;
+  pointer-events: none;
+
+  /* Pointed hex-capsule shape for the bar container */
+  clip-path: polygon(
+    2.5% 0%,  97.5% 0%,
+    100% 50%, 97.5% 100%,
+    2.5% 100%, 0%   50%
+  );
+  background: #0b0b0b;
+  box-shadow:
+    0 0 8px  rgba(255,194,0,0.6),
+    inset 0 0 6px rgba(255,194,0,0.1);
+}
+
+.hazard-inner {
+  /* oversized so the scroll animation is seamless */
+  width:  200%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    -52deg,
+    var(--gold) 0px,
+    var(--gold) 18px,
+    #111100    18px,
+    #111100    38px
+  );
+  animation: hazardScroll 0.55s linear infinite;
+  will-change: transform;
+}
+
+@keyframes hazardScroll {
+  from { transform: translateX(0);    }
+  to   { transform: translateX(56px); }   /* one diagonal repeat period */
+}
+
+/* ─── Typing effect ────────────────────────────────────────────────────────── */
+/*
+  Positioned below the hazard bar (~68% from top).
+*/
+.typing-wrap {
+  position:  absolute;
+  top:       68%;
+  left:      50%;
+  transform: translateX(-50%);
+  display:   flex;
+  align-items: baseline;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.typing-slot {
+  overflow: hidden;           /* clips the slide-up exit */
+  display:  inline-flex;
+  align-items: baseline;
+}
+
+.typed-text {
+  display: inline-block;
+  font-family: 'Courier New', Courier, monospace;
+  font-size:   clamp(0.65rem, 1.5vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow: 0 0 8px rgba(255,194,0,0.75);
+}
+
+.typed-text.phrase-exit {
+  animation: phraseUp 0.38s ease-in forwards;
+}
+@keyframes phraseUp {
+  from { transform: translateY(0);    opacity: 1; }
+  to   { transform: translateY(-110%); opacity: 0; }
+}
+
+/* Blinking cursor — outside the animated slot so it stays in place */
+.cursor {
+  font-family: 'Courier New', Courier, monospace;
+  font-size:   clamp(0.65rem, 1.5vw, 1.15rem);
+  color: var(--gold);
+  text-shadow: 0 0 8px rgba(255,194,0,0.9);
+  opacity: 0;
+  transition: opacity 0.05s;
+  margin-left: -0.05em;
+  line-height: 1;
+}
+.cursor.cursor-on { opacity: 1; }
+
+/* ─── Mobile tweaks ───────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .tagline   { letter-spacing: 0.12em; font-size: 0.75rem; }
+  .typed-text { letter-spacing: 0.2em; }
+}

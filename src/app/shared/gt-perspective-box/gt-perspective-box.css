@@ -1,0 +1,15 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* layout: no effect on ancestor layout; style: scoped counters; paint: overflow clip + stacking ctx */
+  contain: layout style paint;
+}
+
+.persp-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: translateZ(0);  /* promotes to own GPU compositor layer */
+  will-change: transform;    /* hints browser to keep layer resident in GPU memory */
+}
