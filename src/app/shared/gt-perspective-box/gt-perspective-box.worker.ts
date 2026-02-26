@@ -173,13 +173,14 @@ function updateFaceCounts(): void {
   const bwPx = Math.max(1, W * cfg.backRatio);
   const cs   = bwPx / Math.max(1, cfg.cols);  // back-wall cell size = common ruler
 
-  // All face divisions use ceil(faceSpan / cs) in auto mode so cells are
-  // exactly cs-sized at the screen edge — with any remainder cropped (same
-  // pattern as the flat grid's numMajorRows = ceil(H / majorW)).
+  // Row/col fan-out divisions per face.
+  // LC/RC = _rows so left/right faces tile like the back wall (same row count,
+  // natural visual continuity).  FC/CC = ceil(W/cs) so floor/ceil fan-out
+  // columns keep ~cs spacing at the screen edge.
   const FC = cfg.floorCols > 0 ? cfg.floorCols : Math.ceil(W / cs);
   const CC = cfg.ceilCols  > 0 ? cfg.ceilCols  : Math.ceil(W / cs);
-  const LC = cfg.leftRows  > 0 ? cfg.leftRows  : Math.ceil(H / cs);
-  const RC = cfg.rightRows > 0 ? cfg.rightRows : Math.ceil(H / cs);
+  const LC = cfg.leftRows  > 0 ? cfg.leftRows  : _rows;
+  const RC = cfg.rightRows > 0 ? cfg.rightRows : _rows;
 
   const floorH = Math.max(1, H - by2);
   const ceilH  = Math.max(1, by1);
