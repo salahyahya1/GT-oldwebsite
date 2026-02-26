@@ -103,9 +103,9 @@
     "ceilCols": "8",
     "ceilDepth": "0",
     "leftRows": "0",
-    "leftCols": "0",
+    "leftCols": "4",
     "rightRows": "0",
-    "rightCols": "0",
+    "rightCols": "4", 
 
     "showFloor": "true",
     "showCeil": "false",

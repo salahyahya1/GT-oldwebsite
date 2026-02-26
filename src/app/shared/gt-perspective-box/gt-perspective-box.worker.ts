@@ -171,12 +171,8 @@ function handleResize(newW: number, newH: number, newDpr: number): void {
 
 function updateFaceCounts(): void {
   const bwPx = Math.max(1, W * cfg.backRatio);
-  const cs   = bwPx / Math.max(1, cfg.cols);  // back-wall cell size = common ruler
+  const cs   = bwPx / Math.max(1, cfg.cols);
 
-  // Row/col fan-out divisions per face.
-  // LC/RC = _rows so left/right faces tile like the back wall (same row count,
-  // natural visual continuity).  FC/CC = ceil(W/cs) so floor/ceil fan-out
-  // columns keep ~cs spacing at the screen edge.
   const FC = cfg.floorCols > 0 ? cfg.floorCols : Math.ceil(W / cs);
   const CC = cfg.ceilCols  > 0 ? cfg.ceilCols  : Math.ceil(W / cs);
   const LC = cfg.leftRows  > 0 ? cfg.leftRows  : _rows;
@@ -187,16 +183,18 @@ function updateFaceCounts(): void {
   const leftW  = Math.max(1, bx1);
   const rightW = Math.max(1, W - bx2);
 
-  // Depth rings count: prefer explicit leftCols/rightCols (user-facing names) then
-  // leftDepth/rightDepth (legacy) then auto = ceil(faceWidth / cs).
-  // Rings are placed at cs intervals from the back wall → first cell is always
-  // exactly cs wide; the last partial cell at the screen edge is naturally cropped.
-  const lColsManual = cfg.leftCols  > 0 ? cfg.leftCols  : cfg.leftDepth;
-  const rColsManual = cfg.rightCols > 0 ? cfg.rightCols : cfg.rightDepth;
   _FC = FC;  _FR = cfg.floorDepth > 0 ? cfg.floorDepth : Math.ceil(floorH / cs);
   _CC = CC;  _CR = cfg.ceilDepth  > 0 ? cfg.ceilDepth  : Math.ceil(ceilH  / cs);
-  _LC = LC;  _LR = lColsManual    > 0 ? lColsManual    : Math.ceil(leftW  / cs);
-  _RC = RC;  _RR = rColsManual    > 0 ? rColsManual    : Math.ceil(rightW / cs);
+
+  // Left/right depth rings: for SQUARE cells the depth-ring spacing at the
+  // screen edge must match the row spacing there (= H / LC).
+  // LR = ceil(faceWidth / rowSpacing).  leftCols/rightCols override when > 0.
+  const lManual = cfg.leftCols  > 0 ? cfg.leftCols  : cfg.leftDepth;
+  const rManual = cfg.rightCols > 0 ? cfg.rightCols : cfg.rightDepth;
+  const lRowSp  = H / Math.max(1, LC);
+  const rRowSp  = H / Math.max(1, RC);
+  _LC = LC;  _LR = lManual > 0 ? lManual : Math.max(1, Math.ceil(leftW  / lRowSp));
+  _RC = RC;  _RR = rManual > 0 ? rManual : Math.max(1, Math.ceil(rightW / rRowSp));
 }
 
 // ── Segments + tracer init ────────────────────────────────────────────────────
@@ -223,11 +221,13 @@ function buildAllSegments(): void {
   if (sl) for (let i = 0; i <= LC; i++) { const s = i/LC; add(0,lerp(0,H,s),          bx1,lerp(by1,by2,s),         LEFT);  }
   if (sr) for (let i = 0; i <= RC; i++) { const s = i/RC; add(W,lerp(0,H,s),          bx2,lerp(by1,by2,s),         RIGHT); }
 
-  // Depth-ring segments — cs-based spacing from back wall (crop at screen edge)
+  // Depth-ring segments:
+  // Floor/ceiling: cs-based (t = d*cs/faceDepth)
+  // Left/right: uniform (t = d/LR) — matches row spacing for square cells
   if (sf) for (let d = 1; d <= FR; d++) { const t = d*cs/fH; add(lerp(bx1,0,t),lerp(by2,H,t),lerp(bx2,W,t),lerp(by2,H,t),FLOOR); }
   if (sc) for (let d = 1; d <= CR; d++) { const t = d*cs/cH; add(lerp(bx1,0,t),lerp(by1,0,t),lerp(bx2,W,t),lerp(by1,0,t),CEIL);  }
-  if (sl) for (let d = 1; d <= LR; d++) { const t = d*cs/lW; add(lerp(bx1,0,t),lerp(by1,0,t),lerp(bx1,0,t),lerp(by2,H,t),LEFT);  }
-  if (sr) for (let d = 1; d <= RR; d++) { const t = d*cs/rW; add(lerp(bx2,W,t),lerp(by1,0,t),lerp(bx2,W,t),lerp(by2,H,t),RIGHT); }
+  if (sl) for (let d = 1; d <= LR; d++) { const t = d/LR;    add(lerp(bx1,0,t),lerp(by1,0,t),lerp(bx1,0,t),lerp(by2,H,t),LEFT);  }
+  if (sr) for (let d = 1; d <= RR; d++) { const t = d/RR;    add(lerp(bx2,W,t),lerp(by1,0,t),lerp(bx2,W,t),lerp(by2,H,t),RIGHT); }
   if (sb) {
     for (let c = 0; c <= cfg.cols; c++) { const x=lerp(bx1,bx2,c/cfg.cols); add(x,by1,x,by2,BACK); }
     for (let r = 0; r <= _rows;    r++) { const y=lerp(by1,by2,r/_rows);     add(bx1,y,bx2,y,BACK); }
@@ -345,11 +345,11 @@ function drawStaticContent(c: OffscreenCanvasRenderingContext2D): void {
     }
     if (sl) {
       for (let i = 1; i < LC * mpm; i++) { if (i % mpm === 0) continue; const s = i/(LC*mpm); c.moveTo(0,lerp(0,H,s)); c.lineTo(bx1,lerp(by1,by2,s)); }
-      for (let d = 1; d < LR * mpm; d++) { if (d % mpm === 0) continue; const t = d*(cs/mpm)/lW; c.moveTo(lerp(bx1,0,t),lerp(by1,0,t)); c.lineTo(lerp(bx1,0,t),lerp(by2,H,t)); }
+      for (let d = 1; d < LR * mpm; d++) { if (d % mpm === 0) continue; const t = d/(LR*mpm); c.moveTo(lerp(bx1,0,t),lerp(by1,0,t)); c.lineTo(lerp(bx1,0,t),lerp(by2,H,t)); }
     }
     if (sr) {
       for (let i = 1; i < RC * mpm; i++) { if (i % mpm === 0) continue; const s = i/(RC*mpm); c.moveTo(W,lerp(0,H,s)); c.lineTo(bx2,lerp(by1,by2,s)); }
-      for (let d = 1; d < RR * mpm; d++) { if (d % mpm === 0) continue; const t = d*(cs/mpm)/rW; c.moveTo(lerp(bx2,W,t),lerp(by1,0,t)); c.lineTo(lerp(bx2,W,t),lerp(by2,H,t)); }
+      for (let d = 1; d < RR * mpm; d++) { if (d % mpm === 0) continue; const t = d/(RR*mpm); c.moveTo(lerp(bx2,W,t),lerp(by1,0,t)); c.lineTo(lerp(bx2,W,t),lerp(by2,H,t)); }
     }
     if (sb) {
       for (let col = 1; col < cfg.cols * mpm; col++) { if (col % mpm === 0) continue; const x = lerp(bx1,bx2,col/(cfg.cols*mpm)); c.moveTo(x,by1); c.lineTo(x,by2); }
@@ -360,8 +360,8 @@ function drawStaticContent(c: OffscreenCanvasRenderingContext2D): void {
   }
 
   // ── 2) Major grid lines + frame edges ──
-  // Depth rings use t = d*cs/faceDepth so rings are spaced exactly cs apart
-  // in screen pixels from the back wall.  Last partial cell = naturally cropped.
+  // Floor/ceiling depth rings: cs-based (t = d*cs/faceDepth).
+  // Left/right depth rings: uniform (t = d/LR) so cells match row spacing → squares.
   c.save();
   c.strokeStyle = cfg.lineColor; c.lineWidth = cfg.majorLineWidth; c.globalAlpha = cfg.majorOpacity;
   if (cfg.glowBlur > 0) { c.shadowColor = cfg.lineColor; c.shadowBlur = cfg.glowBlur; }
@@ -376,11 +376,11 @@ function drawStaticContent(c: OffscreenCanvasRenderingContext2D): void {
   }
   if (sl) {
     for (let i = 1; i < LC; i++) { const s = i/LC; c.moveTo(0,lerp(0,H,s)); c.lineTo(bx1,lerp(by1,by2,s)); }
-    for (let d = 1; d <= LR; d++) { const t = d*cs/lW; c.moveTo(lerp(bx1,0,t),lerp(by1,0,t)); c.lineTo(lerp(bx1,0,t),lerp(by2,H,t)); }
+    for (let d = 1; d <= LR; d++) { const t = d/LR; c.moveTo(lerp(bx1,0,t),lerp(by1,0,t)); c.lineTo(lerp(bx1,0,t),lerp(by2,H,t)); }
   }
   if (sr) {
     for (let i = 1; i < RC; i++) { const s = i/RC; c.moveTo(W,lerp(0,H,s)); c.lineTo(bx2,lerp(by1,by2,s)); }
-    for (let d = 1; d <= RR; d++) { const t = d*cs/rW; c.moveTo(lerp(bx2,W,t),lerp(by1,0,t)); c.lineTo(lerp(bx2,W,t),lerp(by2,H,t)); }
+    for (let d = 1; d <= RR; d++) { const t = d/RR; c.moveTo(lerp(bx2,W,t),lerp(by1,0,t)); c.lineTo(lerp(bx2,W,t),lerp(by2,H,t)); }
   }
   if (sb) {
     for (let col = 1; col < cfg.cols; col++) { const x = lerp(bx1,bx2,col/cfg.cols); c.moveTo(x,by1); c.lineTo(x,by2); }
