@@ -1,0 +1,71 @@
+/* .container-grid{
+    perspective: 1000px;
+    transform-style: preserve-3d; */
+    /* perspective-origin: top right; */
+    /* transform: rotate3d(1, 1, 1, 135deg); */
+    /* perspective-origin: center center;
+    transform-origin: center center; */
+    /* animation: rotate-cube 10s linear infinite; */
+/* } */
+/* .face{
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    
+} */
+/* .front-face{
+    transform: rotateY(0deg) translateZ(150px);
+}
+.back-face{
+    transform: rotateY(0deg) translateZ(-150px);
+}
+.left-face{
+    transform: translatex(150px) rotateY(-90deg);
+}
+.right-face{
+    transform: translatex(-150px) rotateY(90deg);
+} */
+/* .top-face{
+    transform: translateY(-150px) rotateX(90deg);
+}
+.bottom-face{
+    transform: translateY(150px) rotateX(-90deg);
+} */
+
+/* @keyframes rotate-cube {
+    0%   { transform: rotateX(45deg)  rotateY(45deg); }
+    25%  { transform: rotateX(-45deg) rotateY(45deg); }
+    50%  { transform: rotateX(-45deg) rotateY(-45deg); }
+    75%  { transform: rotateX(45deg)  rotateY(-45deg); }
+    100% { transform: rotateX(45deg)  rotateY(45deg); }
+  } */
+
+  .scene{
+    perspective: 1000px;
+  }
+  
+  .container-grid{
+    position: relative;
+    width: 300px;
+    height: 300px;
+    transform-style: preserve-3d;
+    animation: rotate-cube 10s linear infinite;
+  }
+  
+  .face{
+    position: absolute;
+    inset: 0;
+    backface-visibility: visible;
+    transform-origin: center;
+  }
+  
+  .front-face  { transform: translateZ(150px); }
+  /* .back-face   { transform: rotateY(180deg) translateZ(150px); }
+  .right-face  { transform: rotateY(90deg)  translateZ(150px); }
+  .left-face   { transform: rotateY(-90deg) translateZ(150px); } */
+  .back-face   { transform: rotateY(180deg) translateZ(150px); }
+  .right-face  { transform: rotateY(90deg)  translateZ(150px); }
+  .left-face   { transform: rotateY(-90deg) translateZ(150px); }
+  .top-face    { transform: rotateX(90deg)  translateZ(150px);}
+  /* .bottom-face { transform: rotateX(-90deg) translateZ(150px); } */
+  .bottom-face { transform: rotateX(-90deg) translateZ(150px); }

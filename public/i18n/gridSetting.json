@@ -1,7 +1,7 @@
 {
   "gridContainer": {
-    "ContainerWidth": "300px",
-    "ContainerHeight": "300px"
+    "ContainerWidth": "100%",
+    "ContainerHeight": "100%"
   },
   "grid": {
     "majorCols": "5",
@@ -90,6 +90,8 @@
     "glowBlur": "10",
     "vignetteStrength": "0.65",
 
+    "minorPerMajor": "3",
+
     "cols": "8",
     "rows": "0",
     "backRatio": "0.65",
@@ -98,12 +100,12 @@
 
     "floorCols": "8",
     "floorDepth": "0",
-    "ceilCols": "8",
+    "ceilCols": "0",
     "ceilDepth": "0",
     "leftRows": "0",
-    "leftDepth": "0",
+    "leftCols": "0",
     "rightRows": "0",
-    "rightDepth": "0",
+    "rightCols": "0",
 
     "showFloor": "true",
     "showCeil": "false",
@@ -111,12 +113,16 @@
     "showRight": "true",
     "showBack": "true",
 
-    "crossEnabled": "false",
+    "crossEnabled": "true",
     "crossEveryX": "1",
     "crossEveryY": "1",
-    "crossSize": "14",
-    "crossLineWidth": "1.5",
-    "crossOpacity": "0.85",
+    "crossSize": "30",
+    "crossLineWidth": "3",
+    "crossOpacity": "0.95",
+    "crossColFrom": "1",
+    "crossColTo": "-3",
+    "crossRowFrom": "1",
+    "crossRowTo": "-3",
 
     "tracerEnabled": "true",
     "tracerThickness": "2.0",
@@ -133,5 +139,4 @@
     "tracerFullLine": "false",
     "tracerDelays": "[]"
   }
-  
 }

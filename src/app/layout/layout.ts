@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Footer } from "./footer/footer";
 import { GtGridBackground } from '../shared/gt-grid-background/gt-grid-background';
 import { GtPerspectiveBox } from '../shared/gt-perspective-box/gt-perspective-box';
+import { GtLoader } from '../shared/gt-loader/gt-loader';
 import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
@@ -10,4 +11,5 @@ import { TranslatePipe } from '@ngx-translate/core';
   templateUrl: './layout.html',
   styleUrl: './layout.css',
 })
-export class Layout {}
+export class Layout {
+}

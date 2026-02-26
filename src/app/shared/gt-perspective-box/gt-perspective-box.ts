@@ -28,6 +28,9 @@ function toNumArray(v: number[] | string): number[] {
 export class GtPerspectiveBox implements AfterViewInit, OnChanges, OnDestroy {
   @ViewChild('perspCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
 
+  // ── Grid subdivision ────────────────────────────────────────────────────
+  @Input({ transform: numberAttribute }) minorPerMajor = 3;
+
   // ── Back wall ─────────────────────────────────────────────────────────────
   @Input({ transform: numberAttribute }) cols = 8;
   @Input({ transform: numberAttribute }) rows = 0;
@@ -41,12 +44,14 @@ export class GtPerspectiveBox implements AfterViewInit, OnChanges, OnDestroy {
   @Input({ transform: numberAttribute }) ceilDepth  = 0;
 
   // ── Left wall face ────────────────────────────────────────────────────────
-  @Input({ transform: numberAttribute }) leftRows   = 0;
-  @Input({ transform: numberAttribute }) leftDepth  = 0;
+  @Input({ transform: numberAttribute }) leftRows  = 0;  // horizontal divisions (auto = _rows)
+  @Input({ transform: numberAttribute }) leftCols  = 0;  // depth columns: 0 = auto-square from back wall
+  @Input({ transform: numberAttribute }) leftDepth = 0;  // legacy alias for leftCols
 
   // ── Right wall face ───────────────────────────────────────────────────────
   @Input({ transform: numberAttribute }) rightRows  = 0;
-  @Input({ transform: numberAttribute }) rightDepth = 0;
+  @Input({ transform: numberAttribute }) rightCols  = 0;  // depth columns: 0 = auto-square from back wall
+  @Input({ transform: numberAttribute }) rightDepth = 0;  // legacy alias for rightCols
 
   // ── Face visibility ───────────────────────────────────────────────────────
   @Input({ transform: booleanAttribute }) showFloor = true;
@@ -82,6 +87,10 @@ export class GtPerspectiveBox implements AfterViewInit, OnChanges, OnDestroy {
   @Input({ transform: numberAttribute  }) crossSize      = 14;
   @Input({ transform: numberAttribute  }) crossLineWidth = 1.5;
   @Input({ transform: numberAttribute  }) crossOpacity   = 0.8;
+  @Input({ transform: numberAttribute  }) crossColFrom   = 0;
+  @Input({ transform: numberAttribute  }) crossColTo     = -1;
+  @Input({ transform: numberAttribute  }) crossRowFrom   = 0;
+  @Input({ transform: numberAttribute  }) crossRowTo     = -1;
 
   // ── Tracer ────────────────────────────────────────────────────────────────
   @Input({ transform: booleanAttribute }) tracerEnabled     = true;
@@ -119,8 +128,31 @@ export class GtPerspectiveBox implements AfterViewInit, OnChanges, OnDestroy {
   private readonly onVisibilityChange = () =>
     this.worker?.postMessage({ type: document.hidden ? 'hide' : 'show' });
 
-  // ── Lifecycle ─────────────────────────────────────────────────────────────
+  // ✅ measure size in a way that is NOT affected by transforms/perspective
+  private measureHost(): { W: number; H: number } {
+    const el = this.hostRef.nativeElement;
 
+    // layout size (stable)
+    let W = el.clientWidth;
+    let H = el.clientHeight;
+
+    // fallback
+    if (!W || !H) {
+      W = el.offsetWidth;
+      H = el.offsetHeight;
+    }
+
+    // last resort (rare)
+    if (!W || !H) {
+      const r = el.getBoundingClientRect();
+      W = r.width;
+      H = r.height;
+    }
+
+    return { W: Math.max(1, W), H: Math.max(1, H) };
+  }
+
+  // ── Lifecycle ─────────────────────────────────────────────────────────────
   ngAfterViewInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
 
@@ -133,18 +165,20 @@ export class GtPerspectiveBox implements AfterViewInit, OnChanges, OnDestroy {
     );
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const r = this.hostRef.nativeElement.getBoundingClientRect();
+
+    // ✅ IMPORTANT: do NOT use getBoundingClientRect() here (projected size under 3D)
+    const { W, H } = this.measureHost();
 
     this.worker.postMessage(
       {
         type: 'init',
         canvas: offscreen,
         config: { ...this.getConfig(), tracerEnabled: this.tracerEnabled && !reducedMotion },
-        W: r.width,
-        H: r.height,
+        W,
+        H,
         dpr: window.devicePixelRatio || 1,
       },
-      [offscreen],  // transfer ownership — canvas control moves to worker
+      [offscreen], // transfer ownership — canvas control moves to worker
     );
 
     this.workerReady = true;
@@ -167,17 +201,22 @@ export class GtPerspectiveBox implements AfterViewInit, OnChanges, OnDestroy {
   }
 
   // ── Observers ─────────────────────────────────────────────────────────────
-
   private setupResize(): void {
-    this.resizeObs = new ResizeObserver(() => {
-      const r = this.hostRef.nativeElement.getBoundingClientRect();
+    this.resizeObs = new ResizeObserver((entries) => {
+      const entry = entries[0];
+
+      // ✅ contentRect = layout size (stable, not projected)
+      const W = Math.max(1, entry?.contentRect?.width  ?? this.hostRef.nativeElement.clientWidth ?? 1);
+      const H = Math.max(1, entry?.contentRect?.height ?? this.hostRef.nativeElement.clientHeight ?? 1);
+
       this.worker?.postMessage({
         type: 'resize',
-        W: r.width,
-        H: r.height,
+        W,
+        H,
         dpr: window.devicePixelRatio || 1,
       });
     });
+
     this.resizeObs.observe(this.hostRef.nativeElement);
   }
 
@@ -189,33 +228,65 @@ export class GtPerspectiveBox implements AfterViewInit, OnChanges, OnDestroy {
   }
 
   // ── Config snapshot ───────────────────────────────────────────────────────
-
   private getConfig() {
     return {
+      minorPerMajor: this.minorPerMajor,
       cols: this.cols, rows: this.rows,
       floorCols: this.floorCols, floorDepth: this.floorDepth,
       ceilCols:  this.ceilCols,  ceilDepth:  this.ceilDepth,
-      leftRows:  this.leftRows,  leftDepth:  this.leftDepth,
-      rightRows: this.rightRows, rightDepth: this.rightDepth,
-      showFloor: this.showFloor, showCeil:  this.showCeil,
-      showLeft:  this.showLeft,  showRight: this.showRight, showBack: this.showBack,
+      leftRows:  this.leftRows,  leftDepth:  this.leftDepth,  leftCols:  this.leftCols,
+      rightRows: this.rightRows, rightDepth: this.rightDepth, rightCols: this.rightCols,
+
+      showFloor: this.showFloor,
+      showCeil:  this.showCeil,
+      showLeft:  this.showLeft,
+      showRight: this.showRight,
+      showBack:  this.showBack,
+
       depthDivs: this.depthDivs,
-      backRatio: this.backRatio, vpXRatio: this.vpXRatio, vpYRatio: this.vpYRatio,
-      thinLineWidth:  this.thinLineWidth,  majorLineWidth: this.majorLineWidth,
-      thinOpacity:    this.thinOpacity,    majorOpacity:   this.majorOpacity,
-      backgroundColor: this.backgroundColor, lineColor: this.lineColor,
-      glowBlur: this.glowBlur, vignetteStrength: this.vignetteStrength,
-      crossEnabled:   this.crossEnabled,   crossEveryX:    this.crossEveryX,
-      crossEveryY:    this.crossEveryY,    crossSize:      this.crossSize,
-      crossLineWidth: this.crossLineWidth, crossOpacity:   this.crossOpacity,
-      tracerEnabled:     this.tracerEnabled,     tracerSpeed:      this.tracerSpeed,
-      tracerThickness:   this.tracerThickness,   tracerGlowBlur:   this.tracerGlowBlur,
-      tracerOpacity:     this.tracerOpacity,     tracerTailLength: this.tracerTailLength,
-      tracersPerLine:    this.tracersPerLine,     tracerRandomize:  this.tracerRandomize,
-      tracerMinSpeed:    this.tracerMinSpeed,     tracerMaxSpeed:   this.tracerMaxSpeed,
-      tracerMinTailRatio: this.tracerMinTailRatio, tracerMaxTailRatio: this.tracerMaxTailRatio,
-      tracerFullLine:    this.tracerFullLine,     tracerDelays:     this.tracerDelays,
-      maxDpr:            this.maxDpr,
+      backRatio: this.backRatio,
+      vpXRatio:  this.vpXRatio,
+      vpYRatio:  this.vpYRatio,
+
+      thinLineWidth:  this.thinLineWidth,
+      majorLineWidth: this.majorLineWidth,
+      thinOpacity:    this.thinOpacity,
+      majorOpacity:   this.majorOpacity,
+
+      backgroundColor: this.backgroundColor,
+      lineColor:       this.lineColor,
+
+      glowBlur:         this.glowBlur,
+      vignetteStrength: this.vignetteStrength,
+
+      crossEnabled:   this.crossEnabled,
+      crossEveryX:    this.crossEveryX,
+      crossEveryY:    this.crossEveryY,
+      crossSize:      this.crossSize,
+      crossLineWidth: this.crossLineWidth,
+      crossOpacity:   this.crossOpacity,
+      crossColFrom:   this.crossColFrom,
+      crossColTo:     this.crossColTo,
+      crossRowFrom:   this.crossRowFrom,
+      crossRowTo:     this.crossRowTo,
+
+      tracerEnabled:      this.tracerEnabled,
+      tracerSpeed:        this.tracerSpeed,
+      tracerThickness:    this.tracerThickness,
+      tracerGlowBlur:     this.tracerGlowBlur,
+      tracerOpacity:      this.tracerOpacity,
+      tracerTailLength:   this.tracerTailLength,
+
+      tracersPerLine:     this.tracersPerLine,
+      tracerRandomize:    this.tracerRandomize,
+      tracerMinSpeed:     this.tracerMinSpeed,
+      tracerMaxSpeed:     this.tracerMaxSpeed,
+      tracerMinTailRatio: this.tracerMinTailRatio,
+      tracerMaxTailRatio: this.tracerMaxTailRatio,
+      tracerFullLine:     this.tracerFullLine,
+      tracerDelays:       this.tracerDelays,
+
+      maxDpr: this.maxDpr,
     };
   }
 }

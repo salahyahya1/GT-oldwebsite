@@ -1,0 +1,172 @@
+<!-- Full-screen loader overlay -->
+<div class="loader-root" [class.loader-exit]="loaderOut()">
+
+  <!-- ────────────────────────────────────────────────────────────────────────
+       SVG HUD FRAME
+       ViewBox 1920×1080.  All shapes are hex-capsule paths:
+         M x_left,y_mid  L x_left+ch,y_top  H x_right-ch  L x_right,y_mid
+         L x_right-ch,y_bot  H x_left+ch  Z
+       where ch = half-height (→ 45° ends).
+  ─────────────────────────────────────────────────────────────────────────── -->
+  <svg class="hud-svg"
+       viewBox="0 0 1920 1080"
+       preserveAspectRatio="xMidYMid slice"
+       aria-hidden="true">
+    <defs>
+      <!-- Strong outer glow for major strokes -->
+      <filter id="glow" x="-25%" y="-60%" width="150%" height="220%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b2"/>
+        <feMerge>
+          <feMergeNode in="b1"/>
+          <feMergeNode in="b2"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+      <!-- Tighter glow for accent details -->
+      <filter id="glowS" x="-10%" y="-30%" width="120%" height="160%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="b"/>
+        <feMerge>
+          <feMergeNode in="b"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <!-- ═══════════════════ ROW 0 — TAGLINE BADGE (full width) ════════════ -->
+    <!-- hex-capsule: y=0..130, ch=65 -->
+    <path d="M 0,65  L 65,0   H 1855 L 1920,65  L 1855,130 H 65  Z"
+          class="s-fill"/>
+    <path d="M 0,65  L 65,0   H 1855 L 1920,65  L 1855,130 H 65  Z"
+          class="s-stroke s-major" filter="url(#glow)"/>
+    <!-- inner accent line near bottom of badge -->
+    <line x1="75"  y1="108" x2="1845" y2="108" class="s-stroke s-thin"/>
+
+    <!-- ═══════════════════ ROW 1 — wide split L/R (y=148..210) ══════════ -->
+    <!-- ch=31  →  inner tip x=960 for both halves -->
+    <!-- LEFT -->
+    <path d="M 0,179  L 31,148  H 929  L 960,179  L 929,210  H 31  Z"
+          class="s-fill"/>
+    <path d="M 0,179  L 31,148  H 929  L 960,179  L 929,210  H 31  Z"
+          class="s-stroke s-med" filter="url(#glow)"/>
+    <!-- RIGHT (mirror) -->
+    <path d="M 1920,179 L 1889,148 H 991  L 960,179  L 991,210  H 1889 Z"
+          class="s-fill"/>
+    <path d="M 1920,179 L 1889,148 H 991  L 960,179  L 991,210  H 1889 Z"
+          class="s-stroke s-med" filter="url(#glow)"/>
+
+    <!-- ═══════════════════ ROW 2 — mid split L/R  (y=228..290) ══════════ -->
+    <!-- inner tip x=900 / 1020 -->
+    <!-- LEFT -->
+    <path d="M 0,259  L 31,228  H 869  L 900,259  L 869,290  H 31  Z"
+          class="s-fill"/>
+    <path d="M 0,259  L 31,228  H 869  L 900,259  L 869,290  H 31  Z"
+          class="s-stroke s-med" filter="url(#glow)"/>
+    <!-- RIGHT -->
+    <path d="M 1920,259 L 1889,228 H 1051 L 1020,259 L 1051,290 H 1889 Z"
+          class="s-fill"/>
+    <path d="M 1920,259 L 1889,228 H 1051 L 1020,259 L 1051,290 H 1889 Z"
+          class="s-stroke s-med" filter="url(#glow)"/>
+
+    <!-- ═══════════════════ ROW 3 — narrow split L/R (y=308..370) ════════ -->
+    <!-- inner tip x=840 / 1080 -->
+    <!-- LEFT -->
+    <path d="M 0,339  L 31,308  H 809  L 840,339  L 809,370  H 31  Z"
+          class="s-fill"/>
+    <path d="M 0,339  L 31,308  H 809  L 840,339  L 809,370  H 31  Z"
+          class="s-stroke s-med" filter="url(#glow)"/>
+    <!-- RIGHT -->
+    <path d="M 1920,339 L 1889,308 H 1111 L 1080,339 L 1111,370 H 1889 Z"
+          class="s-fill"/>
+    <path d="M 1920,339 L 1889,308 H 1111 L 1080,339 L 1111,370 H 1889 Z"
+          class="s-stroke s-med" filter="url(#glow)"/>
+
+    <!-- ═══════════════════ CONNECTORS  Row-3 inner → counter badge ══════ -->
+    <!-- Spread outward: (840,370)→(760,440) and (1080,370)→(1160,440) -->
+    <line x1="840" y1="370" x2="760" y2="440"
+          class="s-stroke s-med" filter="url(#glow)"/>
+    <line x1="1080" y1="370" x2="1160" y2="440"
+          class="s-stroke s-med" filter="url(#glow)"/>
+
+    <!-- ═══════════════════ COUNTER BADGE (y=440..600) ═══════════════════ -->
+    <!-- hex-capsule: center x=960, width=560, height=160, ch=80 -->
+    <!-- Outer shape -->
+    <path d="M 680,520  L 760,440  H 1160 L 1240,520 L 1160,600 H 760  Z"
+          class="s-fill"/>
+    <path d="M 680,520  L 760,440  H 1160 L 1240,520 L 1160,600 H 760  Z"
+          class="s-stroke s-badge" filter="url(#glow)"/>
+    <!-- Inner accent border (20 px inset) -->
+    <path d="M 700,520  L 775,458  H 1145 L 1220,520 L 1145,582 H 775  Z"
+          class="s-stroke s-thin"/>
+    <!-- Top / bottom inner accent lines -->
+    <line x1="775"  y1="458" x2="1145" y2="458" class="s-stroke s-thin"/>
+    <line x1="775"  y1="582" x2="1145" y2="582" class="s-stroke s-thin"/>
+    <!-- Corner tick marks -->
+    <polyline points="700,498  700,460  740,460" class="s-stroke s-thin"/>
+    <polyline points="1220,498 1220,460 1180,460" class="s-stroke s-thin"/>
+    <polyline points="700,542  700,580  740,580"  class="s-stroke s-thin"/>
+    <polyline points="1220,542 1220,580 1180,580" class="s-stroke s-thin"/>
+
+    <!-- ═══════════════════ CONNECTORS  counter bottom → hazard bar ══════ -->
+    <line x1="760" y1="600" x2="820" y2="650"
+          class="s-stroke s-med" filter="url(#glow)"/>
+    <line x1="1160" y1="600" x2="1100" y2="650"
+          class="s-stroke s-med" filter="url(#glow)"/>
+
+    <!-- ═══════════════════ HAZARD BAR FRAME ════════════════════════════ -->
+    <!-- Top edge + bottom edge + angled end-caps -->
+    <line x1="375"  y1="650" x2="1545" y2="650"
+          class="s-stroke s-med" filter="url(#glow)"/>
+    <line x1="345"  y1="700" x2="1575" y2="700"
+          class="s-stroke s-med" filter="url(#glow)"/>
+    <polyline points="375,650  318,675  345,700"
+              class="s-stroke s-med" filter="url(#glow)"/>
+    <polyline points="1545,650 1602,675 1575,700"
+              class="s-stroke s-med" filter="url(#glow)"/>
+
+    <!-- ═══════════════════ BOTTOM MIRROR ROWS ══════════════════════════ -->
+    <!-- Bottom Row 3 (y=760..822) -->
+    <path d="M 0,791  L 31,760  H 809  L 840,791  L 809,822  H 31  Z"
+          class="s-fill"/>
+    <path d="M 0,791  L 31,760  H 809  L 840,791  L 809,822  H 31  Z"
+          class="s-stroke s-med" filter="url(#glow)"/>
+    <path d="M 1920,791 L 1889,760 H 1111 L 1080,791 L 1111,822 H 1889 Z"
+          class="s-fill"/>
+    <path d="M 1920,791 L 1889,760 H 1111 L 1080,791 L 1111,822 H 1889 Z"
+          class="s-stroke s-med" filter="url(#glow)"/>
+
+    <!-- Bottom Row 2 (y=840..902) -->
+    <path d="M 0,871  L 31,840  H 869  L 900,871  L 869,902  H 31  Z"
+          class="s-fill"/>
+    <path d="M 0,871  L 31,840  H 869  L 900,871  L 869,902  H 31  Z"
+          class="s-stroke s-thin"/>
+    <path d="M 1920,871 L 1889,840 H 1051 L 1020,871 L 1051,902 H 1889 Z"
+          class="s-fill"/>
+    <path d="M 1920,871 L 1889,840 H 1051 L 1020,871 L 1051,902 H 1889 Z"
+          class="s-stroke s-thin"/>
+  </svg>
+
+  <!-- ── Tagline text (over SVG row-0 badge) ────────────────────────────── -->
+  <div class="tagline-wrap">
+    <span class="tagline">{{ tagline }}</span>
+  </div>
+
+  <!-- ── Counter number (over SVG counter badge) ────────────────────────── -->
+  <div class="counter-wrap">
+    <span class="counter-num">{{ counter() }}</span>
+  </div>
+
+  <!-- ── Hazard bar — infinite animation, independent of counter ─────────── -->
+  <div class="hazard-wrap">
+    <div class="hazard-inner"></div>
+  </div>
+
+  <!-- ── Typing effect ──────────────────────────────────────────────────── -->
+  <div class="typing-wrap">
+    <div class="typing-slot">
+      <span class="typed-text" [class.phrase-exit]="phraseOut()">{{ displayedText() }}</span>
+    </div>
+    <span class="cursor" [class.cursor-on]="cursorOn()">█</span>
+  </div>
+
+</div>

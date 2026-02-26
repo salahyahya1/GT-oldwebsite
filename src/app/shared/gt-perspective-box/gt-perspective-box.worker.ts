@@ -25,9 +25,11 @@ interface TracerInst {
   speed: number; delay: number; direction: number; tailLen: number; alpha: number;
 }
 interface Cfg {
+  minorPerMajor: number;
   cols: number; rows: number; backRatio: number; vpXRatio: number; vpYRatio: number;
   floorCols: number; floorDepth: number; ceilCols: number; ceilDepth: number;
   leftRows: number; leftDepth: number; rightRows: number; rightDepth: number;
+  leftCols: number; rightCols: number;
   showFloor: boolean; showCeil: boolean; showLeft: boolean; showRight: boolean; showBack: boolean;
   depthDivs: number;
   thinLineWidth: number; majorLineWidth: number; thinOpacity: number; majorOpacity: number;
@@ -35,6 +37,7 @@ interface Cfg {
   glowBlur: number; vignetteStrength: number;
   crossEnabled: boolean; crossEveryX: number; crossEveryY: number;
   crossSize: number; crossLineWidth: number; crossOpacity: number;
+  crossColFrom: number; crossColTo: number; crossRowFrom: number; crossRowTo: number;
   tracerEnabled: boolean; tracerSpeed: number; tracerThickness: number;
   tracerGlowBlur: number; tracerOpacity: number; tracerTailLength: number;
   tracersPerLine: number; tracerRandomize: boolean;
@@ -52,7 +55,7 @@ let bx1 = 0, bx2 = 0, by1 = 0, by2 = 0, _rows = 4;
 let _FC = 8, _FR = 10, _CC = 8, _CR = 10, _LC = 4, _LR = 10, _RC = 4, _RR = 10;
 let lcR = 255, lcG = 140, lcB = 0;
 let globalTime = 0, lastTime = 0, accumulator = 0;
-const FRAME_DT = 1 / 20;  // 20 FPS — imperceptible for slow background, 33% less work vs 30 FPS
+const FRAME_DT = 1 / 20;  // 20 FPS target
 // Two independent pause sources: intersection (scrolled off) and visibility (tab hidden).
 // Loop stops if EITHER is active; resumes only when BOTH are clear.
 let pausedByIntersection = false;
@@ -74,9 +77,11 @@ const workerCaf = (typeof cancelAnimationFrame !== 'undefined')
   : (id: number) => clearTimeout(id);
 
 let cfg: Cfg = {
+  minorPerMajor: 3,
   cols: 8, rows: 0, backRatio: 0.4, vpXRatio: 0.5, vpYRatio: 0.5,
   floorCols: 0, floorDepth: 0, ceilCols: 0, ceilDepth: 0,
   leftRows: 0, leftDepth: 0, rightRows: 0, rightDepth: 0,
+  leftCols: 0, rightCols: 0,
   showFloor: true, showCeil: true, showLeft: true, showRight: true, showBack: true,
   depthDivs: 10,
   thinLineWidth: 0.5, majorLineWidth: 1.2, thinOpacity: 0.25, majorOpacity: 0.9,
@@ -84,6 +89,7 @@ let cfg: Cfg = {
   glowBlur: 8, vignetteStrength: 0.65,
   crossEnabled: true, crossEveryX: 1, crossEveryY: 1,
   crossSize: 14, crossLineWidth: 1.5, crossOpacity: 0.8,
+  crossColFrom: 0, crossColTo: -1, crossRowFrom: 0, crossRowTo: -1,
   tracerEnabled: true, tracerSpeed: 220, tracerThickness: 2.0,
   tracerGlowBlur: 18, tracerOpacity: 1.0, tracerTailLength: 150,
   tracersPerLine: 2, tracerRandomize: true,
@@ -165,19 +171,31 @@ function handleResize(newW: number, newH: number, newDpr: number): void {
 
 function updateFaceCounts(): void {
   const bwPx = Math.max(1, W * cfg.backRatio);
-  const bhPx = Math.max(1, _rows * (bwPx / Math.max(1, cfg.cols)));
-  const FC = cfg.floorCols || cfg.cols;
-  const CC = cfg.ceilCols  || cfg.cols;
-  const LC = cfg.leftRows  || _rows;
-  const RC = cfg.rightRows || _rows;
+  const cs   = bwPx / Math.max(1, cfg.cols);  // back-wall cell size = common ruler
+
+  // All face divisions use ceil(faceSpan / cs) in auto mode so cells are
+  // exactly cs-sized at the screen edge — with any remainder cropped (same
+  // pattern as the flat grid's numMajorRows = ceil(H / majorW)).
+  const FC = cfg.floorCols > 0 ? cfg.floorCols : Math.ceil(W / cs);
+  const CC = cfg.ceilCols  > 0 ? cfg.ceilCols  : Math.ceil(W / cs);
+  const LC = cfg.leftRows  > 0 ? cfg.leftRows  : Math.ceil(H / cs);
+  const RC = cfg.rightRows > 0 ? cfg.rightRows : Math.ceil(H / cs);
+
   const floorH = Math.max(1, H - by2);
   const ceilH  = Math.max(1, by1);
   const leftW  = Math.max(1, bx1);
   const rightW = Math.max(1, W - bx2);
-  _FC = FC;  _FR = cfg.floorDepth || Math.max(2, Math.round(floorH * FC / bwPx));
-  _CC = CC;  _CR = cfg.ceilDepth  || Math.max(2, Math.round(ceilH  * CC / bwPx));
-  _LC = LC;  _LR = cfg.leftDepth  || Math.max(2, Math.round(leftW  * LC / bhPx));
-  _RC = RC;  _RR = cfg.rightDepth || Math.max(2, Math.round(rightW * RC / bhPx));
+
+  // Depth rings count: prefer explicit leftCols/rightCols (user-facing names) then
+  // leftDepth/rightDepth (legacy) then auto = ceil(faceWidth / cs).
+  // Rings are placed at cs intervals from the back wall → first cell is always
+  // exactly cs wide; the last partial cell at the screen edge is naturally cropped.
+  const lColsManual = cfg.leftCols  > 0 ? cfg.leftCols  : cfg.leftDepth;
+  const rColsManual = cfg.rightCols > 0 ? cfg.rightCols : cfg.rightDepth;
+  _FC = FC;  _FR = cfg.floorDepth > 0 ? cfg.floorDepth : Math.ceil(floorH / cs);
+  _CC = CC;  _CR = cfg.ceilDepth  > 0 ? cfg.ceilDepth  : Math.ceil(ceilH  / cs);
+  _LC = LC;  _LR = lColsManual    > 0 ? lColsManual    : Math.ceil(leftW  / cs);
+  _RC = RC;  _RR = rColsManual    > 0 ? rColsManual    : Math.ceil(rightW / cs);
 }
 
 // ── Segments + tracer init ────────────────────────────────────────────────────
@@ -190,14 +208,25 @@ function buildAllSegments(): void {
   const sf = cfg.showFloor, sc = cfg.showCeil, sl = cfg.showLeft, sr = cfg.showRight, sb = cfg.showBack;
   const [FC, FR, CC, CR, LC, LR, RC, RR] = [_FC, _FR, _CC, _CR, _LC, _LR, _RC, _RR];
 
-  if (sf) for (let i = 0; i <= FC; i++) { const s = i/FC; add(lerp(0,W,s),H,     lerp(bx1,bx2,s),by2, FLOOR); }
-  if (sc) for (let i = 0; i <= CC; i++) { const s = i/CC; add(lerp(0,W,s),0,     lerp(bx1,bx2,s),by1, CEIL);  }
-  if (sl) for (let i = 0; i <= LC; i++) { const s = i/LC; add(0,lerp(0,H,s),     bx1,lerp(by1,by2,s),  LEFT);  }
-  if (sr) for (let i = 0; i <= RC; i++) { const s = i/RC; add(W,lerp(0,H,s),     bx2,lerp(by1,by2,s),  RIGHT); }
-  if (sf) for (let d = 1; d < FR; d++) { const t = d/FR; add(lerp(bx1,0,t),lerp(by2,H,t),lerp(bx2,W,t),lerp(by2,H,t),FLOOR); }
-  if (sc) for (let d = 1; d < CR; d++) { const t = d/CR; add(lerp(bx1,0,t),lerp(by1,0,t),lerp(bx2,W,t),lerp(by1,0,t),CEIL);  }
-  if (sl) for (let d = 1; d < LR; d++) { const t = d/LR; add(lerp(bx1,0,t),lerp(by1,0,t),lerp(bx1,0,t),lerp(by2,H,t),LEFT);  }
-  if (sr) for (let d = 1; d < RR; d++) { const t = d/RR; add(lerp(bx2,W,t),lerp(by1,0,t),lerp(bx2,W,t),lerp(by2,H,t),RIGHT); }
+  // cs = back-wall cell size — same ruler used in drawing so tracers follow
+  // the cs-based grid lines exactly.
+  const cs = (bx2 - bx1) / Math.max(1, cfg.cols);
+  const fH = Math.max(1, H  - by2);
+  const cH = Math.max(1, by1);
+  const lW = Math.max(1, bx1);
+  const rW = Math.max(1, W  - bx2);
+
+  // Fan-out (column/row) segments — unchanged
+  if (sf) for (let i = 0; i <= FC; i++) { const s = i/FC; add(lerp(0,W,s),H,          lerp(bx1,bx2,s),by2,         FLOOR); }
+  if (sc) for (let i = 0; i <= CC; i++) { const s = i/CC; add(lerp(0,W,s),0,          lerp(bx1,bx2,s),by1,         CEIL);  }
+  if (sl) for (let i = 0; i <= LC; i++) { const s = i/LC; add(0,lerp(0,H,s),          bx1,lerp(by1,by2,s),         LEFT);  }
+  if (sr) for (let i = 0; i <= RC; i++) { const s = i/RC; add(W,lerp(0,H,s),          bx2,lerp(by1,by2,s),         RIGHT); }
+
+  // Depth-ring segments — cs-based spacing from back wall (crop at screen edge)
+  if (sf) for (let d = 1; d <= FR; d++) { const t = d*cs/fH; add(lerp(bx1,0,t),lerp(by2,H,t),lerp(bx2,W,t),lerp(by2,H,t),FLOOR); }
+  if (sc) for (let d = 1; d <= CR; d++) { const t = d*cs/cH; add(lerp(bx1,0,t),lerp(by1,0,t),lerp(bx2,W,t),lerp(by1,0,t),CEIL);  }
+  if (sl) for (let d = 1; d <= LR; d++) { const t = d*cs/lW; add(lerp(bx1,0,t),lerp(by1,0,t),lerp(bx1,0,t),lerp(by2,H,t),LEFT);  }
+  if (sr) for (let d = 1; d <= RR; d++) { const t = d*cs/rW; add(lerp(bx2,W,t),lerp(by1,0,t),lerp(bx2,W,t),lerp(by2,H,t),RIGHT); }
   if (sb) {
     for (let c = 0; c <= cfg.cols; c++) { const x=lerp(bx1,bx2,c/cfg.cols); add(x,by1,x,by2,BACK); }
     for (let r = 0; r <= _rows;    r++) { const y=lerp(by1,by2,r/_rows);     add(bx1,y,bx2,y,BACK); }
@@ -279,43 +308,84 @@ function drawStaticContent(c: OffscreenCanvasRenderingContext2D): void {
   const bw = bx2 - bx1, bh = by2 - by1;
   const sf = cfg.showFloor, sc2 = cfg.showCeil, sl = cfg.showLeft, sr = cfg.showRight, sb = cfg.showBack;
   const [FC, FR, CC, CR, LC, LR, RC, RR] = [_FC, _FR, _CC, _CR, _LC, _LR, _RC, _RR];
+  const mpm = Math.max(1, cfg.minorPerMajor);
+
+  // cs = back-wall cell size; used as the ruler for ALL depth rings so that
+  // cells are cs-wide starting from the back wall.  The last partial cell at
+  // the screen edge is naturally cropped — same behaviour as the flat grid.
+  const cs   = bw / Math.max(1, cfg.cols);
+  const fH   = Math.max(1, H  - by2);   // floor depth
+  const cH   = Math.max(1, by1);         // ceiling depth
+  const lW   = Math.max(1, bx1);         // left face width
+  const rW   = Math.max(1, W  - bx2);    // right face width
 
   c.fillStyle = cfg.backgroundColor;
   c.fillRect(0, 0, W, H);
 
-  // Thin grid lines
-  c.save();
-  c.strokeStyle = cfg.lineColor; c.lineWidth = cfg.thinLineWidth; c.globalAlpha = cfg.thinOpacity;
-  if (cfg.glowBlur > 0) { c.shadowColor = cfg.lineColor; c.shadowBlur = cfg.glowBlur * 0.3; }
-  c.beginPath();
-  if (sf) {
-    for (let i=1;i<FC;i++){const s=i/FC;c.moveTo(lerp(0,W,s),H);c.lineTo(lerp(bx1,bx2,s),by2);}
-    for (let d=1;d<FR;d++){const t=d/FR;c.moveTo(lerp(bx1,0,t),lerp(by2,H,t));c.lineTo(lerp(bx2,W,t),lerp(by2,H,t));}
-  }
-  if (sc2) {
-    for (let i=1;i<CC;i++){const s=i/CC;c.moveTo(lerp(0,W,s),0);c.lineTo(lerp(bx1,bx2,s),by1);}
-    for (let d=1;d<CR;d++){const t=d/CR;c.moveTo(lerp(bx1,0,t),lerp(by1,0,t));c.lineTo(lerp(bx2,W,t),lerp(by1,0,t));}
-  }
-  if (sl) {
-    for (let i=1;i<LC;i++){const s=i/LC;c.moveTo(0,lerp(0,H,s));c.lineTo(bx1,lerp(by1,by2,s));}
-    for (let d=1;d<LR;d++){const t=d/LR;c.moveTo(lerp(bx1,0,t),lerp(by1,0,t));c.lineTo(lerp(bx1,0,t),lerp(by2,H,t));}
-  }
-  if (sr) {
-    for (let i=1;i<RC;i++){const s=i/RC;c.moveTo(W,lerp(0,H,s));c.lineTo(bx2,lerp(by1,by2,s));}
-    for (let d=1;d<RR;d++){const t=d/RR;c.moveTo(lerp(bx2,W,t),lerp(by1,0,t));c.lineTo(lerp(bx2,W,t),lerp(by2,H,t));}
-  }
-  if (sb) {
-    for (let col=1;col<cfg.cols;col++){const x=lerp(bx1,bx2,col/cfg.cols);c.moveTo(x,by1);c.lineTo(x,by2);}
-    for (let row=1;row<_rows;   row++){const y=lerp(by1,by2,row/_rows);    c.moveTo(bx1,y);c.lineTo(bx2,y);}
-  }
-  c.stroke();
-  c.restore();
+  // ── Helper: depth-ring t-value for step d at minor sub-division ──
+  // dRingT(d, mTotal, faceDepth):  t = d * (cs/mpm) / faceDepth
+  // • major rings:  d = k*mpm  →  t = k*cs/faceDepth
+  // • minor rings:  non-multiples of mpm between major rings
+  // Canvas clips any ring where t >= 1 (off-screen) — no explicit guard needed.
 
-  // Major frame
+  // ── 1) Minor thin grid lines (subdivisions between major cells) ──
+  if (mpm > 1) {
+    c.save();
+    c.strokeStyle = cfg.lineColor; c.lineWidth = cfg.thinLineWidth; c.globalAlpha = cfg.thinOpacity;
+    if (cfg.glowBlur > 0) { c.shadowColor = cfg.lineColor; c.shadowBlur = cfg.glowBlur * 0.15; }
+    c.beginPath();
+    if (sf) {
+      for (let i = 1; i < FC * mpm; i++) { if (i % mpm === 0) continue; const s = i/(FC*mpm); c.moveTo(lerp(0,W,s),H); c.lineTo(lerp(bx1,bx2,s),by2); }
+      for (let d = 1; d < FR * mpm; d++) { if (d % mpm === 0) continue; const t = d*(cs/mpm)/fH; c.moveTo(lerp(bx1,0,t),lerp(by2,H,t)); c.lineTo(lerp(bx2,W,t),lerp(by2,H,t)); }
+    }
+    if (sc2) {
+      for (let i = 1; i < CC * mpm; i++) { if (i % mpm === 0) continue; const s = i/(CC*mpm); c.moveTo(lerp(0,W,s),0); c.lineTo(lerp(bx1,bx2,s),by1); }
+      for (let d = 1; d < CR * mpm; d++) { if (d % mpm === 0) continue; const t = d*(cs/mpm)/cH; c.moveTo(lerp(bx1,0,t),lerp(by1,0,t)); c.lineTo(lerp(bx2,W,t),lerp(by1,0,t)); }
+    }
+    if (sl) {
+      for (let i = 1; i < LC * mpm; i++) { if (i % mpm === 0) continue; const s = i/(LC*mpm); c.moveTo(0,lerp(0,H,s)); c.lineTo(bx1,lerp(by1,by2,s)); }
+      for (let d = 1; d < LR * mpm; d++) { if (d % mpm === 0) continue; const t = d*(cs/mpm)/lW; c.moveTo(lerp(bx1,0,t),lerp(by1,0,t)); c.lineTo(lerp(bx1,0,t),lerp(by2,H,t)); }
+    }
+    if (sr) {
+      for (let i = 1; i < RC * mpm; i++) { if (i % mpm === 0) continue; const s = i/(RC*mpm); c.moveTo(W,lerp(0,H,s)); c.lineTo(bx2,lerp(by1,by2,s)); }
+      for (let d = 1; d < RR * mpm; d++) { if (d % mpm === 0) continue; const t = d*(cs/mpm)/rW; c.moveTo(lerp(bx2,W,t),lerp(by1,0,t)); c.lineTo(lerp(bx2,W,t),lerp(by2,H,t)); }
+    }
+    if (sb) {
+      for (let col = 1; col < cfg.cols * mpm; col++) { if (col % mpm === 0) continue; const x = lerp(bx1,bx2,col/(cfg.cols*mpm)); c.moveTo(x,by1); c.lineTo(x,by2); }
+      for (let row = 1; row < _rows  * mpm; row++)   { if (row % mpm === 0) continue; const y = lerp(by1,by2,row/(_rows *mpm)); c.moveTo(bx1,y); c.lineTo(bx2,y); }
+    }
+    c.stroke();
+    c.restore();
+  }
+
+  // ── 2) Major grid lines + frame edges ──
+  // Depth rings use t = d*cs/faceDepth so rings are spaced exactly cs apart
+  // in screen pixels from the back wall.  Last partial cell = naturally cropped.
   c.save();
   c.strokeStyle = cfg.lineColor; c.lineWidth = cfg.majorLineWidth; c.globalAlpha = cfg.majorOpacity;
   if (cfg.glowBlur > 0) { c.shadowColor = cfg.lineColor; c.shadowBlur = cfg.glowBlur; }
   c.beginPath();
+  if (sf) {
+    for (let i = 1; i < FC; i++) { const s = i/FC; c.moveTo(lerp(0,W,s),H); c.lineTo(lerp(bx1,bx2,s),by2); }
+    for (let d = 1; d <= FR; d++) { const t = d*cs/fH; c.moveTo(lerp(bx1,0,t),lerp(by2,H,t)); c.lineTo(lerp(bx2,W,t),lerp(by2,H,t)); }
+  }
+  if (sc2) {
+    for (let i = 1; i < CC; i++) { const s = i/CC; c.moveTo(lerp(0,W,s),0); c.lineTo(lerp(bx1,bx2,s),by1); }
+    for (let d = 1; d <= CR; d++) { const t = d*cs/cH; c.moveTo(lerp(bx1,0,t),lerp(by1,0,t)); c.lineTo(lerp(bx2,W,t),lerp(by1,0,t)); }
+  }
+  if (sl) {
+    for (let i = 1; i < LC; i++) { const s = i/LC; c.moveTo(0,lerp(0,H,s)); c.lineTo(bx1,lerp(by1,by2,s)); }
+    for (let d = 1; d <= LR; d++) { const t = d*cs/lW; c.moveTo(lerp(bx1,0,t),lerp(by1,0,t)); c.lineTo(lerp(bx1,0,t),lerp(by2,H,t)); }
+  }
+  if (sr) {
+    for (let i = 1; i < RC; i++) { const s = i/RC; c.moveTo(W,lerp(0,H,s)); c.lineTo(bx2,lerp(by1,by2,s)); }
+    for (let d = 1; d <= RR; d++) { const t = d*cs/rW; c.moveTo(lerp(bx2,W,t),lerp(by1,0,t)); c.lineTo(lerp(bx2,W,t),lerp(by2,H,t)); }
+  }
+  if (sb) {
+    for (let col = 1; col < cfg.cols; col++) { const x = lerp(bx1,bx2,col/cfg.cols); c.moveTo(x,by1); c.lineTo(x,by2); }
+    for (let row = 1; row < _rows; row++)     { const y = lerp(by1,by2,row/_rows);     c.moveTo(bx1,y); c.lineTo(bx2,y); }
+  }
+  // Frame outer edges + diagonals
   if (sf)       { c.moveTo(0,H);  c.lineTo(W,H); }
   if (sc2)      { c.moveTo(0,0);  c.lineTo(W,0); }
   if (sl)       { c.moveTo(0,0);  c.lineTo(0,H); }
@@ -328,8 +398,8 @@ function drawStaticContent(c: OffscreenCanvasRenderingContext2D): void {
   c.stroke();
   c.restore();
 
-  // Crosses (clipped to back wall)
-  if (cfg.crossEnabled) {
+  // ── 3) Crosses (clipped to back wall, with column/row range) ──
+  if (cfg.crossEnabled && sb) {
     c.save();
     c.beginPath(); c.rect(bx1, by1, bw, bh); c.clip();
     drawCrosses(c);
@@ -397,16 +467,27 @@ function clipFace(face: number): void {
 function drawCrosses(c: OffscreenCanvasRenderingContext2D): void {
   c.save();
   c.strokeStyle = cfg.lineColor; c.lineWidth = cfg.crossLineWidth;
-  c.globalAlpha = cfg.crossOpacity; c.shadowColor = cfg.lineColor;
-  c.shadowBlur  = cfg.glowBlur * 1.2; c.lineCap = 'round';
+  c.globalAlpha = cfg.crossOpacity; c.shadowBlur = 0; c.lineCap = 'round';
   const half = cfg.crossSize / 2;
+
+  // Resolve an index that may be positive (literal) or negative (Python-style
+  // from end).  -1 = last intersection, -2 = second-to-last, etc.
+  const resolveIdx = (val: number, max: number) =>
+    val >= 0 ? Math.min(val, max) : Math.max(0, max + 1 + val);
+
+  const cFrom = resolveIdx(cfg.crossColFrom ?? 0,  cfg.cols);
+  const cTo   = resolveIdx(cfg.crossColTo   ?? -1, cfg.cols);
+  const rFrom = resolveIdx(cfg.crossRowFrom ?? 0,  _rows);
+  const rTo   = resolveIdx(cfg.crossRowTo   ?? -1, _rows);
+  const stepX = Math.max(1, cfg.crossEveryX ?? 1);
+  const stepY = Math.max(1, cfg.crossEveryY ?? 1);
   c.beginPath();
-  for (let col = 0; col <= cfg.cols; col += cfg.crossEveryX) {
-    for (let row = 0; row <= _rows; row += cfg.crossEveryY) {
+  for (let col = cFrom; col <= cTo; col += stepX) {
+    for (let row = rFrom; row <= rTo; row += stepY) {
       const x = lerp(bx1, bx2, col / cfg.cols);
       const y = lerp(by1, by2, row / _rows);
-      c.moveTo(x-half, y); c.lineTo(x+half, y);
-      c.moveTo(x, y-half); c.lineTo(x, y+half);
+      c.moveTo(x - half, y); c.lineTo(x + half, y);
+      c.moveTo(x, y - half); c.lineTo(x, y + half);
     }
   }
   c.stroke();
