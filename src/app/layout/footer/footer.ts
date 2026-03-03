@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { SliderIndicatorComponent } from "../../shared/slider-indicator/slider-indicator";
 
 @Component({
   selector: 'app-footer',
@@ -8,5 +9,6 @@ import { Component } from '@angular/core';
 })
 export class Footer {
   // ssjdjsdslkjdlk
+  
 }
 

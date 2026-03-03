@@ -34,9 +34,10 @@ import {
   provideTranslateParser,
   provideTranslateService,
   setValue
-} from "./chunk-O5KMLYQK.js";
-import "./chunk-QFF6SDYS.js";
-import "./chunk-PJVWDKLX.js";
+} from "./chunk-P4M3GOKC.js";
+import "./chunk-SGG6DOPJ.js";
+import "./chunk-RSS3ODKE.js";
+import "./chunk-GOMI4DH3.js";
 export {
   DefaultMissingTranslationHandler,
   ITranslateService,

@@ -1,0 +1,23 @@
+<div class="p-[2px] bg-gradient-to-b from-white/25 to-white/10
+  shadow-[0_28px_80px_rgba(0,0,0,0.75),0_0_0_1px_rgba(255,255,255,0.06)]"
+  [style.border-radius.px]="radius">
+
+  <div class="relative overflow-hidden
+    bg-[radial-gradient(1200px_600px_at_15%_15%,rgba(255,255,255,0.14),transparent_55%),radial-gradient(900px_500px_at_0%_55%,rgba(255,255,255,0.08),transparent_60%),linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.92))]"
+    [style.border-radius.px]="innerRadius">
+
+    <!-- inner thin border -->
+    <div class="pointer-events-none absolute inset-[10px] border border-white/10"
+      [style.border-radius.px]="innerBorderRadius"></div>
+
+    <!-- inner vignette -->
+    <div class="pointer-events-none absolute inset-0
+      shadow-[inset_0_0_120px_rgba(0,0,0,0.75)]"
+      [style.border-radius.px]="innerRadius"></div>
+
+    <!-- projected content -->
+    <div class="relative">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</div>

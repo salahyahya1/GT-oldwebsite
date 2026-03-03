@@ -1,0 +1,5 @@
+/* host can be full width for responsive cards */
+:host {
+  display: block;
+  width: 100%;
+}

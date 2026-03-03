@@ -68,6 +68,9 @@ let vignetteGrad: CanvasGradient | null = null;
 let allSegs: Seg[] = [];
 let tracerGroups: TracerInst[][] = [];
 
+// Camera state — driven by scroll via lightweight 'camera' messages from main thread.
+let camZoom = 3.0, camPanX = 0, camPanY = 0;
+
 // RAF compat: available in workers with OffscreenCanvas (Chrome/Firefox), falls back to setTimeout
 const workerRaf = (typeof requestAnimationFrame !== 'undefined')
   ? (cb: FrameRequestCallback) => requestAnimationFrame(cb)
@@ -130,6 +133,12 @@ self.onmessage = (e: MessageEvent) => {
     case 'resume':
       pausedByIntersection = false;
       if (isRunning() && !rafId) startLoop();
+      break;
+    // 'camera' — lightweight per-frame update from GSAP ScrollTrigger.
+    case 'camera':
+      camZoom = Math.max(0.1, e.data.zoom ?? 1);
+      camPanX = e.data.panX ?? 0;
+      camPanY = e.data.panY ?? 0;
       break;
     // 'hide'/'show' — sent by document.visibilitychange (browser tab hidden/visible)
     case 'hide':
@@ -275,10 +284,16 @@ function loop(time: number): void {
   const wallDt = lastTime > 0 ? Math.min((time - lastTime) / 1000, 0.1) : 0;
   lastTime = time;
   accumulator += wallDt;
-  if (accumulator < FRAME_DT) return;
-  accumulator -= FRAME_DT;
-  if (accumulator > FRAME_DT) accumulator = 0;
-  draw(FRAME_DT);
+
+  // Tracers tick at fixed FRAME_DT for deterministic animation, but
+  // we ALWAYS redraw every RAF so camera zoom tracks scroll at 60 fps.
+  let simDt = 0;
+  if (accumulator >= FRAME_DT) {
+    simDt = FRAME_DT;
+    accumulator -= FRAME_DT;
+    if (accumulator > FRAME_DT) accumulator = 0;
+  }
+  draw(simDt);
 }
 
 // ── Update ────────────────────────────────────────────────────────────────────
@@ -412,7 +427,21 @@ function drawStaticContent(c: OffscreenCanvasRenderingContext2D): void {
 function draw(dt: number): void {
   if (staticDirty) buildStaticLayer();
 
+  // Reset to clean DPR base every frame.
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
+
+  // ── Camera world ──────────────────────────────────────────────────────────
+  // camZoom / camPanX / camPanY are set by 'camera' messages from GSAP.
+  // Everything inside save/restore moves with the camera; vignette stays
+  // screen-space (drawn after restore).
+  ctx.save();
+  if (camZoom !== 1 || camPanX !== 0 || camPanY !== 0) {
+    ctx.translate(W / 2, H / 2);
+    ctx.scale(camZoom, camZoom);
+    ctx.translate(-W / 2 + camPanX, -H / 2 + camPanY);
+  }
+
   ctx.drawImage(staticCanvas!, 0, 0, W, H);
 
   if (cfg.tracerEnabled) {
@@ -425,14 +454,11 @@ function draw(dt: number): void {
       }
     }
 
-    // Pass 1 — gradient tail bodies
     for (let face = 0; face < 5; face++) {
       if (!byFace[face].length) continue;
       ctx.save(); clipFace(face); for (const s of byFace[face]) drawTracerBody(s); ctx.restore();
     }
 
-    // Glow simulation: 2 concentric strokes — NO ctx.filter (avoids Chrome GPU/Skia fallback)
-    // Halo → crisp center. Pure geometry, always hardware-accelerated.
     const gPasses = cfg.tracerGlowBlur > 0
       ? [[cfg.tracerThickness * 4, 0.18], [cfg.tracerThickness, 1.0]]
       : [[cfg.tracerThickness, 1.0]];
@@ -448,6 +474,9 @@ function draw(dt: number): void {
     }
   }
 
+  ctx.restore(); // ← end camera world
+
+  // Vignette is screen-space: always full-viewport, never scaled by camera.
   drawVignette();
 }
 

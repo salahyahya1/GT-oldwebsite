@@ -1,0 +1,189 @@
+/* ===== container الكبير للتموضع فقط ===== */
+.gt-indicator {
+    --s: 92px;
+    --icon: 64px;
+    --float: 12px;
+    --dur: 1.15s;
+  
+    /* spot shift (يمين/شمال) بدون ما يتكسر مع الانيميشن */
+    --spotShift: 0px;
+  
+    position: relative;
+    width: var(--s);
+    height: var(--s);
+    display: grid;
+    place-items: center;
+  
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: default;
+  }
+  
+  /* spot inward like video */
+  .gt-indicator--right { --spotShift: -6px; }
+  .gt-indicator--left  { --spotShift:  6px; }
+  
+  /* ✅ ده هو الهت-بوكس الحقيقي (على الايقونة بس) */
+  .gt-hit {
+    position: relative;
+    width: var(--icon);
+    height: var(--icon);
+    display: grid;
+    place-items: center;
+    line-height: 0;
+  cursor: pointer;
+    filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.35));
+    will-change: transform;
+    animation: gtFloat var(--dur) cubic-bezier(.44, 0, .56, 1) infinite;
+  }
+  
+  /* halo */
+  .gt-hit::before {
+    content: "";
+    position: absolute;
+    inset: -12px; /* الهالة حوالين الايقونة */
+    border-radius: 999px;
+    background: radial-gradient(
+      closest-side,
+      rgba(255, 255, 255, 0.55),
+      rgba(255, 255, 255, 0.18) 45%,
+      transparent 72%
+    );
+    filter: blur(11px);
+    opacity: 0.95;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: gtHalo var(--dur) cubic-bezier(.44, 0, .56, 1) infinite;
+  }
+  
+  /* spot under arrow */
+  .gt-hit::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 10px);
+    width: calc(var(--icon) * 1.05);
+    height: 18px;
+    border-radius: 999px;
+  
+    /* مهم: نخلي الشفت يفضل شغال مع الانيميشن */
+    transform: translateX(calc(-50% + var(--spotShift)));
+  
+    background: radial-gradient(
+      closest-side,
+      rgba(255, 255, 255, 0.80),
+      rgba(255, 255, 255, 0.20) 55%,
+      transparent 78%
+    );
+    filter: blur(10px);
+    opacity: 0.55;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: gtSpot var(--dur) cubic-bezier(.44, 0, .56, 1) infinite;
+  }
+  
+  /* icon */
+  .gt-indicator__icon {
+    width: var(--icon);
+    height: var(--icon);
+    opacity: 0.95;
+    filter:
+      drop-shadow(0 0 8px rgba(255, 255, 255, 0.55))
+      drop-shadow(0 0 18px rgba(255, 255, 255, 0.30));
+  }
+  
+  /* FLOAT UP/DOWN */
+  @keyframes gtFloat {
+    0%, 15%   { transform: translateY(0); }
+    50%       { transform: translateY(calc(var(--float) * -1)); }
+    85%, 100% { transform: translateY(0); }
+  }
+  
+  /* halo pulse */
+  @keyframes gtHalo {
+    0%, 15%   { transform: scale(0.98); opacity: 0.78; }
+    50%       { transform: scale(1.08); opacity: 1; }
+    85%, 100% { transform: scale(0.98); opacity: 0.78; }
+  }
+  
+  /* spot pulse (مع الشفت) */
+  @keyframes gtSpot {
+    0%, 15% {
+      transform: translateX(calc(-50% + var(--spotShift))) scale(0.85);
+      opacity: 0.35;
+    }
+    50% {
+      transform: translateX(calc(-50% + var(--spotShift))) scale(1.18);
+      opacity: 0.70;
+    }
+    85%, 100% {
+      transform: translateX(calc(-50% + var(--spotShift))) scale(0.85);
+      opacity: 0.35;
+    }
+  }
+  
+  /* ========= hover على المثلث (path) فقط ========= */
+  .gt-hit:has(.gt-indicator__icon path:hover),
+  .gt-hit:has(.gt-indicator__icon path:hover)::before,
+  .gt-hit:has(.gt-indicator__icon path:hover)::after {
+    animation-play-state: paused; /* يوقف كل الانيميشن */
+  }
+  
+  .gt-hit:has(.gt-indicator__icon path:hover) {
+    transform: translateY(0) !important; /* يثبت مكانه */
+  }
+  
+  .gt-hit:has(.gt-indicator__icon path:hover) .gt-indicator__icon path {
+    fill: #fbbf24; /* أصفر */
+  }
+  
+  .gt-hit:has(.gt-indicator__icon path:hover) .gt-indicator__icon {
+    filter:
+      drop-shadow(0 0 10px rgba(251, 191, 36, .65))
+      drop-shadow(0 0 22px rgba(251, 191, 36, .35));
+  }
+  
+  .gt-hit:has(.gt-indicator__icon path:hover)::before {
+    background: radial-gradient(
+      closest-side,
+      rgba(251, 191, 36, .60),
+      rgba(251, 191, 36, .18) 45%,
+      transparent 72%
+    );
+  }
+  
+  .gt-hit:has(.gt-indicator__icon path:hover)::after {
+    background: radial-gradient(
+      closest-side,
+      rgba(251, 191, 36, .80),
+      rgba(251, 191, 36, .22) 55%,
+      transparent 78%
+    );
+  }
+  
+  /* fallback لو :has مش مدعوم */
+  @supports not selector(.x:has(.y)) {
+    .gt-hit:hover,
+    .gt-hit:hover::before,
+    .gt-hit:hover::after {
+      animation-play-state: paused;
+    }
+    .gt-hit:hover {
+      transform: translateY(0) !important;
+    }
+    .gt-hit:hover .gt-indicator__icon path {
+      fill: #fbbf24;
+    }
+  }
+  
+  /* reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+    .gt-hit,
+    .gt-hit::before,
+    .gt-hit::after {
+      animation: none !important;
+    }
+  }

@@ -1,21 +1,22 @@
 import {
+  TranslateLoader
+} from "./chunk-P4M3GOKC.js";
+import {
   HttpBackend,
   HttpClient
-} from "./chunk-JF6KIOVW.js";
-import "./chunk-MAXULBIL.js";
-import {
-  TranslateLoader
-} from "./chunk-O5KMLYQK.js";
+} from "./chunk-Y2LAFM73.js";
+import "./chunk-X4U5EUXH.js";
 import {
   Injectable,
   InjectionToken,
   inject,
   setClassMetadata,
   ɵɵdefineInjectable
-} from "./chunk-QFF6SDYS.js";
+} from "./chunk-SGG6DOPJ.js";
+import "./chunk-RSS3ODKE.js";
 import {
   __spreadValues
-} from "./chunk-PJVWDKLX.js";
+} from "./chunk-GOMI4DH3.js";
 
 // node_modules/@ngx-translate/http-loader/fesm2022/ngx-translate-http-loader.mjs
 var TRANSLATE_HTTP_LOADER_CONFIG = new InjectionToken("TRANSLATE_HTTP_LOADER_CONFIG");

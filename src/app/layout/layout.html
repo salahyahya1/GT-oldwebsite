@@ -268,12 +268,14 @@
       [rowTracerDelays]= "'grid.rowTracerDelays' | translate">
     </app-gt-grid-background>
   </div> -->
-<!-- ── Perspective box demo ── -->
-<div class="bg-sky-500 h-[400vh] w-full flex items-center justify-center  ">
-  <div class="bg-black relative m-auto "
-  [style.width]="'gridContainer.ContainerWidth'  | translate"
-  [style.height]="'gridContainer.ContainerHeight' | translate">
-    <app-gt-perspective-box
+<!-- ── Perspective box + scroll-zoom ── -->
+<!-- <div #boxSection class="relative w-full">
+  <div class="sticky top-0 h-[300vh] w-full overflow-hidden flex items-center justify-center bg-black">
+    <div class="relative"
+      [style.width]="'gridContainer.ContainerWidth'  | translate"
+      [style.height]="'gridContainer.ContainerHeight' | translate">
+    <app-gt-perspective-box #perspBox
+    
       [minorPerMajor]="    'box.minorPerMajor'      | translate"
       [backgroundColor]="  'box.backgroundColor'   | translate"
       [lineColor]="        'box.lineColor'          | translate"
@@ -332,11 +334,45 @@
       [tracerFullLine]="   'box.tracerFullLine'     | translate"
       [tracerDelays]="     'box.tracerDelays'       | translate">
     </app-gt-perspective-box>
+    
+    </div>
   </div>
-  <!-- <div class="bg-red-700/50 absolute top-0 left-0 w-full h-full"></div> -->
-</div>  
-<!-- <div class="bg-black w-full relative" style="height: 55vh;">
+</div> -->
+  <!-- <app-gt-glass-card [radius]="34" class="absolute w-full max-w-4xl left-1/2 -translate-x-1/2 px-4 sm:px-6">
+      <div class="p-6 sm:p-8 md:p-10 flex flex-col md:flex-row flex-wrap gap-6 md:gap-8 lg:gap-12 items-start">
+        
+        <div class="flex flex-col gap-4 shrink-0">
+          <h2 class="text-white text-4xl sm:text-5xl font-bold tracking-wide">OUR MISSION</h2>
+          
+          <div class="flex items-center gap-1">
+            <svg class="w-12 h-12 sm:w-14 sm:h-14 shrink-0" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="28" cy="28" r="24" stroke="white" stroke-width="1.5" fill="none"/>
+              <circle cx="28" cy="28" r="18" stroke="white" stroke-width="1.5" fill="none"/>
+              <circle cx="28" cy="28" r="12" stroke="white" stroke-width="1.5" fill="none"/>
+              <circle cx="28" cy="28" r="6" stroke="white" stroke-width="1.5" fill="none"/>
+              <circle cx="28" cy="28" r="3" fill="#f97316"/>
+              <path d="M50 28 L32 28 M30 26 L28 28 L30 30 M48 24 L50 28 L48 32" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+          </div>
 
+          <div class="flex gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+          </div>
+        </div>
+        
+        <div class="flex-1 min-w-0 space-y-3 sm:space-y-4 text-white text-sm sm:text-base leading-relaxed">
+          <p>TO DELIVER IMPACTFUL DIGITAL SOLUTIONS THAT EMPOWER BUSINESSES TO EXCEL IN A COMPETITIVE GLOBAL MARKET.</p>
+          <p>BY FOCUSING ON COLLABORATION, QUALITY, AND ADAPTABILITY, WE AIM TO BE A TRUSTED PARTNER FOR OUR CLIENTS, HELPING THEM LEVERAGE TECHNOLOGY TO DRIVE SUSTAINABLE GROWTH, ENHANCE EFFICIENCY, AND NAVIGATE THE COMPLEXITIES OF AN EVOLVING DIGITAL LANDSCAPE.</p>
+          <p>AT GRAND TECHNOLOGY, SUCCESS MEANS DELIVERING MEASURABLE RESULTS THAT TRANSFORM BUSINESSES FOR THE BETTER.</p>
+        </div>
+      </div>
+    </app-gt-glass-card> -->
+  
+<!-- /#boxSection -->
+<!-- <div class="bg-black w-full relative" style="height: 55vh;">
+  
 </div> -->
 <!-- <div class="bg-sky-500 h-screen w-full flex items-center justify-center">
   <div class="flex items-center justify-center container-grid w-[300px] h-[300px]"> -->
@@ -624,4 +660,10 @@
   </app-loader> -->
 <!-- } -->
 <!-- <router-outlet></router-outlet> -->
-<app-footer></app-footer>
+<!-- <div class="bg-black">
+  <div class="Name">
+
+  </div>
+</div> -->
+ <app-ourparteners></app-ourparteners>
+<!-- <app-footer></app-footer> -->

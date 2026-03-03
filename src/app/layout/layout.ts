@@ -1,15 +1,53 @@
-import { Component, signal } from '@angular/core';
+import { Component, AfterViewInit, ViewChild, ElementRef, OnDestroy, inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Footer } from "./footer/footer";
-import { GtGridBackground } from '../shared/gt-grid-background/gt-grid-background';
 import { GtPerspectiveBox } from '../shared/gt-perspective-box/gt-perspective-box';
-import { GtLoader } from '../shared/gt-loader/gt-loader';
+import { GtGlassCard } from '../shared/gt-glass-card/gt-glass-card';
 import { TranslatePipe } from '@ngx-translate/core';
+import { SliderIndicatorComponent } from '../shared/slider-indicator/slider-indicator';
+import { Ourparteners } from "../ourparteners/ourparteners";
+// import { SliderIndicatorComponent } from "../shared/slider-indicator/slider-indicator";
 
 @Component({
   selector: 'app-layout',
-  imports: [Footer, GtGridBackground, GtPerspectiveBox, TranslatePipe],
+  standalone: true,
+  imports: [Footer, GtPerspectiveBox, GtGlassCard, TranslatePipe, SliderIndicatorComponent, Ourparteners],
   templateUrl: './layout.html',
-  styleUrl: './layout.css',
+  styleUrls: ['./layout.css'],
 })
-export class Layout {
+export class Layout implements AfterViewInit, OnDestroy {
+  @ViewChild('boxSection') private boxSection!: ElementRef<HTMLElement>;
+  @ViewChild('perspBox')   private perspBox!:   GtPerspectiveBox;
+
+  private readonly platformId = inject(PLATFORM_ID);
+  private scrollTriggerInstance: any;
+
+  ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    this.initScrollZoom();
+  }
+
+  private async initScrollZoom(): Promise<void> {
+    const { default: gsap }  = await import('gsap');
+    const { ScrollTrigger }  = await import('gsap/ScrollTrigger');
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ZOOM_START = 3.0;
+    const ZOOM_END   = 1.0;
+
+    this.scrollTriggerInstance = ScrollTrigger.create({
+      trigger: this.boxSection.nativeElement,
+      start:   'top top',
+      end:     '60% bottom',
+      scrub:   0.5,
+      onUpdate: (self: any) => {
+        const zoom = ZOOM_START + (ZOOM_END - ZOOM_START) * self.progress;
+        this.perspBox.setCamera(zoom, 0, 0);
+      },
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.scrollTriggerInstance?.kill();
+  }
 }
