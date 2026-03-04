@@ -26,7 +26,7 @@
   .bottom-face { transform: rotateX(-90deg) translateZ(150px); } */
 
 
-  /* .Name
+   .Name
 {
 	background : -moz-linear-gradient(0% 50% 0deg,rgba(255, 255, 255, 1) 0%,rgba(0, 0, 0, 0) 50.33%,rgba(255, 255, 255, 1) 100%);
 	background : -webkit-linear-gradient(0deg, rgba(255, 255, 255, 1) 0%, rgba(0, 0, 0, 0) 50.33%, rgba(255, 255, 255, 1) 100%);
@@ -40,6 +40,36 @@
 	-webkit-border-radius : 8px;
 	box-shadow : 7px 7px 5px rgba(0, 0, 0, 0.26);
 	filter: progid:DXImageTransform.Microsoft.dropshadow(OffX=7, OffY=7, Color='#000000') progid:DXImageTransform.Microsoft.gradient(startColorstr='#FFFFFF',endColorstr='#FFFFFF' , GradientType=1);
-    width: 331px;
-    height: 152px;
+    /* width: 331px; */
+    /* height: 152px; */
+} 
+.products-container .product1,
+.products-container .product2,
+.products-container .product3{
+    transition: flex-shrink 0.3s ease-in-out;  
+}
+.products-container .product1:hover{
+    flex-shrink: 0.8; 
+    transition: flex-shrink 0.3s ease-in-out;  
+}
+.products-container .product2:hover{
+    flex-shrink: 0.8; 
+    transition: flex-shrink 0.3s ease-in-out;  
+}
+.products-container .product3:hover{
+    flex-shrink: 0.8; 
+    transition: flex-shrink 0.3s ease-in-out;  
+}
+/* .products-container .product1:hover ~ .product2 .circle ,
+.products-container .product3:hover ~ .product2 .circle {
+    width: 20%; 
 } */
+ /* .product1:hover ~ .product2{ */
+    /* transform: scaleY(0.8);
+    transition: transform 0.3s ease-in-out;   */
+    
+ /* } */
+ /* .product1:hover ~ .product3{ */
+    /* transform: scaleY(0.8);
+    transition: transform 0.3s ease-in-out;   */
+ /* } */

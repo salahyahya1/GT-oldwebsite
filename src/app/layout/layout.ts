@@ -6,12 +6,13 @@ import { GtGlassCard } from '../shared/gt-glass-card/gt-glass-card';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SliderIndicatorComponent } from '../shared/slider-indicator/slider-indicator';
 import { Ourparteners } from "../ourparteners/ourparteners";
+import { GtGridBackground } from "../shared/gt-grid-background/gt-grid-background";
 // import { SliderIndicatorComponent } from "../shared/slider-indicator/slider-indicator";
 
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [Footer, GtPerspectiveBox, GtGlassCard, TranslatePipe, SliderIndicatorComponent, Ourparteners],
+  imports: [Footer, GtPerspectiveBox, GtGlassCard, TranslatePipe, SliderIndicatorComponent, Ourparteners, GtGridBackground],
   templateUrl: './layout.html',
   styleUrls: ['./layout.css'],
 })
@@ -37,8 +38,9 @@ export class Layout implements AfterViewInit, OnDestroy {
 
     this.scrollTriggerInstance = ScrollTrigger.create({
       trigger: this.boxSection.nativeElement,
-      start:   'top top',
-      end:     '60% bottom',
+      start:   '70% top',
+      markers: true,
+      end:     'bottom bottom',
       scrub:   0.5,
       onUpdate: (self: any) => {
         const zoom = ZOOM_START + (ZOOM_END - ZOOM_START) * self.progress;

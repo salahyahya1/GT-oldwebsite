@@ -223,7 +223,7 @@
   </app-gt-grid-background>
 </div>
 </div>  -->
-<!-- <div class="bg-black size-full h-screen flex items-center justify-center relative">
+ <div class="bg-black size-full h-[500vh] flex items-center justify-center relative">
   <div class="relative"
     [style.width]="'gridContainer.ContainerWidth'  | translate"
     [style.height]="'gridContainer.ContainerHeight' | translate"
@@ -267,10 +267,42 @@
       [colTracerDelays]= "'grid.colTracerDelays' | translate"
       [rowTracerDelays]= "'grid.rowTracerDelays' | translate">
     </app-gt-grid-background>
-  </div> -->
+  </div> 
+  <div class="absolute  w-full h-full">
+    <div class="relative">
+     <div class="h-screen"></div>
+     <div class="h-screen">
+       <app-gt-glass-card [width]="'90%'" [height]="'50%'" [borderRadius]="'8px'">
+        <h1>Name</h1>
+       </app-gt-glass-card>
+     </div>
+     <div class="products-container h-screen w-full bg-black flex flex-col items-center justify-center">
+       <div class="product1 bg-red-400 w-full h-full">
+         <div class="product1-content">
+           <div class="product1-content-text">
+             <h1>Product 1</h1>
+           </div>
+         </div>
+       </div>
+       <div class="product2 bg-blue-400 w-full h-full overflow-hidden">
+         <div class="product2-content w-full h-full flex items-center justify-center">
+           
+             <div class="circle bg-blue-900 size-96 mx-auto  rounded-full"></div>
+         </div>
+       </div>
+       <div class="product3 bg-green-400 w-full h-full">
+         <div class="product3-content">
+           <div class="product3-content-text">
+             <h1>Product 3</h1>
+           </div>
+         </div>
+       </div>
+      </div>
+    </div>
+   </div>
 <!-- ── Perspective box + scroll-zoom ── -->
 <!-- <div #boxSection class="relative w-full">
-  <div class="sticky top-0 h-[300vh] w-full overflow-hidden flex items-center justify-center bg-black">
+  <div class="sticky top-0 h-[500vh] w-full flex items-center justify-center bg-black">
     <div class="relative"
       [style.width]="'gridContainer.ContainerWidth'  | translate"
       [style.height]="'gridContainer.ContainerHeight' | translate">
@@ -336,6 +368,38 @@
     </app-gt-perspective-box>
     
     </div>
+    <div class="absolute  w-full h-full">
+     <div class="relative">
+      <div class="h-screen"></div>
+      <div class="h-screen">
+            <div class="Name w-[90%] h-[50%] mx-auto">
+              <h1>Name</h1>
+        </div> 
+      </div>
+      <div class="products-container h-screen w-full bg-black flex flex-col items-center justify-center">
+        <div class="product1 bg-red-400 w-full h-full">
+          <div class="product1-content">
+            <div class="product1-content-text">
+              <h1>Product 1</h1>
+            </div>
+          </div>
+        </div>
+        <div class="product2 bg-blue-400 w-full h-full">
+          <div class="product2-content w-full h-full">
+            
+              <div class="circle bg-blue-900 h-full mx-auto w-[25%] rounded-full"></div>
+          </div>
+        </div>
+        <div class="product3 bg-green-400 w-full h-full">
+          <div class="product3-content">
+            <div class="product3-content-text">
+              <h1>Product 3</h1>
+            </div>
+          </div>
+        </div>
+       </div>
+     </div>
+    </div>
   </div>
 </div> -->
   <!-- <app-gt-glass-card [radius]="34" class="absolute w-full max-w-4xl left-1/2 -translate-x-1/2 px-4 sm:px-6">
@@ -371,9 +435,9 @@
     </app-gt-glass-card> -->
   
 <!-- /#boxSection -->
-<!-- <div class="bg-black w-full relative" style="height: 55vh;">
+<!-- <div class="bg-black w-full relative" style="height: 55vh;"> -->
   
-</div> -->
+</div>
 <!-- <div class="bg-sky-500 h-screen w-full flex items-center justify-center">
   <div class="flex items-center justify-center container-grid w-[300px] h-[300px]"> -->
     <!-- <div class="scene h-screen w-full flex items-center justify-center bg-sky-500">
@@ -665,5 +729,6 @@
 
   </div>
 </div> -->
- <app-ourparteners></app-ourparteners>
+ <!-- <app-ourparteners></app-ourparteners> -->
 <!-- <app-footer></app-footer> -->
+ 
