@@ -223,7 +223,7 @@
   </app-gt-grid-background>
 </div>
 </div>  -->
- <div class="bg-black size-full h-[500vh] flex items-center justify-center relative">
+ <!-- <div class="bg-black size-full h-[500vh] flex items-center justify-center relative">
   <div class="relative"
     [style.width]="'gridContainer.ContainerWidth'  | translate"
     [style.height]="'gridContainer.ContainerHeight' | translate"
@@ -300,15 +300,15 @@
       </div>
     </div>
    </div>
-<!-- ── Perspective box + scroll-zoom ── -->
-<!-- <div #boxSection class="relative w-full">
-  <div class="sticky top-0 h-[500vh] w-full flex items-center justify-center bg-black">
+</div> -->
+   <!-- ── Perspective box + scroll-zoom ── -->
+<div #boxSection class="relative w-full">
+  <div class="sticky top-0 h-[200vh] w-full flex items-center justify-center bg-black">
     <div class="relative"
       [style.width]="'gridContainer.ContainerWidth'  | translate"
       [style.height]="'gridContainer.ContainerHeight' | translate">
     <app-gt-perspective-box #perspBox
-    
-      [minorPerMajor]="    'box.minorPerMajor'      | translate"
+      [minorPerMajor]=" 'box.minorPerMajor'      | translate"
       [backgroundColor]="  'box.backgroundColor'   | translate"
       [lineColor]="        'box.lineColor'          | translate"
   
@@ -370,13 +370,13 @@
     </div>
     <div class="absolute  w-full h-full">
      <div class="relative">
-      <div class="h-screen"></div>
-      <div class="h-screen">
+      <!-- <div class="h-screen"></div> -->
+      <!-- <div class="h-screen">
             <div class="Name w-[90%] h-[50%] mx-auto">
               <h1>Name</h1>
         </div> 
-      </div>
-      <div class="products-container h-screen w-full bg-black flex flex-col items-center justify-center">
+      </div> -->
+      <!-- <div class="products-container h-screen w-full bg-black flex flex-col items-center justify-center">
         <div class="product1 bg-red-400 w-full h-full">
           <div class="product1-content">
             <div class="product1-content-text">
@@ -397,11 +397,11 @@
             </div>
           </div>
         </div>
-       </div>
+       </div> -->
      </div>
     </div>
   </div>
-</div> -->
+</div>
   <!-- <app-gt-glass-card [radius]="34" class="absolute w-full max-w-4xl left-1/2 -translate-x-1/2 px-4 sm:px-6">
       <div class="p-6 sm:p-8 md:p-10 flex flex-col md:flex-row flex-wrap gap-6 md:gap-8 lg:gap-12 items-start">
         
@@ -437,7 +437,7 @@
 <!-- /#boxSection -->
 <!-- <div class="bg-black w-full relative" style="height: 55vh;"> -->
   
-</div>
+
 <!-- <div class="bg-sky-500 h-screen w-full flex items-center justify-center">
   <div class="flex items-center justify-center container-grid w-[300px] h-[300px]"> -->
     <!-- <div class="scene h-screen w-full flex items-center justify-center bg-sky-500">
@@ -729,6 +729,8 @@
 
   </div>
 </div> -->
- <!-- <app-ourparteners></app-ourparteners> -->
+<div class="bg-black size-full h-[100vh] flex items-center justify-center relative">
+</div>
+ <app-ourparteners></app-ourparteners>
 <!-- <app-footer></app-footer> -->
  

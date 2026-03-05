@@ -25,7 +25,8 @@ export class Layout implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
-    this.initScrollZoom();
+    // this.initScrollZoom();
+    this.perspBox.setCamera(1, 0, 0);
   }
 
   private async initScrollZoom(): Promise<void> {
@@ -36,17 +37,17 @@ export class Layout implements AfterViewInit, OnDestroy {
     const ZOOM_START = 3.0;
     const ZOOM_END   = 1.0;
 
-    this.scrollTriggerInstance = ScrollTrigger.create({
-      trigger: this.boxSection.nativeElement,
-      start:   '70% top',
-      markers: true,
-      end:     'bottom bottom',
-      scrub:   0.5,
-      onUpdate: (self: any) => {
-        const zoom = ZOOM_START + (ZOOM_END - ZOOM_START) * self.progress;
-        this.perspBox.setCamera(zoom, 0, 0);
-      },
-    });
+    // this.scrollTriggerInstance = ScrollTrigger.create({
+    //   trigger: this.boxSection.nativeElement,
+    //   start:   '70% top',
+    //   markers: true,
+    //   end:     'bottom bottom',
+    //   scrub:   0.5,
+    //   onUpdate: (self: any) => {
+    //     const zoom = ZOOM_START + (ZOOM_END - ZOOM_START) * self.progress;
+    //     this.perspBox.setCamera(zoom, 0, 0);
+    //   },
+    // });
   }
 
   ngOnDestroy(): void {
