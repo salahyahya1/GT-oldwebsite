@@ -1,0 +1,29 @@
+<div #scene class="scene">
+  <div #room class="room">
+    <!-- Back wall -->
+    <div #faceBack class="face face-back" *ngIf="showBack">
+      <div *ngFor="let c of crosses" class="cross"
+           [style.left.px]="c.x" [style.top.px]="c.y"
+           [style.--cross-size.px]="crossSize"
+           [style.--cross-lw.px]="crossLineWidth"
+           [style.--cross-opacity]="crossOpacity"
+           [style.--line-color]="lineColor">
+      </div>
+    </div>
+
+    <!-- Floor -->
+    <div #faceFloor class="face face-floor" *ngIf="showFloor"></div>
+
+    <!-- Ceiling -->
+    <div #faceCeil class="face face-ceil" *ngIf="showCeil"></div>
+
+    <!-- Left wall -->
+    <div #faceLeft class="face face-left" *ngIf="showLeft"></div>
+
+    <!-- Right wall -->
+    <div #faceRight class="face face-right" *ngIf="showRight"></div>
+  </div>
+
+  <!-- Vignette overlay -->
+  <div class="vignette"></div>
+</div>

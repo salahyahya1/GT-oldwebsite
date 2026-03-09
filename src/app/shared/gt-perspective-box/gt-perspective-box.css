@@ -12,4 +12,5 @@
   height: 100%;
   transform: translateZ(0);  /* promotes to own GPU compositor layer */
   will-change: transform;    /* hints browser to keep layer resident in GPU memory */
+/* transform-origin: bottom center; */
 }

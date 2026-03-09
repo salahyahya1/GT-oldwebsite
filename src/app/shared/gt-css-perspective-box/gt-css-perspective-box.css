@@ -1,0 +1,139 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--bg, #0a0a0a);
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: var(--camZ, 800px);
+  perspective-origin: var(--vpX, 50%) var(--vpY, 50%);
+}
+
+.room {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--bw, 400px);
+  height: var(--bh, 400px);
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%);
+}
+
+/* ── Shared face styles ──────────────────────────────────────────────────── */
+.face {
+  position: absolute;
+  overflow: hidden;
+}
+
+/* ── Back wall ───────────────────────────────────────────────────────────── */
+.face-back {
+  width: var(--bw);
+  height: var(--bh);
+  top: 0;
+  left: 0;
+  transform: translateZ(calc(-1 * var(--depth)));
+}
+
+/*
+  Floor / Ceiling / Left / Right all hinge from the back wall edges.
+  The back wall sits at z = -depth. Each side face is positioned so its
+  shared edge with the back wall is at the correct location, then rotated
+  90deg so it extends from z = -depth toward z = 0 (the viewer).
+*/
+
+/* ── Floor: bottom edge of back wall, lies flat extending toward viewer ── */
+.face-floor {
+  width: var(--bw);
+  height: var(--depth);
+  left: 0;
+  bottom: 0;
+  transform-origin: center bottom;
+  transform: translateZ(calc(1 * var(--depth))) rotateX(180deg);
+}
+
+/* ── Ceiling: top edge of back wall, lies flat extending toward viewer ─── */
+.face-ceil {
+  width: var(--bw);
+  height: var(--depth);
+  left: 0;
+  top: 0;
+  transform-origin: center top;
+  transform: translateZ(calc(-1 * var(--depth))) rotateX(-90deg);
+}
+
+/* ── Left wall: left edge of back wall, extends toward viewer ────────── */
+.face-left {
+  width: var(--depth);
+  height: var(--bh);
+  top: 0;
+  left: 0;
+  transform-origin: left center;
+  transform: translateZ(calc(-1 * var(--depth))) rotateY(-90deg);
+}
+
+/* ── Right wall: right edge of back wall, extends toward viewer ──────── */
+.face-right {
+  width: var(--depth);
+  height: var(--bh);
+  top: 0;
+  right: 0;
+  transform-origin: right center;
+  transform: translateZ(calc(-1 * var(--depth))) rotateY(90deg);
+}
+
+/* ── Cross markers ───────────────────────────────────────────────────────── */
+.cross {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.cross::before,
+.cross::after {
+  content: '';
+  position: absolute;
+  background: var(--line-color, #ff8c00);
+  opacity: var(--cross-opacity, 0.8);
+  border-radius: 1px;
+}
+
+.cross::before {
+  width: var(--cross-size, 14px);
+  height: var(--cross-lw, 1.5px);
+  top: calc(-0.5 * var(--cross-lw, 1.5px));
+  left: calc(-0.5 * var(--cross-size, 14px));
+}
+
+.cross::after {
+  height: var(--cross-size, 14px);
+  width: var(--cross-lw, 1.5px);
+  left: calc(-0.5 * var(--cross-lw, 1.5px));
+  top: calc(-0.5 * var(--cross-size, 14px));
+}
+
+/* ── Tracers (created dynamically) ───────────────────────────────────────── */
+:host ::ng-deep .tracer {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 1px;
+  will-change: top, left;
+}
+
+/* ── Vignette overlay ────────────────────────────────────────────────────── */
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    transparent 55%,
+    rgba(0, 0, 0, var(--vignette-strength, 0.65)) 100%
+  );
+  z-index: 10;
+}

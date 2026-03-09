@@ -193,10 +193,9 @@ export class GtPerspectiveBox implements AfterViewInit, OnChanges, OnDestroy {
   }
 
   /** Lightweight camera update — call from GSAP ScrollTrigger onUpdate. */
-  setCamera(zoom: number = 1, panX = 0, panY = 0): void {
+  setCamera(zoom: number, panX = 0, panY = 0): void {
     this.worker?.postMessage({ type: 'camera', zoom, panX, panY });
   }
-
   ngOnDestroy(): void {
     if (!isPlatformBrowser(this.platformId)) return;
     this.worker?.terminate();

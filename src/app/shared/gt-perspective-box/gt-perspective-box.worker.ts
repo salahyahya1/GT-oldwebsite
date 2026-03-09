@@ -3,6 +3,20 @@ export {};  // makes this file an ES module — prevents global-scope conflicts 
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function lerp(a: number, b: number, t: number) { return a + (b - a) * t; }
+/** Floor front-edge x where line from (vpFloorX,vpFloorY) through (xBack,by2) hits y=H */
+function floorFrontX(xBack: number): number {
+  const dy = by2 - vpFloorY;
+  if (Math.abs(dy) < 1e-6) return xBack;
+  return vpFloorX + (H - vpFloorY) / dy * (xBack - vpFloorX);
+}
+/** Ceiling x where line from (vpCeilX,vpCeilY) through (xBack,by1) hits y=yTarget */
+function ceilingXatY(xBack: number, yTarget: number): number {
+  const dy = by1 - vpCeilY;
+  if (Math.abs(dy) < 1e-6) return xBack;
+  return vpCeilX + (yTarget - vpCeilY) / dy * (xBack - vpCeilX);
+}
+/** Ceiling front-edge x (shorthand for y=ceilY) */
+function ceilingFrontX(xBack: number): number { return ceilingXatY(xBack, ceilY); }
 function dist(x1: number, y1: number, x2: number, y2: number) { return Math.hypot(x2 - x1, y2 - y1); }
 function rnd(min: number, max: number) { return min + Math.random() * (max - min); }
 function pick(arr: number[], idx: number, fallback: number) {
@@ -52,7 +66,14 @@ let canvas!: OffscreenCanvas;
 let ctx!: OffscreenCanvasRenderingContext2D;
 let W = 0, H = 0, dpr = 1;
 let bx1 = 0, bx2 = 0, by1 = 0, by2 = 0, _rows = 4;
+let bh = 0;  // back wall height — used to constrain floor/ceiling depth for proper 90° box
 let _FC = 8, _FR = 10, _CC = 8, _CR = 10, _LC = 4, _LR = 10, _RC = 4, _RR = 10;
+// Floor/ceiling front edge (when depth is constrained to bh for proper box geometry)
+let floorX1 = 0, floorX2 = 0, floorY = 0;  // floor front edge
+let ceilX1 = 0, ceilX2 = 0, ceilY = 0;    // ceiling front edge
+let _floorH = 1, _ceilH = 1;              // actual floor/ceiling depth (used in segments)
+let vpFloorX = 0, vpFloorY = 0;           // floor vanishing point — all floor lines converge here for 90°
+let vpCeilX = 0, vpCeilY = 0;             // ceiling vanishing point — symmetric to floor for proper box
 let lcR = 255, lcG = 140, lcB = 0;
 let globalTime = 0, lastTime = 0, accumulator = 0;
 const FRAME_DT = 1 / 20;  // 20 FPS target
@@ -135,11 +156,28 @@ self.onmessage = (e: MessageEvent) => {
       if (isRunning() && !rafId) startLoop();
       break;
     // 'camera' — lightweight per-frame update from GSAP ScrollTrigger.
-    case 'camera':
+    case 'camera': {
       camZoom = Math.max(0.1, e.data.zoom ?? 1);
       camPanX = e.data.panX ?? 0;
       camPanY = e.data.panY ?? 0;
+      if (cfg.rows === 0 && W > 0) {
+        const cs = cfg.cols > 0 ? (W * cfg.backRatio) / cfg.cols : W * cfg.backRatio;
+        const newRows = Math.max(1, Math.round((H * camZoom) / cs) - 4);
+        if (newRows !== _rows) {
+          _rows = newRows;
+          const vpX = W * cfg.vpXRatio, vpY = H * cfg.vpYRatio;
+          const bw = Math.max(1, W * cfg.backRatio);
+          const bhNew = _rows * cs;
+          bx1 = vpX - bw / 2; bx2 = vpX + bw / 2;
+          by1 = vpY - bhNew / 2; by2 = vpY + bhNew / 2;
+          updateFaceCounts();
+          staticDirty = true;
+          staticCanvas = null;
+          initTracers();
+        }
+      }
       break;
+    }
     // 'hide'/'show' — sent by document.visibilitychange (browser tab hidden/visible)
     case 'hide':
       pausedByVisibility = true;
@@ -152,20 +190,21 @@ self.onmessage = (e: MessageEvent) => {
   }
 };
 
+
 function applyConfig(): void {
   [lcR, lcG, lcB] = parseHex(cfg.lineColor);
 }
 
 // ── Geometry ──────────────────────────────────────────────────────────────────
 function handleResize(newW: number, newH: number, newDpr: number): void {
-  W = Math.max(1, newW); H = Math.max(1, newH);
+  W = Math.max(1, newW); H = Math.max(1, newH); 
   // Cap DPR for background use: 1× is indistinguishable behind content and saves 4× memory/GPU fill.
   dpr = Math.min(newDpr, cfg.maxDpr > 0 ? cfg.maxDpr : newDpr);
   const vpX = W * cfg.vpXRatio;
   const vpY = H * cfg.vpYRatio;
   const bw  = Math.max(1, W * cfg.backRatio);
   const cs  = cfg.cols > 0 ? bw / cfg.cols : bw;
-  _rows     = cfg.rows > 0 ? cfg.rows : Math.max(1, Math.round(H * cfg.backRatio / cs));
+  _rows     = cfg.rows > 0 ? cfg.rows : Math.max(1, Math.round((H * camZoom) / cs) - 4);
   const bh  = _rows * cs;
   bx1 = vpX - bw / 2; bx2 = vpX + bw / 2;
   by1 = vpY - bh / 2; by2 = vpY + bh / 2;
@@ -181,16 +220,43 @@ function handleResize(newW: number, newH: number, newDpr: number): void {
 function updateFaceCounts(): void {
   const bwPx = Math.max(1, W * cfg.backRatio);
   const cs   = bwPx / Math.max(1, cfg.cols);
+  bh        = by2 - by1;  // back wall height
 
   const FC = cfg.floorCols > 0 ? cfg.floorCols : Math.ceil(W / cs);
   const CC = cfg.ceilCols  > 0 ? cfg.ceilCols  : Math.ceil(W / cs);
   const LC = cfg.leftRows  > 0 ? cfg.leftRows  : _rows;
   const RC = cfg.rightRows > 0 ? cfg.rightRows : _rows;
 
-  const floorH = Math.max(1, H - by2);
-  const ceilH  = Math.max(1, by1);
+  // Floor: extend to full screen (0,H)-(W,H) so it "closes" properly at viewer's feet.
+  // Ceiling: constrain to bh so it keeps 90° with walls when canvas is tall.
+  _floorH = Math.max(1, H - by2);  // full depth — floor closes at screen bottom
+  _ceilH  = Math.max(1, Math.min(by1, bh));
+  const floorH = _floorH;
+  const ceilH  = _ceilH;
   const leftW  = Math.max(1, bx1);
   const rightW = Math.max(1, W - bx2);
+
+  // Floor front edge: full screen (0,H) to (W,H) — proper closure
+  floorX1 = 0;
+  floorX2 = W;
+  floorY  = H;
+
+  // Floor vanishing point: intersection of left edge (bx1,by2)→(0,H) and right edge (bx2,by2)→(W,H).
+  // All floor fan lines MUST pass through this point for correct 90° angles.
+  const tFloor = (bx1 - bx2) / (W + bx1 - bx2);
+  vpFloorX = bx1 * (1 - tFloor);
+  vpFloorY = by2 + tFloor * (H - by2);
+
+  // Ceiling vanishing point: symmetric to floor for proper 90° box (mirror across center).
+  const vpX = W * cfg.vpXRatio;
+  const vpY = H * cfg.vpYRatio;
+  vpCeilX  = vpX;
+  vpCeilY  = 2 * vpY - vpFloorY;
+
+  // Ceiling front edge: use vpCeil so all ceiling lines converge for correct perspective.
+  ceilY  = by1 - ceilH;
+  ceilX1 = ceilingFrontX(bx1);
+  ceilX2 = ceilingFrontX(bx2);
 
   _FC = FC;  _FR = cfg.floorDepth > 0 ? cfg.floorDepth : Math.ceil(floorH / cs);
   _CC = CC;  _CR = cfg.ceilDepth  > 0 ? cfg.ceilDepth  : Math.ceil(ceilH  / cs);
@@ -219,22 +285,20 @@ function buildAllSegments(): void {
   // cs = back-wall cell size — same ruler used in drawing so tracers follow
   // the cs-based grid lines exactly.
   const cs = (bx2 - bx1) / Math.max(1, cfg.cols);
-  const fH = Math.max(1, H  - by2);
-  const cH = Math.max(1, by1);
+  const fH = _floorH;
+  const cH = _ceilH;
   const lW = Math.max(1, bx1);
   const rW = Math.max(1, W  - bx2);
 
-  // Fan-out (column/row) segments — unchanged
-  if (sf) for (let i = 0; i <= FC; i++) { const s = i/FC; add(lerp(0,W,s),H,          lerp(bx1,bx2,s),by2,         FLOOR); }
-  if (sc) for (let i = 0; i <= CC; i++) { const s = i/CC; add(lerp(0,W,s),0,          lerp(bx1,bx2,s),by1,         CEIL);  }
+  // Fan-out (column/row) segments — floor/ceiling lines pass through vanishing point for 90° angles
+  if (sf) for (let i = 0; i <= FC; i++) { const s = i/FC; const xB = lerp(bx1,bx2,s); add(floorFrontX(xB),floorY, xB,by2, FLOOR); }
+  if (sc) for (let i = 0; i <= CC; i++) { const s = i/CC; const xB = lerp(bx1,bx2,s); add(ceilingFrontX(xB),ceilY, xB,by1, CEIL);  }
   if (sl) for (let i = 0; i <= LC; i++) { const s = i/LC; add(0,lerp(0,H,s),          bx1,lerp(by1,by2,s),         LEFT);  }
   if (sr) for (let i = 0; i <= RC; i++) { const s = i/RC; add(W,lerp(0,H,s),          bx2,lerp(by1,by2,s),         RIGHT); }
 
-  // Depth-ring segments:
-  // Floor/ceiling: cs-based (t = d*cs/faceDepth)
-  // Left/right: uniform (t = d/LR) — matches row spacing for square cells
-  if (sf) for (let d = 1; d <= FR; d++) { const t = d*cs/fH; add(lerp(bx1,0,t),lerp(by2,H,t),lerp(bx2,W,t),lerp(by2,H,t),FLOOR); }
-  if (sc) for (let d = 1; d <= CR; d++) { const t = d*cs/cH; add(lerp(bx1,0,t),lerp(by1,0,t),lerp(bx2,W,t),lerp(by1,0,t),CEIL);  }
+  // Depth-ring segments: floor/ceiling use front edges
+  if (sf) for (let d = 1; d <= FR; d++) { const t = d*cs/fH; add(lerp(bx1,floorX1,t),lerp(by2,floorY,t),lerp(bx2,floorX2,t),lerp(by2,floorY,t),FLOOR); }
+  if (sc) for (let d = 1; d <= CR; d++) { const t = d*cs/cH; const cy = lerp(by1,ceilY,t); add(ceilingXatY(bx1,cy),cy,ceilingXatY(bx2,cy),cy,CEIL);  }
   if (sl) for (let d = 1; d <= LR; d++) { const t = d/LR;    add(lerp(bx1,0,t),lerp(by1,0,t),lerp(bx1,0,t),lerp(by2,H,t),LEFT);  }
   if (sr) for (let d = 1; d <= RR; d++) { const t = d/RR;    add(lerp(bx2,W,t),lerp(by1,0,t),lerp(bx2,W,t),lerp(by2,H,t),RIGHT); }
   if (sb) {
@@ -330,8 +394,8 @@ function drawStaticContent(c: OffscreenCanvasRenderingContext2D): void {
   // cells are cs-wide starting from the back wall.  The last partial cell at
   // the screen edge is naturally cropped — same behaviour as the flat grid.
   const cs   = bw / Math.max(1, cfg.cols);
-  const fH   = Math.max(1, H  - by2);   // floor depth
-  const cH   = Math.max(1, by1);         // ceiling depth
+  const fH   = _floorH;   // floor depth (constrained for 90° box)
+  const cH   = _ceilH;    // ceiling depth
   const lW   = Math.max(1, bx1);         // left face width
   const rW   = Math.max(1, W  - bx2);    // right face width
 
@@ -351,12 +415,12 @@ function drawStaticContent(c: OffscreenCanvasRenderingContext2D): void {
     if (cfg.glowBlur > 0) { c.shadowColor = cfg.lineColor; c.shadowBlur = cfg.glowBlur * 0.15; }
     c.beginPath();
     if (sf) {
-      for (let i = 1; i < FC * mpm; i++) { if (i % mpm === 0) continue; const s = i/(FC*mpm); c.moveTo(lerp(0,W,s),H); c.lineTo(lerp(bx1,bx2,s),by2); }
-      for (let d = 1; d < FR * mpm; d++) { if (d % mpm === 0) continue; const t = d*(cs/mpm)/fH; c.moveTo(lerp(bx1,0,t),lerp(by2,H,t)); c.lineTo(lerp(bx2,W,t),lerp(by2,H,t)); }
+      for (let i = 1; i < FC * mpm; i++) { if (i % mpm === 0) continue; const s = i/(FC*mpm); const xB = lerp(bx1,bx2,s); c.moveTo(floorFrontX(xB),floorY); c.lineTo(xB,by2); }
+      for (let d = 1; d < FR * mpm; d++) { if (d % mpm === 0) continue; const t = d*(cs/mpm)/fH; c.moveTo(lerp(bx1,floorX1,t),lerp(by2,floorY,t)); c.lineTo(lerp(bx2,floorX2,t),lerp(by2,floorY,t)); }
     }
     if (sc2) {
-      for (let i = 1; i < CC * mpm; i++) { if (i % mpm === 0) continue; const s = i/(CC*mpm); c.moveTo(lerp(0,W,s),0); c.lineTo(lerp(bx1,bx2,s),by1); }
-      for (let d = 1; d < CR * mpm; d++) { if (d % mpm === 0) continue; const t = d*(cs/mpm)/cH; c.moveTo(lerp(bx1,0,t),lerp(by1,0,t)); c.lineTo(lerp(bx2,W,t),lerp(by1,0,t)); }
+      for (let i = 1; i < CC * mpm; i++) { if (i % mpm === 0) continue; const s = i/(CC*mpm); const xB = lerp(bx1,bx2,s); c.moveTo(ceilingFrontX(xB),ceilY); c.lineTo(xB,by1); }
+      for (let d = 1; d < CR * mpm; d++) { if (d % mpm === 0) continue; const t = d*(cs/mpm)/cH; const cy = lerp(by1,ceilY,t); c.moveTo(ceilingXatY(bx1,cy),cy); c.lineTo(ceilingXatY(bx2,cy),cy); }
     }
     if (sl) {
       for (let i = 1; i < LC * mpm; i++) { if (i % mpm === 0) continue; const s = i/(LC*mpm); c.moveTo(0,lerp(0,H,s)); c.lineTo(bx1,lerp(by1,by2,s)); }
@@ -382,12 +446,12 @@ function drawStaticContent(c: OffscreenCanvasRenderingContext2D): void {
   if (cfg.glowBlur > 0) { c.shadowColor = cfg.lineColor; c.shadowBlur = cfg.glowBlur; }
   c.beginPath();
   if (sf) {
-    for (let i = 1; i < FC; i++) { const s = i/FC; c.moveTo(lerp(0,W,s),H); c.lineTo(lerp(bx1,bx2,s),by2); }
-    for (let d = 1; d <= FR; d++) { const t = d*cs/fH; c.moveTo(lerp(bx1,0,t),lerp(by2,H,t)); c.lineTo(lerp(bx2,W,t),lerp(by2,H,t)); }
+    for (let i = 1; i < FC; i++) { const s = i/FC; const xB = lerp(bx1,bx2,s); c.moveTo(floorFrontX(xB),floorY); c.lineTo(xB,by2); }
+    for (let d = 1; d <= FR; d++) { const t = d*cs/fH; c.moveTo(lerp(bx1,floorX1,t),lerp(by2,floorY,t)); c.lineTo(lerp(bx2,floorX2,t),lerp(by2,floorY,t)); }
   }
   if (sc2) {
-    for (let i = 1; i < CC; i++) { const s = i/CC; c.moveTo(lerp(0,W,s),0); c.lineTo(lerp(bx1,bx2,s),by1); }
-    for (let d = 1; d <= CR; d++) { const t = d*cs/cH; c.moveTo(lerp(bx1,0,t),lerp(by1,0,t)); c.lineTo(lerp(bx2,W,t),lerp(by1,0,t)); }
+    for (let i = 1; i < CC; i++) { const s = i/CC; const xB = lerp(bx1,bx2,s); c.moveTo(ceilingFrontX(xB),ceilY); c.lineTo(xB,by1); }
+    for (let d = 1; d <= CR; d++) { const t = d*cs/cH; const cy = lerp(by1,ceilY,t); c.moveTo(ceilingXatY(bx1,cy),cy); c.lineTo(ceilingXatY(bx2,cy),cy); }
   }
   if (sl) {
     for (let i = 1; i < LC; i++) { const s = i/LC; c.moveTo(0,lerp(0,H,s)); c.lineTo(bx1,lerp(by1,by2,s)); }
@@ -401,16 +465,16 @@ function drawStaticContent(c: OffscreenCanvasRenderingContext2D): void {
     for (let col = 1; col < cfg.cols; col++) { const x = lerp(bx1,bx2,col/cfg.cols); c.moveTo(x,by1); c.lineTo(x,by2); }
     for (let row = 1; row < _rows; row++)     { const y = lerp(by1,by2,row/_rows);     c.moveTo(bx1,y); c.lineTo(bx2,y); }
   }
-  // Frame outer edges + diagonals
-  if (sf)       { c.moveTo(0,H);  c.lineTo(W,H); }
-  if (sc2)      { c.moveTo(0,0);  c.lineTo(W,0); }
+  // Frame outer edges + diagonals (floor/ceiling use front edges for proper 90° box)
+  if (sf)       { c.moveTo(floorX1,floorY); c.lineTo(floorX2,floorY); }
+  if (sc2)      { c.moveTo(ceilX1,ceilY);   c.lineTo(ceilX2,ceilY); }
   if (sl)       { c.moveTo(0,0);  c.lineTo(0,H); }
-  if (sr)       { c.moveTo(W,0);  c.lineTo(W,H); }
+  if (sr)       { c.moveTo(W,0); c.lineTo(W,H); }
   if (sb)       c.rect(bx1, by1, bw, bh);
-  if (sc2||sl)  { c.moveTo(bx1,by1); c.lineTo(0,0); }
-  if (sc2||sr)  { c.moveTo(bx2,by1); c.lineTo(W,0); }
-  if (sf||sl)   { c.moveTo(bx1,by2); c.lineTo(0,H); }
-  if (sf||sr)   { c.moveTo(bx2,by2); c.lineTo(W,H); }
+  if (sc2||sl)  { c.moveTo(bx1,by1); c.lineTo(ceilX1,ceilY); }
+  if (sc2||sr)  { c.moveTo(bx2,by1); c.lineTo(ceilX2,ceilY); }
+  if (sf||sl)   { c.moveTo(bx1,by2); c.lineTo(floorX1,floorY); }
+  if (sf||sr)   { c.moveTo(bx2,by2); c.lineTo(floorX2,floorY); }
   c.stroke();
   c.restore();
 
@@ -484,8 +548,8 @@ function draw(dt: number): void {
 function clipFace(face: number): void {
   ctx.beginPath();
   switch (face) {
-    case FLOOR: ctx.moveTo(0,H);   ctx.lineTo(bx1,by2); ctx.lineTo(bx2,by2); ctx.lineTo(W,H);   break;
-    case CEIL:  ctx.moveTo(0,0);   ctx.lineTo(W,0);     ctx.lineTo(bx2,by1); ctx.lineTo(bx1,by1);break;
+    case FLOOR: ctx.moveTo(floorX1,floorY); ctx.lineTo(bx1,by2); ctx.lineTo(bx2,by2); ctx.lineTo(floorX2,floorY); break;
+    case CEIL:  ctx.moveTo(ceilX1,ceilY);  ctx.lineTo(ceilX2,ceilY); ctx.lineTo(bx2,by1); ctx.lineTo(bx1,by1); break;
     case LEFT:  ctx.moveTo(0,0);   ctx.lineTo(bx1,by1); ctx.lineTo(bx1,by2); ctx.lineTo(0,H);   break;
     case RIGHT: ctx.moveTo(W,0);   ctx.lineTo(W,H);     ctx.lineTo(bx2,by2); ctx.lineTo(bx2,by1);break;
     case BACK:  ctx.rect(bx1, by1, bx2 - bx1, by2 - by1); break;
