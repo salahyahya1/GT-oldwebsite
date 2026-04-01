@@ -92,13 +92,13 @@
 
     "minorPerMajor": "3",
 
-    "cols": "6",
+    "cols": "10",
     "rows": "0",
     "backRatio": "0.85",
     "vpXRatio": "0.5",
-    "vpYRatio": "0.5",
+    "vpYRatio": "0.527",
 
-    "floorCols": "6",
+    "floorCols": "10",
     "floorDepth": "0",
     "ceilCols": "6",
     "ceilDepth": "0",
@@ -108,7 +108,7 @@
     "rightCols": "2", 
 
     "showFloor": "true",
-    "showCeil": "true",
+    "showCeil": "false",
     "showLeft": "true",
     "showRight": "true",
     "showBack": "true",

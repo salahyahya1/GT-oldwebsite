@@ -1,12 +1,12 @@
 import { createRequire } from 'module';const require = createRequire(import.meta.url);
 import {
-  TranslateLoader
-} from "./chunk-PL7KD6ZQ.js";
-import {
   HttpBackend,
   HttpClient
 } from "./chunk-7LLMVCED.js";
 import "./chunk-VIJN2BIG.js";
+import {
+  TranslateLoader
+} from "./chunk-PL7KD6ZQ.js";
 import {
   Injectable,
   InjectionToken,

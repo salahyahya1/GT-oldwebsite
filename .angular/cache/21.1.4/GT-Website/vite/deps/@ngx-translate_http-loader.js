@@ -1,11 +1,11 @@
 import {
-  TranslateLoader
-} from "./chunk-P4M3GOKC.js";
-import {
   HttpBackend,
   HttpClient
 } from "./chunk-Y2LAFM73.js";
 import "./chunk-X4U5EUXH.js";
+import {
+  TranslateLoader
+} from "./chunk-P4M3GOKC.js";
 import {
   Injectable,
   InjectionToken,

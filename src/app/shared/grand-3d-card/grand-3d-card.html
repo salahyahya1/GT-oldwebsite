@@ -1,0 +1,14 @@
+<div class="card-studio" [class.hero-mode]="heroMode">
+  <!-- 3D canvas container -->
+  <div #canvas class="card-canvas"></div>
+
+  @if (showControls) {
+    <div class="card-controls">
+      <button class="btn" (click)="resetView()">Reset View</button>
+      <button class="btn" (click)="toggleSpin()" [class.on]="isSpinning">
+        {{ isSpinning ? 'Stop Spin' : 'Auto Spin' }}
+      </button>
+      <button class="btn" (click)="flipCard()">Flip Card</button>
+    </div>
+  }
+</div>

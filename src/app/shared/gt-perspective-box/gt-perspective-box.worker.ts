@@ -204,8 +204,23 @@ function handleResize(newW: number, newH: number, newDpr: number): void {
   const vpY = H * cfg.vpYRatio;
   const bw  = Math.max(1, W * cfg.backRatio);
   const cs  = cfg.cols > 0 ? bw / cfg.cols : bw;
-  _rows     = cfg.rows > 0 ? cfg.rows : Math.max(1, Math.round((H * camZoom) / cs) - 4);
-  const bh  = _rows * cs;
+    // When rows=0: auto-calculate from height so back wall scales with viewport (proper cuboid at any size).
+  // _rows     = cfg.rows > 0 ? cfg.rows : Math.max(1, Math.round(H / cs) - 4); 
+  // for (let i = 5; i <= 0; i = i - 0.1) {
+  //   _rows = cfg.rows > 0 ? cfg.rows : Math.max(1, Math.round(H / cs) - i);
+  //   console.log(_rows);
+  //   console.log(i);
+  // }
+  // _rows     = cfg.rows > 0 ? cfg.rows : Math.max(1, Math.round(H * cfg.backRatio / cs*1.6));
+  // _rows     = cfg.rows > 0 ? cfg.rows : Math.max(1, Math.round((H * camZoom) / cs) - 0.1);
+    // Back wall ≈ 60 % of viewport height so floor + ceiling remain visible (proper box).
+    // _rows = cfg.rows > 0 ? cfg.rows : Math.max(1, Math.round(H * 0.99 / cs)-0.15);
+    // _rows = cfg.rows > 0 ? cfg.rows : Math.max(1, Math.round(H / cs) - 0.4);
+    _rows = cfg.rows > 0 ? cfg.rows : Math.max(1, Math.round(H * cfg.backRatio / cs*1.4922)-0.105);
+  //  _rows = cfg.rows > 0 ? cfg.rows : Math.max(1, Math.round(H * 0.99 / cs)-0);
+  //  _rows = cfg.rows > 0 ? cfg.rows : Math.max(1, Math.round(H * 0.99 / cs)-99);
+
+    const bh  = _rows * cs;
   bx1 = vpX - bw / 2; bx2 = vpX + bw / 2;
   by1 = vpY - bh / 2; by2 = vpY + bh / 2;
   updateFaceCounts();
@@ -241,19 +256,15 @@ function updateFaceCounts(): void {
   floorX2 = W;
   floorY  = H;
 
-  // Floor vanishing point: intersection of left edge (bx1,by2)→(0,H) and right edge (bx2,by2)→(W,H).
-  // All floor fan lines MUST pass through this point for correct 90° angles.
+  // Single vanishing point (1-point room): floor + ceiling depth lines share it → corners read as a real box.
+  // Intersection of (bx1,by2)→(0,H) and (bx2,by2)→(W,H).
   const tFloor = (bx1 - bx2) / (W + bx1 - bx2);
   vpFloorX = bx1 * (1 - tFloor);
   vpFloorY = by2 + tFloor * (H - by2);
+  vpCeilX  = vpFloorX;
+  vpCeilY  = vpFloorY;
 
-  // Ceiling vanishing point: symmetric to floor for proper 90° box (mirror across center).
-  const vpX = W * cfg.vpXRatio;
-  const vpY = H * cfg.vpYRatio;
-  vpCeilX  = vpX;
-  vpCeilY  = 2 * vpY - vpFloorY;
-
-  // Ceiling front edge: use vpCeil so all ceiling lines converge for correct perspective.
+  // Ceiling front edge (y known before VP projection).
   ceilY  = by1 - ceilH;
   ceilX1 = ceilingFrontX(bx1);
   ceilX2 = ceilingFrontX(bx2);

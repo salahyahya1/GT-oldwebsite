@@ -302,8 +302,10 @@
    </div>
 </div> -->
    <!-- ── Perspective box + scroll-zoom ── -->
-<!-- <div #boxSection class="relative w-full">
-  <div class="sticky top-0 h-[500vh] w-full flex items-center justify-center bg-black">
+
+
+     <div #boxSection class="relative w-full">
+  <div class="sticky top-0 h-[1000vh] w-full flex items-center justify-center bg-black">
     <div class="relative"
       [style.width]="'gridContainer.ContainerWidth'  | translate"
       [style.height]="'gridContainer.ContainerHeight' | translate">
@@ -369,10 +371,223 @@
   </div>
   <div class="absolute  w-full h-full">
    <div class="relative">
+    <div id="introScreen" class="relative h-screen w-full">
+      <div id="introScreen-content-section" class="h-screen w-full bg-black flex flex-col items-center justify-center absolute">
+        <div class="introScreen-content overflow-hidden flex flex-col items-center justify-center h-full w-full absolute">
+          <p class="text-white text-9xl font-bold uppercase introScreen-text1">Welcome</p>
+          <p class="text-white text-9xl font-bold uppercase introScreen-text2 absolute">to</p>
+          <div class="introScreen-logo absolute">
+            <img src="./website materials/logos/mainlogo.png" alt="logo" class="w-full h-full">
+          </div>
+        </div>
+        <div class="introScreen-indicator absolute bottom-0 h-[17%] w-full">
+    <div class="flex items-start justify-center h-full ">
+    <p class="text-white text-2xl font-bold uppercase animate-bounce">scroll down</p> 
+    </div>
+        </div>
+      </div>
+      <div id="introScreen-counter-section" class="absolute w-full h-screen bg-transparent flex items-center justify-center overflow-hidden">
+    
+        <!-- 3-column grid: left cards | center title | right cards -->
+        <div class="w-full h-full grid grid-cols-[1fr_280px_1fr] gap-6 px-10 py-8 items-center max-w-[1400px] mx-auto">
+    
+          <!-- ── LEFT COLUMN ── -->
+          <div class="flex flex-col gap-6 h-full justify-center">
+    
+            <!-- Card 1: +100 Partners -->
+            <div class="hud-card-anim flex-1 p-5 relative overflow-hidden rounded-sm bg-[#0d0d0d] border border-[rgba(255,140,0,0.3)]
+              before:content-[''] before:absolute before:w-[14px] before:h-[14px] before:border-[#ff8c00] before:border-t-2 before:border-l-2 before:z-10 before:-top-px before:-left-px
+              after:content-[''] after:absolute after:w-[14px] after:h-[14px] after:border-[#ff8c00] after:border-t-2 after:border-r-2 after:z-10 after:-top-px after:-right-px">
+              <span class="absolute -bottom-px -left-px w-[14px] h-[14px] border-[#ff8c00] border-b-2 border-l-2"></span>
+              <span class="absolute -bottom-px -right-px w-[14px] h-[14px] border-[#ff8c00] border-b-2 border-r-2"></span>
+              <div class="flex items-start justify-between h-full">
+                <div class="flex flex-col justify-between h-full">
+                  <div>
+                    <p class="text-[clamp(2.5rem,4.5vw,5rem)] font-black leading-none text-[#ccff00] tracking-[-2px] font-['Arial_Black',Impact,sans-serif] [text-shadow:0_0_20px_rgba(200,255,0,0.5)]"
+                       data-target="100" data-prefix="+">+0</p>
+                    <p class="text-[0.7rem] font-extrabold tracking-[0.18em] text-white uppercase mt-1 leading-[1.4]">PARTNERS</p>
+                  </div>
+                  <!-- Dashboard SVG -->
+                  <div class="mt-3 flex-1 flex flex-col justify-end">
+                    <p class="text-[0.55rem] font-bold tracking-[0.18em] text-[#ff8c00] uppercase mb-1">SCRIPT SEARCHING</p>
+                    <svg id="hud-chart-partners" viewBox="0 0 200 90" class="w-full" fill="none">
+                      <line x1="0" y1="72" x2="200" y2="72" stroke="#ff8c00" stroke-width="0.4" stroke-opacity="0.3"/>
+                      <line x1="0" y1="50" x2="200" y2="50" stroke="#ff8c00" stroke-width="0.4" stroke-opacity="0.3"/>
+                      <line x1="0" y1="28" x2="200" y2="28" stroke="#ff8c00" stroke-width="0.4" stroke-opacity="0.3"/>
+                      <rect x="8"  y="55" width="7" height="17" fill="#ff8c00" opacity="0.7" rx="1"/>
+                      <rect x="22" y="40" width="7" height="32" fill="#ff8c00" opacity="0.7" rx="1"/>
+                      <rect x="36" y="48" width="7" height="24" fill="#ff8c00" opacity="0.5" rx="1"/>
+                      <rect x="50" y="32" width="7" height="40" fill="#ff8c00" opacity="0.7" rx="1"/>
+                      <rect x="64" y="44" width="7" height="28" fill="#ff8c00" opacity="0.5" rx="1"/>
+                      <rect x="78" y="38" width="7" height="34" fill="#ff8c00" opacity="0.7" rx="1"/>
+                      <rect x="92" y="52" width="7" height="20" fill="#ff8c00" opacity="0.5" rx="1"/>
+                      <rect x="106" y="30" width="7" height="42" fill="#ff8c00" opacity="0.7" rx="1"/>
+                      <rect x="120" y="42" width="7" height="30" fill="#ff8c00" opacity="0.5" rx="1"/>
+                      <rect x="134" y="35" width="7" height="37" fill="#ff8c00" opacity="0.7" rx="1"/>
+                      <rect x="148" y="48" width="7" height="24" fill="#ff8c00" opacity="0.5" rx="1"/>
+                      <rect x="162" y="28" width="7" height="44" fill="#ff8c00" opacity="0.7" rx="1"/>
+                      <rect x="176" y="40" width="7" height="32" fill="#ff8c00" opacity="0.5" rx="1"/>
+                      <polyline id="hud-partners-line" points="11,52 25,36 39,44 53,28 67,40 81,34 95,48 109,26 123,38 137,31 151,44 165,24 179,36" stroke="#c8ff00" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+                      <circle cx="11" cy="52" r="2" fill="#c8ff00"/>
+                      <circle cx="109" cy="26" r="2.5" fill="#c8ff00"/>
+                      <circle cx="179" cy="36" r="2" fill="#c8ff00"/>
+                    </svg>
+                    <div class="flex gap-4 mt-2">
+                      <span class="text-[0.45rem] tracking-widest text-[rgba(255,140,0,0.7)] font-mono border border-[rgba(255,140,0,0.4)] py-[2px] px-[6px] rounded-sm">DB ACTIVE</span>
+                      <span class="text-[0.45rem] tracking-widest text-[rgba(255,140,0,0.7)] font-mono border border-[rgba(255,140,0,0.4)] py-[2px] px-[6px] rounded-sm">MNT D</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+    
+            <!-- Card 3: +20 Years of Experience -->
+            <div class="hud-card-anim flex-1 p-5 relative overflow-hidden rounded-sm bg-[#0d0d0d] border border-[rgba(255,140,0,0.3)]
+              before:content-[''] before:absolute before:w-[14px] before:h-[14px] before:border-[#ff8c00] before:border-t-2 before:border-l-2 before:z-10 before:-top-px before:-left-px
+              after:content-[''] after:absolute after:w-[14px] after:h-[14px] after:border-[#ff8c00] after:border-t-2 after:border-r-2 after:z-10 after:-top-px after:-right-px">
+              <span class="absolute -bottom-px -left-px w-[14px] h-[14px] border-[#ff8c00] border-b-2 border-l-2"></span>
+              <span class="absolute -bottom-px -right-px w-[14px] h-[14px] border-[#ff8c00] border-b-2 border-r-2"></span>
+              <div class="flex items-start gap-4 h-full">
+                <div class="flex flex-col justify-between h-full min-w-[120px]">
+                  <div>
+                    <p class="text-[clamp(2.5rem,4.5vw,5rem)] font-black leading-none text-[#ccff00] tracking-[-2px] font-['Arial_Black',Impact,sans-serif] [text-shadow:0_0_20px_rgba(200,255,0,0.5)]"
+                       data-target="20" data-prefix="+">+0</p>
+                    <p class="text-[0.7rem] font-extrabold tracking-[0.18em] text-white uppercase mt-1 leading-[1.4]">YEARS OF<br>EXPERIENCE</p>
+                  </div>
+                </div>
+                <!-- Bar chart SVG -->
+                <div class="flex-1 flex flex-col justify-center h-full">
+                  <p class="text-[0.55rem] font-bold tracking-[0.18em] text-[#ff8c00] uppercase mb-2">PROJECT PERFORMANCE</p>
+                  <svg id="hud-chart-years" viewBox="0 0 160 85" class="w-full" fill="none">
+                    <text x="0" y="12" fill="#ff8c00" font-size="7" font-family="monospace">115.77</text>
+                    <rect class="hud-bar" x="38" y="4"  width="110" height="8" rx="1" fill="#ff8c00" opacity="0.8"/>
+                    <text x="0" y="27" fill="#ff8c00" font-size="7" font-family="monospace">110.52</text>
+                    <rect class="hud-bar" x="38" y="19" width="105" height="8" rx="1" fill="#ff8c00" opacity="0.7"/>
+                    <text x="0" y="42" fill="#ff8c00" font-size="7" font-family="monospace">88.59</text>
+                    <rect class="hud-bar" x="38" y="34" width="83"  height="8" rx="1" fill="#ff8c00" opacity="0.6"/>
+                    <text x="0" y="57" fill="#ff8c00" font-size="7" font-family="monospace">83.72</text>
+                    <rect class="hud-bar" x="38" y="49" width="79"  height="8" rx="1" fill="#ff8c00" opacity="0.5"/>
+                    <text x="0" y="72" fill="#ff8c00" font-size="7" font-family="monospace">90.18</text>
+                    <rect class="hud-bar" x="38" y="64" width="86"  height="8" rx="1" fill="#ff8c00" opacity="0.65"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+    
+          </div>
+    
+          <!-- ── CENTER COLUMN ── -->
+          <div class="flex items-center justify-center h-full">
+            <div class="relative p-6">
+              <!-- Corner brackets for center title box -->
+              <span class="absolute w-5 h-5 top-0 left-0 border-t-2 border-l-2 border-[#ff8c00]"></span>
+              <span class="absolute w-5 h-5 top-0 right-0 border-t-2 border-r-2 border-[#ff8c00]"></span>
+              <span class="absolute w-5 h-5 bottom-0 left-0 border-b-2 border-l-2 border-[#ff8c00]"></span>
+              <span class="absolute w-5 h-5 bottom-0 right-0 border-b-2 border-r-2 border-[#ff8c00]"></span>
+              <p id="hud-center-title" class="text-white font-black uppercase text-center leading-tight tracking-[0.08em] text-[clamp(1.8rem,3vw,2.8rem)]">
+                NUMBERS<br>SPEAK<br>LOUDER<br>THAN<br>WORDS
+              </p>
+            </div>
+          </div>
+    
+          <!-- ── RIGHT COLUMN ── -->
+          <div class="flex flex-col gap-6 h-full justify-center">
+    
+            <!-- Card 2: 25 Countries -->
+            <div class="hud-card-anim flex-1 p-5 relative overflow-hidden rounded-sm bg-[#0d0d0d] border border-[rgba(255,140,0,0.3)]
+              before:content-[''] before:absolute before:w-[14px] before:h-[14px] before:border-[#ff8c00] before:border-t-2 before:border-l-2 before:z-10 before:-top-px before:-left-px
+              after:content-[''] after:absolute after:w-[14px] after:h-[14px] after:border-[#ff8c00] after:border-t-2 after:border-r-2 after:z-10 after:-top-px after:-right-px">
+              <span class="absolute -bottom-px -left-px w-[14px] h-[14px] border-[#ff8c00] border-b-2 border-l-2"></span>
+              <span class="absolute -bottom-px -right-px w-[14px] h-[14px] border-[#ff8c00] border-b-2 border-r-2"></span>
+              <div class="flex items-start justify-between h-full">
+                <div class="flex flex-col justify-between h-full">
+                  <div>
+                    <p class="text-[clamp(2.5rem,4.5vw,5rem)] font-black leading-none text-[#ccff00] tracking-[-2px] font-['Arial_Black',Impact,sans-serif] [text-shadow:0_0_20px_rgba(200,255,0,0.5)]"
+                       data-target="25">0</p>
+                    <p class="text-[0.7rem] font-extrabold tracking-[0.18em] text-white uppercase mt-1 leading-[1.4]">COUNTRIES</p>
+                  </div>
+                </div>
+                <!-- Globe SVG -->
+                <svg id="hud-globe" viewBox="0 0 100 100" class="w-28 h-28" fill="none">
+                  <circle cx="50" cy="50" r="44" stroke="#ff8c00" stroke-width="1.2" stroke-opacity="0.5"/>
+                  <circle id="hud-globe-ring" cx="50" cy="50" r="44"
+                    stroke="#ff8c00" stroke-width="2"
+                    stroke-dasharray="276.46" stroke-dashoffset="229.4"
+                    stroke-linecap="round"
+                    transform="rotate(-90 50 50)"/>
+                  <ellipse cx="50" cy="50" rx="44" ry="20" stroke="#ff8c00" stroke-width="0.8" stroke-opacity="0.35"/>
+                  <ellipse cx="50" cy="50" rx="44" ry="36" stroke="#ff8c00" stroke-width="0.8" stroke-opacity="0.25"/>
+                  <ellipse cx="50" cy="50" rx="18" ry="44" stroke="#ff8c00" stroke-width="0.8" stroke-opacity="0.35"/>
+                  <ellipse cx="50" cy="50" rx="36" ry="44" stroke="#ff8c00" stroke-width="0.8" stroke-opacity="0.25"/>
+                  <path id="hud-globe-land" d="M28 34 Q35 28 44 30 Q50 26 56 30 Q62 28 66 34 Q70 40 66 46 Q62 52 56 50 Q50 54 44 50 Q36 52 30 46 Q24 40 28 34Z" fill="#ff8c00" fill-opacity="0.25" stroke="#ff8c00" stroke-width="0.6"/>
+                  <path id="hud-globe-land2" d="M38 56 Q44 52 50 54 Q56 52 60 58 Q62 64 58 68 Q52 72 46 68 Q40 64 38 58Z" fill="#ff8c00" fill-opacity="0.2" stroke="#ff8c00" stroke-width="0.6"/>
+                  <text x="72" y="18" fill="#ff8c00" font-size="7" font-family="monospace" font-weight="bold">17%</text>
+                </svg>
+              </div>
+            </div>
+    
+            <!-- Card 4: +40K Dev Hours / +100M Transactions -->
+            <div class="hud-card-anim flex-1 p-5 relative overflow-hidden rounded-sm bg-[#0d0d0d] border border-[rgba(255,140,0,0.3)]
+              before:content-[''] before:absolute before:w-[14px] before:h-[14px] before:border-[#ff8c00] before:border-t-2 before:border-l-2 before:z-10 before:-top-px before:-left-px
+              after:content-[''] after:absolute after:w-[14px] after:h-[14px] after:border-[#ff8c00] after:border-t-2 after:border-r-2 after:z-10 after:-top-px after:-right-px">
+              <span class="absolute -bottom-px -left-px w-[14px] h-[14px] border-[#ff8c00] border-b-2 border-l-2"></span>
+              <span class="absolute -bottom-px -right-px w-[14px] h-[14px] border-[#ff8c00] border-b-2 border-r-2"></span>
+              <div class="flex flex-col justify-between h-full">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <p class="text-[clamp(2.5rem,4.5vw,5rem)] font-black leading-none text-[#ccff00] tracking-[-2px] font-['Arial_Black',Impact,sans-serif] [text-shadow:0_0_20px_rgba(200,255,0,0.5)]"
+                       data-target="40" data-suffix="K">+0K</p>
+                    <p class="text-[0.7rem] font-extrabold tracking-[0.18em] text-white uppercase mt-1 leading-[1.4]">DEVELOPMENT<br>HOURS</p>
+                  </div>
+                  <!-- Dot-matrix grid SVG -->
+                  <svg id="hud-dotgrid" viewBox="0 0 80 60" class="w-20 h-16" fill="none">
+                    <g id="hud-dots" fill="#ff8c00">
+                      <circle cx="8"  cy="8"  r="2" opacity="0.9"/>  <circle cx="20" cy="8"  r="2" opacity="0.8"/>  <circle cx="32" cy="8"  r="2" opacity="0.7"/>  <circle cx="44" cy="8"  r="2" opacity="0.9"/>  <circle cx="56" cy="8"  r="2" opacity="0.6"/>  <circle cx="68" cy="8"  r="2" opacity="0.8"/>
+                      <circle cx="8"  cy="18" r="2" opacity="0.7"/>  <circle cx="20" cy="18" r="2" opacity="0.9"/>  <circle cx="32" cy="18" r="2" opacity="0.8"/>  <circle cx="44" cy="18" r="2" opacity="0.6"/>  <circle cx="56" cy="18" r="2" opacity="0.9"/>  <circle cx="68" cy="18" r="2" opacity="0.7"/>
+                      <circle cx="8"  cy="28" r="2" opacity="0.8"/>  <circle cx="20" cy="28" r="2" opacity="0.6"/>  <circle cx="32" cy="28" r="2" opacity="0.9"/>  <circle cx="44" cy="28" r="2" opacity="0.8"/>  <circle cx="56" cy="28" r="2" opacity="0.7"/>  <circle cx="68" cy="28" r="2" opacity="0.9"/>
+                      <circle cx="8"  cy="38" r="2" opacity="0.6"/>  <circle cx="20" cy="38" r="2" opacity="0.8"/>  <circle cx="32" cy="38" r="2" opacity="0.7"/>  <circle cx="44" cy="38" r="2" opacity="0.9"/>  <circle cx="56" cy="38" r="2" opacity="0.8"/>  <circle cx="68" cy="38" r="2" opacity="0.6"/>
+                      <circle cx="8"  cy="48" r="2" opacity="0.9"/>  <circle cx="20" cy="48" r="2" opacity="0.7"/>  <circle cx="32" cy="48" r="2" opacity="0.8"/>  <circle cx="44" cy="48" r="2" opacity="0.6"/>  <circle cx="56" cy="48" r="2" opacity="0.9"/>  <circle cx="68" cy="48" r="2" opacity="0.7"/>
+                    </g>
+                    <line x1="8" y1="8" x2="20" y2="18" stroke="#ff8c00" stroke-width="0.5" opacity="0.4"/>
+                    <line x1="32" y1="8" x2="44" y2="18" stroke="#ff8c00" stroke-width="0.5" opacity="0.4"/>
+                    <line x1="56" y1="8" x2="56" y2="18" stroke="#ff8c00" stroke-width="0.5" opacity="0.4"/>
+                    <line x1="20" y1="18" x2="32" y2="28" stroke="#ff8c00" stroke-width="0.5" opacity="0.4"/>
+                    <line x1="44" y1="18" x2="44" y2="28" stroke="#ff8c00" stroke-width="0.5" opacity="0.4"/>
+                    <line x1="68" y1="28" x2="56" y2="38" stroke="#ff8c00" stroke-width="0.5" opacity="0.4"/>
+                  </svg>
+                </div>
+                <!-- Second stat -->
+                <div class="border-t border-[rgba(255,140,0,0.25)] pt-3 mt-2">
+                  <p class="text-[clamp(2.5rem,4.5vw,5rem)] font-black leading-none text-[#ccff00] tracking-[-2px] font-['Arial_Black',Impact,sans-serif] [text-shadow:0_0_20px_rgba(200,255,0,0.5)]"
+                     data-target="100" data-suffix="M" data-prefix="+">+0M</p>
+                  <p class="text-[0.7rem] font-extrabold tracking-[0.18em] text-white uppercase mt-1 leading-[1.4]">MILLION TRANSACTIONS</p>
+                </div>
+              </div>
+            </div>
+    
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="section2" class="h-screen w-full">
+      <div class="section2-content h-full w-full flex items-center justify-center">
+<div class="section2-content-text-left">
+  <p class="text-9xl font-extrabold text-white scale-150 section2-content-text-left-text1">MORE </p>
+  <p class="text-8xl font-extrabold text-white scale-110 section2-content-text-left-text2">THAN</p>
+</div>
+<div id="moc1-container">
+  <img src="./website materials/mocups/moc1.png" alt="moc1" class="w-full h-full object-cover">
+</div>
+<div class="section2-content-text-right">
+  <p class="text-9xl font-extrabold text-white scale-150">TECH</p>
+</div>
+      </div>
+    </div>
   </div>
 </div>
 </div>
-</div> -->
+</div> 
+
     <!-- CSS 3D version (coexists for comparison) -->
     <!-- <app-gt-css-perspective-box #cssPerspBox
       [minorPerMajor]=" 'box.minorPerMajor'      | translate"
@@ -795,4 +1010,4 @@
 </div> -->
  <!-- <app-ourparteners></app-ourparteners> -->
 <!-- <app-footer></app-footer> -->
- 
+<!-- <app-our-divisions></app-our-divisions> -->

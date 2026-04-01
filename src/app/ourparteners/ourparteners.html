@@ -1,18 +1,6 @@
-<!-- <div class="absolute h-[260px] w-full overflow-hidden bg-black">
-    <app-slider-indicator
-      dir="left"
-      class="absolute left-6 top-1/2 -translate-y-1/2"
-      (navigate)="onPrev()"
-    ></app-slider-indicator>
-  
-    <app-slider-indicator
-      dir="right"
-      class="absolute right-6 top-1/2 -translate-y-1/2"
-      (navigate)="onNext()"
-    ></app-slider-indicator>
-  </div>  -->
+<!-- <app-grand-3d-card [heroMode]="true" [showControls]="false" /> -->
 
-   <div id="section8" #section8 class="bg-[#282828] h-[100vh] w-full grid grid-cols-12 grid-rows-12 gap-0.5 text-white overflow-hidden"
+   <div id="section8" #section8 class="bg-[#282828] h-screen w-full grid grid-cols-12 grid-rows-12 gap-0.5 text-white overflow-hidden"
   style="text-align: center;">
   <div class="col-start-2 col-span-10 row-start-2 row-span-1 flex items-center justify-start gap-8">
       <p id="section8Text1" class="text-8xl font-extrabold uppercase">Our
@@ -48,4 +36,64 @@
           }
       </div>
   </div>
+  <div class="partner-container2 col-start-2 col-span-10 row-start-5 row-span-6 flex flex-col gap-4">
+      <div id="logosRow4"
+          class=" flex justify-center items-center  gap-6  col-start-2 col-span-10 row-start-5 row-span-2 ">
+          @for (partner of partners1; track partner.id) {
+            <div class="mini-card p-4">
+              <img src="{{ partner.image }}" class="h-16 w-28 filter grayscale hover:grayscale-0 transition duration-300">
+            </div>
+          }
+      </div>
+      <div id="logosRow5"
+          class="flex justify-center items-center  gap-6   col-start-2 col-span-10 row-start-7 row-span-2 ">
+          @for (partner of partners2; track partner.id) {
+            <div class="mini-card p-4">
+              <img src="{{ partner.image }}" class="h-16 w-28 filter grayscale hover:grayscale-0 transition duration-300">
+            </div>
+          }
+      </div>
+  </div>
+  <div class="partner-container3 col-start-2 col-span-10 row-start-5 row-span-6 flex flex-col gap-4">
+    <div id="logosRow6"
+      class=" flex justify-center items-center  gap-6  col-start-2 col-span-10 row-start-5 row-span-2 ">
+      @for (partner of partners3; track partner.id) {
+        <div class="mini-card p-4">
+          <img src="{{ partner.image }}" class="h-16 w-28 filter grayscale hover:grayscale-0 transition duration-300">
+        </div>
+      }
+    </div>
+    <div id="logosRow7"
+      class="flex justify-center items-center  gap-6   col-start-2 col-span-10 row-start-7 row-span-2 ">
+      @for (partner of partners4; track partner.id) {
+        <div class="mini-card p-4">
+          <img src="{{ partner.image }}" class="h-16 w-28 filter grayscale hover:grayscale-0 transition duration-300">
+        </div>
+      }
+    </div>
+  </div>
+<div class="relative mx-auto h-[260px] w-full" style="    grid-row-start: 9;
+grid-column-start: 2;
+grid-column-end: 12;
+">
+  <div class="absolute h-full  bottom-0 w-full overflow-hidden">
+    <app-slider-indicator
+      dir="left"
+      [size]="95"
+      [iconSize]="95"
+      class="absolute left-6 top-1/2 -translate-y-1/2"
+      (navigate)="onPrev()"
+      [style.visibility]="currentSlide === 0 ? 'hidden' : 'visible'"
+    ></app-slider-indicator>
+  
+    <app-slider-indicator
+      dir="right"
+      [size]="95"
+      [iconSize]="95"
+      class="absolute right-6 top-1/2 -translate-y-1/2"
+      (navigate)="onNext()"
+      [style.visibility]="currentSlide === totalSlides ? 'hidden' : 'visible'"
+    ></app-slider-indicator>
+  </div> 
+</div>
 </div>
