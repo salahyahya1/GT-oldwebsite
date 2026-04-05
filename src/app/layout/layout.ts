@@ -14,7 +14,7 @@ import { rotate } from 'three/src/nodes/utils/RotateNode.js';
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [Footer, GtPerspectiveBox, GtCssPerspectiveBox, GtGlassCard, TranslatePipe, SliderIndicatorComponent, Ourparteners, GtGridBackground, OurDivisions],
+  imports: [Footer, GtPerspectiveBox, GtGlassCard, TranslatePipe, SliderIndicatorComponent, Ourparteners, GtGridBackground, OurDivisions],
   templateUrl: './layout.html',
   styleUrls: ['./layout.css'],
 })
@@ -29,6 +29,7 @@ export class Layout implements AfterViewInit, OnDestroy {
   private scrollTriggerInstance: any;
   private scrollTriggerInstance2: any;
   private scrollTriggerInstance3: any;
+  private scrollTriggerInstance4: any;
   private async loadGsap(): Promise<void> {
     if (this.gsap) return; // لو محمل قبل كده متحملش تاني
     
@@ -51,7 +52,10 @@ export class Layout implements AfterViewInit, OnDestroy {
   private async bootstrapScrollAnimations(): Promise<void> {
     await this.initIntroScreen();
     await this.section2Animation();
-    this.ScrollTrigger?.refresh(true);
+    await this.section3Animation();
+    await this.section4Animation();
+    // this.ScrollTrigger?.refresh(true);
+    this.initScrollZoom();
     this.perspBox.setCamera(3, 0, 0);
   }
 
@@ -219,51 +223,194 @@ console.log(splitText4.chars);
       start:   '10% top',
       markers: true,
       id:      'section2pin',
-      end:     '80% bottom',
+      end:     '40% bottom',
       // id:'section2tl',
       anticipatePin: 1,
       pin:     true,
       scrub:   true,
       pinSpacing: true,
       invalidateOnRefresh: true,
+      onLeave:()=>{
+        this.gsap.to('#moc1-container img', {
+          y: 500, duration: 1, ease: 'power2.inOut',
+        });
+      },
+      onEnterBack:()=>{
+
+        this.gsap.set('#moc1-container img', {
+         x: 0,
+        });        this.gsap.to('#moc1-container img', {
+          y: 0, x: 0, duration: 1, ease: 'power2.inOut',
+        });
+      }
     },
   });
   this.scrollTriggerInstance3 = section2tl.scrollTrigger;
   section2tl.fromTo(splitText2.chars, {
-   x:-50,  y: 100, opacity: 0,
+   x:50,  y: 100, opacity: 0,
   }, {
-   x:-120, y: -70, opacity: 1, duration: 1, stagger: 0.05, ease: 'power2.inOut',
+   x:0, y: -70, opacity: 1, duration: 1, stagger: 0.05, ease: 'power2.inOut',
   });
   section2tl.fromTo(splitText3.chars, {
-    y: 100, opacity: 0, x:70,
+    y: 100, opacity: 0, x:50,
   }, {
-    y: -60, opacity: 1, x:-10, duration: 1, stagger: 0.05, ease: 'power2.inOut',
+    y: -60, opacity: 1, x:0, duration: 1, stagger: 0.05, ease: 'power2.inOut',
   });
-  this.gsap.set('#moc1-container img', { scale: 1.7 ,x:-30});
   section2tl.fromTo('#moc1-container img', {
-    y: 100, opacity: 0, rotate: 0,
+    y: 500, opacity: 0, rotate: 0,
   }, {
-    y: -20, opacity: 1, rotate: 20, duration: 2, ease: 'power2.inOut',
-  oncomplete:()=>{
+    y: -35, opacity: 1, rotate: 17, duration: 2, ease: 'power2.inOut',
+    onComplete:()=>{
+  this.gsap.fromTo('#moc1-container', {
+    // y: 100, opacity: 0, rotate: 0,
+    y: 10,
+  }, {
+    y: 20,
+    duration: 0.3,
+    yoyo: true,
+    repeat: 5,
+    ease: 'power1.inOut'
+  })},
+  onReverseComplete:()=>{
     this.gsap.fromTo('#moc1-container', {
-      // y: 100, opacity: 0, rotate: 0,
       y: 20,
     }, {
-      y: -20,
+      y: 10,
       duration: 0.3,
       yoyo: true,
       repeat: 5,
       ease: 'power1.inOut'
-      // y: 30, opacity: 1, rotate: 20, duration: 2, ease: 'power2.inOut',
-    });
-  }
+    })}
   },'<+=0.5');
-  
+
   section2tl.fromTo(splitText4.chars, {
-    y: 200, x:0, opacity: 0,
+    y: 200, x:50, opacity: 0,
   }, {
-    y: 100, x:80, opacity: 1, duration: 1, stagger: 0.05, ease: 'power2.inOut',
+    y: 100, x:-60, opacity: 1, duration: 1, stagger: 0.05, ease: 'power2.inOut',
   });
+  section2tl.fromTo('.section2-content-text-left-text1',{
+    x:0
+  },{x:700, duration: 1, ease: 'power2.inOut'})
+  section2tl.fromTo('.section2-content-text-left-text2',{
+    x:0
+  },{x:650, duration: 1, ease: 'power2.inOut'})
+  section2tl.fromTo('.section2-content-text-right > p',{
+    x:0
+  },{x:-600, duration: 1, ease: 'power2.inOut'})
+  section2tl.fromTo('#moc1-container img', {
+     rotate: 17,
+  }, {
+     rotate: 0, duration: 2, ease: 'power2.inOut',
+  },'<+=0.5');
+}
+//--------------------------------------------------------//
+private async section3Animation(): Promise<void> {
+  await this.loadGsap();
+  const splitTextToLines    = new this.SplitText('.section3-content-text', { type: 'lines' });
+console.log(splitTextToLines.lines);
+  const section3tl =  this.gsap.timeline({
+    scrollTrigger: {
+      trigger: this.boxSection.nativeElement,
+      // pinnedContainer: this.boxSection.nativeElement,
+      start:   '20% top',
+      markers: true,
+      id:      'section3pin',
+      end:     '60% bottom',
+      // id:'section2tl',
+      anticipatePin: 1,
+      pin:     true,
+      scrub:   true,
+      pinSpacing: true,
+      invalidateOnRefresh: true,
+      // toggleActions: 'play none reverse none',
+      // onLeave:()=>{
+      //   this.gsap.to('#moc1-container img', {
+      //     y: 430, duration: 0.7, ease: 'power2.inOut',
+      //   });
+      // },
+    onleaveback:()=>{
+      this.gsap.to('#moc1-container img', {
+        x: 0, duration: 0.7, ease: 'power2.inOut',
+      });
+    },
+      // onEnterBack:()=>{
+      //   this.gsap.to('#moc1-container img', {
+      //     y: 0, duration: 0.7, ease: 'power2.inOut',
+      //   });
+      // }
+    },
+  });
+  this.scrollTriggerInstance4 = section3tl.scrollTrigger;
+  section3tl.fromTo('#moc1-container img', {
+    rotate: 0,
+  }, {
+  rotate: -15, duration: 1.6, ease: 'power2.inOut',
+  });
+  section3tl.fromTo('#moc1-container img', {
+  x: 0,
+ }, {
+  x: -305, duration: 1.6, ease: 'power2.inOut',
+ },'<');
+
+ section3tl.fromTo('#moc1-container img', {
+  rotate: -15,
+ }, {
+  rotate: 0, duration: 1.6, ease: 'power2.inOut',
+ },'<+0.5');
+// this.gsap.set('.section3-content-text',{y:500})
+section3tl.fromTo(splitTextToLines.lines, {opacity: 0 ,filter: 'blur(20px)', x: 500}, {opacity: 1,filter: 'blur(0px)', x: 0, duration: 1, stagger: 0.1, ease: 'power2.inOut'},'<');
+section3tl.fromTo(splitTextToLines.lines, { y: 300}, {y: 0, duration: 1, stagger: 0.01, ease: 'power2.inOut'},'<+0.5');
+
+// section3tl.fromTo(splitTextToLines.lines, {opacity: 0, x: -200 ,y:500}, {opacity: 1, y: 0, duration: 1, stagger: 0.05, ease: 'power2.inOut'});
+}
+//--------------------------------------------------------//
+private async section4Animation(): Promise<void> {
+  await this.loadGsap();
+  const splitText5    = new this.SplitText('.mission', { type: 'chars' });
+console.log(splitText5.chars);
+  const section4tl =  this.gsap.timeline({
+    scrollTrigger: {  
+      trigger: this.boxSection.nativeElement,
+      // pinnedContainer: this.boxSection.nativeElement,
+      start:   '30% top',
+      markers: true,
+      id:      'section4pin',
+      end:     '60% bottom',
+      // id:'section2tl',
+      anticipatePin: 1,
+      pin:     true,
+      scrub:   true,
+      pinSpacing: true,
+      invalidateOnRefresh: true,
+      // toggleActions: 'play none reverse none',
+      // onLeave:()=>{
+      //   this.gsap.to('#moc1-container img', {
+      //     y: 430, duration: 0.7, ease: 'power2.inOut',
+      //   });
+      // },
+ } });
+  this.scrollTriggerInstance4 = section4tl.scrollTrigger;
+section4tl.fromTo(splitText5.chars, {filter: 'blur(20px)',visibility: 'hidden' ,opacity: 0},{filter: 'blur(0px)', visibility: 'visible', opacity: 1, duration: 1, stagger: 0.1, ease: 'power2.inOut'},'<');
+section4tl.fromTo('.mission-svg', {visibility: 'hidden' ,opacity: 0}, {visibility: 'visible', opacity: 1, duration: 1, ease: 'power2.inOut'},'>');
+section4tl.fromTo('.dots', {visibility: 'hidden' ,opacity: 0}, {visibility: 'visible', opacity: 1, duration: 1, ease: 'power2.inOut'},'<');
+section4tl.fromTo('.mission-text', {y:400},{y:0, duration: 1, ease: 'power2.inOut'},'>');
+section4tl.fromTo('.mission-text', {y:0},{y:-400, opacity: 0, filter: 'blur(20px)', duration: 1, ease: 'power2.inOut'},'>');
+section4tl.fromTo('.mission', {y:0 ,rotate: 0},{y:-10, rotateX: 90, duration: 1, ease: 'power2.inOut'},'>');
+section4tl.fromTo('.vision', {y:20 ,rotateX: -90},{y:0, rotateX: 0, duration: 1, ease: 'power2.inOut'},'<+0.25');
+section4tl.to('.mission-svg',{rotateY: -90, duration: 1, ease: 'power2.inOut'},'<+0.25');
+section4tl.fromTo('.vision-svg',{rotateY: -90},{rotateY: 0, duration: 1, ease: 'power2.inOut'},'<+0.25');
+section4tl.fromTo('.vision-text', {y:400},{y:0, duration: 1, ease: 'power2.inOut'},'<');
+section4tl.fromTo('.vision-text', {y:0},{y:-400, opacity: 0, filter: 'blur(20px)', duration: 1, ease: 'power2.inOut'});
+section4tl.to('.vision-svg',{rotateY: -90, duration: 1, ease: 'power2.inOut'},'<+0.25');
+section4tl.fromTo('.values-svg',{rotateY: -90},{rotateY: 0, duration: 1, ease: 'power2.inOut'},'<+0.25');
+section4tl.fromTo('.vision', {y:0 ,rotate: 0},{y:-10, rotateX: 90, duration: 1, ease: 'power2.inOut'},'>');
+section4tl.fromTo('.values', {y:20 ,rotateX: -90},{y:0, rotateX: 0, duration: 1, ease: 'power2.inOut'},'<+0.25');
+section4tl.fromTo('.card1', {y:600},{y:0, duration: 1, ease: 'power2.inOut'},'>');
+section4tl.fromTo('.card1', {scale:1},{scale:0.8 ,opacity: 0, filter: 'blur(10px)', duration: 1, ease: 'power2.inOut'});
+section4tl.fromTo('.card2', {y:600},{y:0, duration: 1, ease: 'power2.inOut'},'<+0.25');
+section4tl.fromTo('.card2', {scale:1},{scale:0.8 ,opacity: 0, filter: 'blur(10px)', duration: 1, ease: 'power2.inOut'});
+section4tl.fromTo('.card3', {y:600},{y:0, duration: 1, ease: 'power2.inOut'},'<+0.25');
+// section4tl.fromTo('.card3', {scale:1},{scale:0.8 ,opacity: 0, filter: 'blur(10px)', duration: 1, ease: 'power2.inOut'});
 }
 //--------------------------------------------------------//
   private async initScrollZoom(): Promise<void> {
@@ -273,8 +420,9 @@ console.log(splitText4.chars);
 
     this.scrollTriggerInstance = this.ScrollTrigger.create({
       trigger: this.boxSection.nativeElement,
-      start:   '80% top',
-      // markers: true,
+      start:   '40% top',
+      markers: true,
+      id:      'scrollZoom',
       end:     'bottom 100%',
       scrub:   0.5,
       onUpdate: (self: any) => {
@@ -288,5 +436,6 @@ console.log(splitText4.chars);
     this.scrollTriggerInstance?.kill();
     this.scrollTriggerInstance2?.kill();
     this.scrollTriggerInstance3?.kill();
+    this.scrollTriggerInstance4?.kill();
   }
 }

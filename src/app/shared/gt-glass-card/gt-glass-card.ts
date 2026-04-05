@@ -10,8 +10,8 @@ import { Component, Input } from '@angular/core';
 export class GtGlassCard {
   /** Outer corner radius in pixels. Inner radii are derived from this. */
   // @Input({ transform: numberAttribute }) radius = 34;
-@Input() width = '331px';
-@Input() height = '152px';
+@Input() width = '100%';
+@Input() height = '100%';
 @Input() borderRadius = '8px';
 
   // get innerRadius(): number {
