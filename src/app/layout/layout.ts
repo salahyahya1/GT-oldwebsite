@@ -91,7 +91,7 @@ export class Layout implements AfterViewInit, OnDestroy {
     scrollTrigger: {
       trigger: this.boxSection.nativeElement,
       start:   'top top',
-      end:     '61% bottom',
+      end:     '70% bottom',
       scrub:   true,
       id:      'initpin',
       snap:    'labels',
@@ -220,7 +220,7 @@ console.log(splitText4.chars);
     scrollTrigger: {
       trigger: this.boxSection.nativeElement,
       // pinnedContainer: this.boxSection.nativeElement,
-      start:   '10% top',
+      start:   '15.4% top',
       markers: true,
       id:      'section2pin',
       end:     '40% bottom',
@@ -232,7 +232,7 @@ console.log(splitText4.chars);
       invalidateOnRefresh: true,
       onLeave:()=>{
         this.gsap.to('#moc1-container img', {
-          y: 500, duration: 1, ease: 'power2.inOut',
+          y: 600, duration: 1, ease: 'power2.inOut',
         });
       },
       onEnterBack:()=>{
@@ -290,13 +290,13 @@ console.log(splitText4.chars);
   });
   section2tl.fromTo('.section2-content-text-left-text1',{
     x:0
-  },{x:700, duration: 1, ease: 'power2.inOut'})
+  },{x:850, duration: 1, ease: 'power2.inOut'})
   section2tl.fromTo('.section2-content-text-left-text2',{
     x:0
-  },{x:650, duration: 1, ease: 'power2.inOut'})
+  },{x:800, duration: 1, ease: 'power2.inOut'})
   section2tl.fromTo('.section2-content-text-right > p',{
     x:0
-  },{x:-600, duration: 1, ease: 'power2.inOut'})
+  },{x:-750, duration: 1, ease: 'power2.inOut'})
   section2tl.fromTo('#moc1-container img', {
      rotate: 17,
   }, {
@@ -312,10 +312,10 @@ console.log(splitTextToLines.lines);
     scrollTrigger: {
       trigger: this.boxSection.nativeElement,
       // pinnedContainer: this.boxSection.nativeElement,
-      start:   '20% top',
+      start:   '30.5% top',
       markers: true,
       id:      'section3pin',
-      end:     '60% bottom',
+      end:     '80% bottom',
       // id:'section2tl',
       anticipatePin: 1,
       pin:     true,
@@ -372,10 +372,10 @@ console.log(splitText5.chars);
     scrollTrigger: {  
       trigger: this.boxSection.nativeElement,
       // pinnedContainer: this.boxSection.nativeElement,
-      start:   '30% top',
+      start:   '46% top',
       markers: true,
       id:      'section4pin',
-      end:     '60% bottom',
+      end:     '91% bottom',
       // id:'section2tl',
       anticipatePin: 1,
       pin:     true,
@@ -388,6 +388,9 @@ console.log(splitText5.chars);
       //     y: 430, duration: 0.7, ease: 'power2.inOut',
       //   });
       // },
+      onLeave:()=>{
+        this.gsap.to('.section5-content', {y: 300 ,opacity: 0, duration: 1, ease: 'power2.inOut'});
+      },
  } });
   this.scrollTriggerInstance4 = section4tl.scrollTrigger;
 section4tl.fromTo(splitText5.chars, {filter: 'blur(20px)',visibility: 'hidden' ,opacity: 0},{filter: 'blur(0px)', visibility: 'visible', opacity: 1, duration: 1, stagger: 0.1, ease: 'power2.inOut'},'<');
@@ -420,16 +423,23 @@ section4tl.fromTo('.card3', {y:600},{y:0, duration: 1, ease: 'power2.inOut'},'<+
 
     this.scrollTriggerInstance = this.ScrollTrigger.create({
       trigger: this.boxSection.nativeElement,
-      start:   '40% top',
+      start:   '61% top',
       markers: true,
       id:      'scrollZoom',
-      end:     'bottom 100%',
+      end:     '85% bottom',
       scrub:   0.5,
       onUpdate: (self: any) => {
         const zoom = ZOOM_START + (ZOOM_END - ZOOM_START) * self.progress;
         this.perspBox.setCamera(zoom, 0, 0);
       },
+    onEnter:()=>{
+      this.gsap.fromTo('.section5-content',{y: 300 ,opacity: 0}, {y: 0, opacity: 1, duration: 1, ease: 'power2.inOut'});
+    },
+    onEnterBack:()=>{
+      this.gsap.to('.section5-content', {y: 300 ,opacity: 0, duration: 1, ease: 'power2.inOut'});
+    }
     });
+
   }
 
   ngOnDestroy(): void {
