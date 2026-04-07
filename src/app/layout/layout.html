@@ -305,13 +305,13 @@
 
 
      <div #boxSection class="relative w-full">
-  <div class="sticky top-0 h-[650vh] w-full flex items-center justify-center bg-black">
+  <div id="boxSection-content" class="sticky top-0 h-[700vh] w-full flex items-center justify-center bg-black">
     <div class="relative"
-      [style.width]="'gridContainer.ContainerWidth'  | translate"
+      [style.width]="'gridContainer.ContainerWidth'   | translate"
       [style.height]="'gridContainer.ContainerHeight' | translate">
     <app-gt-perspective-box #perspBox
-      [minorPerMajor]=" 'box.minorPerMajor'      | translate"
-      [backgroundColor]="  'box.backgroundColor'   | translate"
+      [minorPerMajor]=" 'box.minorPerMajor'         | translate"
+      [backgroundColor]="  'box.backgroundColor'    | translate"
       [lineColor]="        'box.lineColor'          | translate"
   
       [thinLineWidth]="    'box.thinLineWidth'      | translate"
@@ -595,7 +595,7 @@ row-start-6 row-span-7 overflow-hidden">
           [height]="'100%'"
           [borderRadius]="'28px'"
           class="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2
-                 w-full max-w-5xl h-[65vh] px-4 sm:px-6">
+                 w-full max-w-6xl h-[70vh] px-4 sm:px-6">
 
           <div class="flex flex-col h-full overflow-hidden">
             <div class="ps-8 lg:ps-12 lg:pt-12 pt-8 pe-0 pb-0 relative">
@@ -612,7 +612,7 @@ row-start-6 row-span-7 overflow-hidden">
    OUR VALUES
  </h2>
 </div>
-<div class="flex flex-row">
+<div class="flex flex-row justify-center items-center h-full">
   <div class="w-[40%] flex flex-col justify-center items-center gap-2 p-8 lg:p-12 pe-0
                          shrink-0">
               
@@ -692,33 +692,33 @@ row-start-6 row-span-7 overflow-hidden">
               </div>
             </div>
 
-            <div class="w-[60%] flex flex-col justify-center px-10 lg:px-14 py-4 gap-6 relative">
+            <div class="w-[60%] flex flex-col justify-center px-10 lg:px-14 gap-6 relative h-[45%]">
               <div class="mission-text absolute">
-                <p class="text-white/75 text-[15px] uppercase leading-[1.75] tracking-wide m-0">
+                <p class="text-white/75 text-[20px] uppercase leading-[1.75] tracking-wide m-0">
                   TO DELIVER IMPACTFUL DIGITAL SOLUTIONS THAT EMPOWER BUSINESSES
                   TO EXCEL IN A COMPETITIVE GLOBAL MARKET.
                 </p>
-                <p class="text-white/75 text-[15px] uppercase leading-[1.75] tracking-wide m-0">
+                <p class="text-white/75 text-[20px] uppercase leading-[1.75] tracking-wide m-0">
                   BY FOCUSING ON COLLABORATION, QUALITY, AND ADAPTABILITY, WE AIM
                   TO BE A TRUSTED PARTNER FOR OUR CLIENTS, HELPING THEM LEVERAGE
                   TECHNOLOGY TO DRIVE SUSTAINABLE GROWTH AND ENHANCE EFFICIENCY.
                 </p>
-                <p class="text-white/75 text-[15px] uppercase leading-[1.75] tracking-wide m-0">
+                <p class="text-white/75 text-[20px] uppercase leading-[1.75] tracking-wide m-0">
                   AT GRAND TECHNOLOGY, SUCCESS MEANS DELIVERING MEASURABLE RESULTS
                   THAT TRANSFORM BUSINESSES FOR THE BETTER.
                 </p>
               </div>
               <div class="vision-text absolute">
-                <p class="text-white/75 text-[15px] uppercase leading-[1.75] tracking-wide m-0">
+                <p class="text-white/75 text-[20px] uppercase leading-[1.75] tracking-wide m-0">
                   TO DELIVER IMPACTFUL DIGITAL SOLUTIONS THAT EMPOWER BUSINESSES
                   TO EXCEL IN A COMPETITIVE GLOBAL MARKET.
                 </p>
-                <p class="text-white/75 text-[15px] uppercase leading-[1.75] tracking-wide m-0">
+                <p class="text-white/75 text-[20px] uppercase leading-[1.75] tracking-wide m-0">
                   BY FOCUSING ON COLLABORATION, QUALITY, AND ADAPTABILITY, WE AIM
                   TO BE A TRUSTED PARTNER FOR OUR CLIENTS, HELPING THEM LEVERAGE
                   TECHNOLOGY TO DRIVE SUSTAINABLE GROWTH AND ENHANCE EFFICIENCY.
                 </p>
-                <p class="text-white/75 text-[15px] uppercase leading-[1.75] tracking-wide m-0">
+                <p class="text-white/75 text-[20px] uppercase leading-[1.75] tracking-wide m-0">
                   AT GRAND TECHNOLOGY, SUCCESS MEANS DELIVERING MEASURABLE RESULTS
                   THAT TRANSFORM BUSINESSES FOR THE BETTER.
                 </p>
@@ -729,7 +729,7 @@ row-start-6 row-span-7 overflow-hidden">
                   المشكلة كانت: h-full بدون ارتفاع محدد للأب + نفس موضع الـ absolute
                   → ارتفاع 0 والكروت تنهار. الحل: min-h على الحاوية + h-auto للكرت.
                 -->
-                <div class="relative mt-24 w-full min-h-[min(50vh,22rem)] shrink-0">
+                <div class="relative w-full min-h-[min(50vh,22rem)] shrink-0 text-[20px]">
                   <div class="card1 bg-white rounded-2xl shadow-lg absolute left-1/2 top-0 z-10 w-[90%] max-w-xl -translate-x-1/2 flex flex-col justify-center items-center gap-3 p-10 sm:p-12">
                     <p class="title text-center text-black text-2xl font-bold">Lorem ipsum dolor sit amet</p>
                     <p class="desc text-center text-black/80">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -758,7 +758,7 @@ row-start-6 row-span-7 overflow-hidden">
         <P>GRAND</P>
         <P>BEGINNING</P>
         <P>FOUNDED IN</P>
-        <P class="text-[10vw] font-bold text-amber-600">2005 </P>
+        <P class="text-[30vw] text-center font-bold text-amber-600">2005 </P>
         <p class="section5-desc text-6xl">WITH A SMALL TEAM AND A BIG BELIEF: THAT TECHNOLOGY COULD RESHAPE THE WORLD. FROM THOSE FIRST LINES OF CODE, GRAND GREW—CROSSING BORDERS, TRANSFORMING INDUSTRIES, AND CHANGING LIVES—INTO SOMETHING FAR GREATER THAN JUST TECH.</p>
       </div>
     </div>
@@ -868,6 +868,7 @@ row-start-6 row-span-7 overflow-hidden">
               <h1>Name</h1>
         </div> 
       </div> -->
+      <!-- -------------------------------partenares----------------------------- -->
       <!-- <div class="products-container h-screen w-full bg-black flex flex-col items-center justify-center">
         <div class="product1 bg-red-400 w-full h-full">
           <div class="product1-content">

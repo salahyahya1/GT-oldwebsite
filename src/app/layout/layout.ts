@@ -56,7 +56,7 @@ export class Layout implements AfterViewInit, OnDestroy {
     await this.section4Animation();
     // this.ScrollTrigger?.refresh(true);
     this.initScrollZoom();
-    this.perspBox.setCamera(3, 0, 0);
+    this.perspBox.setCamera(1.2, 0, 0);
   }
 
 
@@ -196,7 +196,7 @@ export class Layout implements AfterViewInit, OnDestroy {
   // 7) Dot matrix pop in
   if (dots.length) {
     introScreenTl.to(dots, {
-      scale: 1, opacity: 1, duration: 0.5, stagger: 0.03, ease: 'back.out(1.7)',
+      scale: 1, opacity: 1, duration: 0.5, stagger: 0.03, ease: 'back.out(1.3)',
     }, 'counterSectionIn+=0.5');
   }
   introScreenTl.addLabel('enddots');
@@ -220,7 +220,7 @@ console.log(splitText4.chars);
     scrollTrigger: {
       trigger: this.boxSection.nativeElement,
       // pinnedContainer: this.boxSection.nativeElement,
-      start:   '15.4% top',
+      start:   '14.3% top',
       markers: true,
       id:      'section2pin',
       end:     '40% bottom',
@@ -228,6 +228,7 @@ console.log(splitText4.chars);
       anticipatePin: 1,
       pin:     true,
       scrub:   true,
+      snap:    'labels',
       pinSpacing: true,
       invalidateOnRefresh: true,
       onLeave:()=>{
@@ -251,11 +252,13 @@ console.log(splitText4.chars);
   }, {
    x:0, y: -70, opacity: 1, duration: 1, stagger: 0.05, ease: 'power2.inOut',
   });
+  section2tl.addLabel('Text1In');
   section2tl.fromTo(splitText3.chars, {
     y: 100, opacity: 0, x:50,
   }, {
     y: -60, opacity: 1, x:0, duration: 1, stagger: 0.05, ease: 'power2.inOut',
   });
+  section2tl.addLabel('Text2In');
   section2tl.fromTo('#moc1-container img', {
     y: 500, opacity: 0, rotate: 0,
   }, {
@@ -282,12 +285,13 @@ console.log(splitText4.chars);
       ease: 'power1.inOut'
     })}
   },'<+=0.5');
-
+  section2tl.addLabel('ImgIn');
   section2tl.fromTo(splitText4.chars, {
     y: 200, x:50, opacity: 0,
   }, {
     y: 100, x:-60, opacity: 1, duration: 1, stagger: 0.05, ease: 'power2.inOut',
   });
+  section2tl.addLabel('Text3In');
   section2tl.fromTo('.section2-content-text-left-text1',{
     x:0
   },{x:850, duration: 1, ease: 'power2.inOut'})
@@ -312,7 +316,7 @@ console.log(splitTextToLines.lines);
     scrollTrigger: {
       trigger: this.boxSection.nativeElement,
       // pinnedContainer: this.boxSection.nativeElement,
-      start:   '30.5% top',
+      start:   '28.6% top',
       markers: true,
       id:      'section3pin',
       end:     '80% bottom',
@@ -320,6 +324,7 @@ console.log(splitTextToLines.lines);
       anticipatePin: 1,
       pin:     true,
       scrub:   true,
+      snap:    'labels',
       pinSpacing: true,
       invalidateOnRefresh: true,
       // toggleActions: 'play none reverse none',
@@ -357,6 +362,7 @@ console.log(splitTextToLines.lines);
  }, {
   rotate: 0, duration: 1.6, ease: 'power2.inOut',
  },'<+0.5');
+ section3tl.addLabel('Phone Move');
 // this.gsap.set('.section3-content-text',{y:500})
 section3tl.fromTo(splitTextToLines.lines, {opacity: 0 ,filter: 'blur(20px)', x: 500}, {opacity: 1,filter: 'blur(0px)', x: 0, duration: 1, stagger: 0.1, ease: 'power2.inOut'},'<');
 section3tl.fromTo(splitTextToLines.lines, { y: 300}, {y: 0, duration: 1, stagger: 0.01, ease: 'power2.inOut'},'<+0.5');
@@ -372,13 +378,14 @@ console.log(splitText5.chars);
     scrollTrigger: {  
       trigger: this.boxSection.nativeElement,
       // pinnedContainer: this.boxSection.nativeElement,
-      start:   '46% top',
+      start:   '43% top',
       markers: true,
       id:      'section4pin',
       end:     '91% bottom',
       // id:'section2tl',
       anticipatePin: 1,
       pin:     true,
+      snap:    'labels',
       scrub:   true,
       pinSpacing: true,
       invalidateOnRefresh: true,
@@ -396,47 +403,54 @@ console.log(splitText5.chars);
 section4tl.fromTo(splitText5.chars, {filter: 'blur(20px)',visibility: 'hidden' ,opacity: 0},{filter: 'blur(0px)', visibility: 'visible', opacity: 1, duration: 1, stagger: 0.1, ease: 'power2.inOut'},'<');
 section4tl.fromTo('.mission-svg', {visibility: 'hidden' ,opacity: 0}, {visibility: 'visible', opacity: 1, duration: 1, ease: 'power2.inOut'},'>');
 section4tl.fromTo('.dots', {visibility: 'hidden' ,opacity: 0}, {visibility: 'visible', opacity: 1, duration: 1, ease: 'power2.inOut'},'<');
-section4tl.fromTo('.mission-text', {y:400},{y:0, duration: 1, ease: 'power2.inOut'},'>');
-section4tl.fromTo('.mission-text', {y:0},{y:-400, opacity: 0, filter: 'blur(20px)', duration: 1, ease: 'power2.inOut'},'>');
+section4tl.fromTo('.mission-text', {y:500},{y:20, duration: 1, ease: 'power2.inOut'},'>');
+section4tl.addLabel('missionTextIn');
+section4tl.fromTo('.mission-text', {y:20},{y:-500, opacity: 0, filter: 'blur(20px)', duration: 1, ease: 'power2.inOut'},'>');
 section4tl.fromTo('.mission', {y:0 ,rotate: 0},{y:-10, rotateX: 90, duration: 1, ease: 'power2.inOut'},'>');
 section4tl.fromTo('.vision', {y:20 ,rotateX: -90},{y:0, rotateX: 0, duration: 1, ease: 'power2.inOut'},'<+0.25');
 section4tl.to('.mission-svg',{rotateY: -90, duration: 1, ease: 'power2.inOut'},'<+0.25');
 section4tl.fromTo('.vision-svg',{rotateY: -90},{rotateY: 0, duration: 1, ease: 'power2.inOut'},'<+0.25');
-section4tl.fromTo('.vision-text', {y:400},{y:0, duration: 1, ease: 'power2.inOut'},'<');
-section4tl.fromTo('.vision-text', {y:0},{y:-400, opacity: 0, filter: 'blur(20px)', duration: 1, ease: 'power2.inOut'});
+section4tl.fromTo('.vision-text', {y:500},{y:20, duration: 1, ease: 'power2.inOut'},'<');
+section4tl.addLabel('visionTextIn');
+section4tl.fromTo('.vision-text', {y:20},{y:-500, opacity: 0, filter: 'blur(20px)', duration: 1, ease: 'power2.inOut'});
 section4tl.to('.vision-svg',{rotateY: -90, duration: 1, ease: 'power2.inOut'},'<+0.25');
 section4tl.fromTo('.values-svg',{rotateY: -90},{rotateY: 0, duration: 1, ease: 'power2.inOut'},'<+0.25');
 section4tl.fromTo('.vision', {y:0 ,rotate: 0},{y:-10, rotateX: 90, duration: 1, ease: 'power2.inOut'},'>');
 section4tl.fromTo('.values', {y:20 ,rotateX: -90},{y:0, rotateX: 0, duration: 1, ease: 'power2.inOut'},'<+0.25');
 section4tl.fromTo('.card1', {y:600},{y:0, duration: 1, ease: 'power2.inOut'},'>');
+section4tl.addLabel('card1In');
 section4tl.fromTo('.card1', {scale:1},{scale:0.8 ,opacity: 0, filter: 'blur(10px)', duration: 1, ease: 'power2.inOut'});
 section4tl.fromTo('.card2', {y:600},{y:0, duration: 1, ease: 'power2.inOut'},'<+0.25');
+section4tl.addLabel('card2In');
 section4tl.fromTo('.card2', {scale:1},{scale:0.8 ,opacity: 0, filter: 'blur(10px)', duration: 1, ease: 'power2.inOut'});
 section4tl.fromTo('.card3', {y:600},{y:0, duration: 1, ease: 'power2.inOut'},'<+0.25');
+section4tl.addLabel('card3In');
 // section4tl.fromTo('.card3', {scale:1},{scale:0.8 ,opacity: 0, filter: 'blur(10px)', duration: 1, ease: 'power2.inOut'});
 }
 //--------------------------------------------------------//
   private async initScrollZoom(): Promise<void> {
     await this.loadGsap();
-    const ZOOM_START = 3.0;
+    const ZOOM_START = 1.2;
     const ZOOM_END   = 1.0;
 
     this.scrollTriggerInstance = this.ScrollTrigger.create({
       trigger: this.boxSection.nativeElement,
-      start:   '61% top',
+      start:   '45% top',
       markers: true,
       id:      'scrollZoom',
       end:     '85% bottom',
       scrub:   0.5,
       onUpdate: (self: any) => {
-        const zoom = ZOOM_START + (ZOOM_END - ZOOM_START) * self.progress;
+        const t = self.progress;
+        const eased = t * t * (3 - 2 * t); // smoothstep
+        const zoom = ZOOM_START + (ZOOM_END - ZOOM_START) * eased;
         this.perspBox.setCamera(zoom, 0, 0);
       },
     onEnter:()=>{
       this.gsap.fromTo('.section5-content',{y: 300 ,opacity: 0}, {y: 0, opacity: 1, duration: 1, ease: 'power2.inOut'});
     },
     onEnterBack:()=>{
-      this.gsap.to('.section5-content', {y: 300 ,opacity: 0, duration: 1, ease: 'power2.inOut'});
+      // this.gsap.to('.section5-content', {y: 300 ,opacity: 0, duration: 1, ease: 'power2.inOut'});
     }
     });
 
