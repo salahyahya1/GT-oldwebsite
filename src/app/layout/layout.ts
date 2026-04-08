@@ -1,18 +1,15 @@
 import { Component, AfterViewInit, ViewChild, ElementRef, OnDestroy, inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { Footer } from "./footer/footer";
 import { GtPerspectiveBox } from '../shared/gt-perspective-box/gt-perspective-box';
 import { GtCssPerspectiveBox } from '../shared/gt-css-perspective-box/gt-css-perspective-box';
 import { GtGlassCard } from '../shared/gt-glass-card/gt-glass-card';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SliderIndicatorComponent } from '../shared/slider-indicator/slider-indicator';
-import { GtGridBackground } from "../shared/gt-grid-background/gt-grid-background";
-import { OurDivisions } from "../our-divisions/our-divisions";
 
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [Footer, GtPerspectiveBox, GtGlassCard, TranslatePipe, SliderIndicatorComponent, GtGridBackground, OurDivisions],
+  imports: [GtPerspectiveBox, GtGlassCard, TranslatePipe, SliderIndicatorComponent],
   templateUrl: './layout.html',
   styleUrls: ['./layout.css'],
 })

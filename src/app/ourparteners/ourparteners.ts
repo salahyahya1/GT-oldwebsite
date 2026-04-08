@@ -533,14 +533,13 @@ import { SliderIndicatorComponent } from "../shared/slider-indicator/slider-indi
 import gsap from 'gsap';
 import { SplitText } from 'gsap/SplitText';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Grand3dCard } from "../shared/grand-3d-card/grand-3d-card";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 @Component({
   selector: 'app-ourparteners',
   standalone: true,
-  imports: [SliderIndicatorComponent, Grand3dCard],
+  imports: [SliderIndicatorComponent],
   templateUrl: './ourparteners.html',
   styleUrl: './ourparteners.css',
 })
