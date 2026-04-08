@@ -1,6 +1,7 @@
 import {
   Title
-} from "./chunk-7CPD2I6W.js";
+} from "./chunk-KRJ75J7Q.js";
+import "./chunk-Y2LAFM73.js";
 import {
   HashLocationStrategy,
   Location,
@@ -11,7 +12,6 @@ import {
   PlatformNavigation,
   ViewportScroller
 } from "./chunk-QYFQI75S.js";
-import "./chunk-Y2LAFM73.js";
 import {
   LOCATION_INITIALIZED,
   PlatformLocation

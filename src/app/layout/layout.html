@@ -304,7 +304,7 @@
    <!-- ── Perspective box + scroll-zoom ── -->
 
 
-     <div #boxSection class="relative w-full">
+ <div #boxSection class="relative w-full z-10">
   <div id="boxSection-content" class="sticky top-0 h-[700vh] w-full flex items-center justify-center bg-black">
     <div class="relative"
       [style.width]="'gridContainer.ContainerWidth'   | translate"
@@ -618,67 +618,51 @@ row-start-6 row-span-7 overflow-hidden">
               
 
               <div class="flex items-center gap-1 relative">
-                <!-- <svg class="w-12 h-12 sm:w-14 sm:h-14 shrink-0" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <circle cx="28" cy="28" r="24" stroke="white" stroke-width="1.5" fill="none"/>
-                  <circle cx="28" cy="28" r="18" stroke="white" stroke-width="1.5" fill="none"/>
-                  <circle cx="28" cy="28" r="12" stroke="white" stroke-width="1.5" fill="none"/>
-                  <circle cx="28" cy="28" r="6" stroke="white" stroke-width="1.5" fill="none"/>
-                  <circle cx="28" cy="28" r="3" fill="#f97316"/>
-                  <path d="M50 28 L32 28 M30 26 L28 28 L30 30 M48 24 L50 28 L48 32" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                </svg> -->
+
                 <svg class="mission-svg " width="300" height="200" viewBox="0 0 120 200" fill="none" xmlns="http://www.w3.org/2000/svg">
 
-                  <!-- Target Rings -->
                   <circle cx="80" cy="100" r="60" stroke="white" stroke-width="8"/>
                   <circle cx="80" cy="100" r="44" stroke="white" stroke-width="8"/>
                   <circle cx="80" cy="100" r="28" stroke="white" stroke-width="8"/>
                   <circle cx="80" cy="100" r="10" fill="#ff7a00"/>
                 
-                  <!-- Arrow Shaft -->
                   <line  x1="55" y1="100" x2="150" y2="100"
                         stroke="white"
                         stroke-width="6"
                         stroke-linecap="round"/>
                 
-                  <!-- Arrow Head -->
                   <path d="M230 100 L215 90 L215 95 L200 95 L200 105 L215 105 L215 110 Z" style="transform:translateX(-77px)"
                         fill="white"/>
                 
                 </svg>
                 <svg class="vision-svg absolute" width="300" height="200" viewBox="0 0 120 200" fill="none" xmlns="http://www.w3.org/2000/svg">
 
-                  <!-- Target Rings -->
                   <circle cx="80" cy="100" r="60" stroke="blue" stroke-width="8"/>
                   <circle cx="80" cy="100" r="44" stroke="blue" stroke-width="8"/>
                   <circle cx="80" cy="100" r="28" stroke="blue" stroke-width="8"/>
                   <circle cx="80" cy="100" r="10" fill="#ff7a00"/>
                 
-                  <!-- Arrow Shaft -->
                   <line  x1="55" y1="100" x2="150" y2="100"
                         stroke="blue"
                         stroke-width="6"
                         stroke-linecap="round"/>
                 
-                  <!-- Arrow Head -->
                   <path d="M230 100 L215 90 L215 95 L200 95 L200 105 L215 105 L215 110 Z" style="transform:translateX(-77px)"
                         fill="blue"/>
                 
                 </svg>
                 <svg class="values-svg absolute" width="300" height="200" viewBox="0 0 120 200" fill="none" xmlns="http://www.w3.org/2000/svg">
 
-                  <!-- Target Rings -->
                   <circle cx="80" cy="100" r="60" stroke="white" stroke-width="8"/>
                   <circle cx="80" cy="100" r="44" stroke="white" stroke-width="8"/>
                   <circle cx="80" cy="100" r="28" stroke="white" stroke-width="8"/>
                   <circle cx="80" cy="100" r="10" fill="#ff7a00"/>
                 
-                  <!-- Arrow Shaft -->
                   <line  x1="55" y1="100" x2="150" y2="100"
                         stroke="white"
                         stroke-width="6"
                         stroke-linecap="round"/>
                 
-                  <!-- Arrow Head -->
                   <path d="M230 100 L215 90 L215 95 L200 95 L200 105 L215 105 L215 110 Z" style="transform:translateX(-77px)"
                         fill="white"/>
                 
@@ -724,11 +708,7 @@ row-start-6 row-span-7 overflow-hidden">
                 </p>
               </div>
               <div class="values-text absolute inset-0 flex flex-col">
-                <!--
-                  Cards: كلهم absolute فوق بعض عن قصد (سلسلة GSAP).
-                  المشكلة كانت: h-full بدون ارتفاع محدد للأب + نفس موضع الـ absolute
-                  → ارتفاع 0 والكروت تنهار. الحل: min-h على الحاوية + h-auto للكرت.
-                -->
+              
                 <div class="relative w-full min-h-[min(50vh,22rem)] shrink-0 text-[20px]">
                   <div class="card1 bg-white rounded-2xl shadow-lg absolute left-1/2 top-0 z-10 w-[90%] max-w-xl -translate-x-1/2 flex flex-col justify-center items-center gap-3 p-10 sm:p-12">
                     <p class="title text-center text-black text-2xl font-bold">Lorem ipsum dolor sit amet</p>
@@ -766,6 +746,449 @@ row-start-6 row-span-7 overflow-hidden">
 </div>
 </div>
 </div> 
+<div id="DivisionsSection" class="bg-black overflow-x-hidden">
+    <div class="w-screen px-14 pt-14 pb-6">
+      <p #Title id="Title" class="text-white text-8xl font-extrabold">OUR DIVISIONS</p>
+    </div>
+    <div #Divisions class="Divisions flex flex-nowrap min-w-fit">
+
+
+      <div class="division w-screen h-screen overflow-hidden relative"
+           style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:3fr 2fr; background-color:#FCEE23">
+        <div class="div-logo flex items-center px-16 pt-10">
+          <img src="/website materials/logos/GT LOGOS All Divisions (2)-01.png" class="w-[68%] object-contain drop-shadow-2xl" alt="Logo 1"/>
+        </div>
+        <div class="div-text flex items-start px-16 pb-12 pt-4">
+          <p class="text-white text-[clamp(1.1rem,2vw,2rem)] font-semibold leading-relaxed">Delivering complete telecom and IT solutions from design to support, empowering clients to stay ahead with optimized solutions.</p>
+        </div>
+        <div class="div-img flex items-center justify-center" style="grid-column:2; grid-row:1/3">
+          <img src="/website materials/Divisions/Laptop & Accessories.png" class="w-[92%] h-[92%] object-contain drop-shadow-2xl" alt="Laptop & Accessories"/>
+        </div>
+      </div>
+
+
+      <div class="division w-screen h-screen overflow-hidden relative"
+           style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:3fr 2fr; background-color:#7C3AED">
+        <div class="div-logo flex items-center px-16 pt-10">
+          <img src="/website materials/logos/GT LOGOS All Divisions (2)-02.png" class="w-[68%] object-contain drop-shadow-2xl" alt="Logo 2"/>
+        </div>
+        <div class="div-text flex items-start px-16 pb-12 pt-4">
+          <p class="text-white text-[clamp(1.1rem,2vw,2rem)] font-semibold leading-relaxed">Your growth partner in the digital space. We help brands connect, engage, and grow across digital platforms with measurable impact as we craft marketing solutions.</p>
+        </div>
+        <div class="div-img flex items-center justify-center" style="grid-column:2; grid-row:1/3">
+          <img src="/website materials/Divisions/Rocket & Social Media.png" class="w-[92%] h-[92%] object-contain drop-shadow-2xl" alt="Rocket & Social Media"/>
+        </div>
+      </div>
+
+      <div class="division w-screen h-screen overflow-hidden relative"
+           style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:3fr 2fr; background-color:#FF4444">
+        <div class="div-logo flex items-center px-16 pt-10">
+          <img src="/website materials/logos/GT LOGOS All Divisions (2)-03.png" class="w-[68%] object-contain drop-shadow-2xl" alt="Logo 3"/>
+        </div>
+        <div class="div-text flex items-start px-16 pb-12 pt-4">
+          <p class="text-white text-[clamp(1.1rem,2vw,2rem)] font-semibold leading-relaxed">Your trusted partner in managing content and growing your digital presence.</p>
+        </div>
+        <div class="div-img flex items-center justify-center" style="grid-column:2; grid-row:1/3">
+          <img src="/website materials/Divisions/YouTube Subscribe.png" class="w-[92%] h-[92%] object-contain drop-shadow-2xl" alt="YouTube Subscribe"/>
+        </div>
+      </div>
+
+
+      <div class="division w-screen h-screen overflow-hidden relative"
+           style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:3fr 2fr; background-color:#14B8A6">
+        <div class="div-logo flex items-center px-16 pt-10">
+          <img src="/website materials/logos/GT LOGOS All Divisions (2)-04.png" class="w-[68%] object-contain drop-shadow-2xl" alt="Logo 4"/>
+        </div>
+        <div class="div-text flex items-start px-16 pb-12 pt-4">
+          <p class="text-white text-[clamp(1.1rem,2vw,2rem)] font-semibold leading-relaxed">Grand Entertainment is a specialized company in the field of visual and musical production, adhering to worldwide industry standards.</p>
+        </div>
+        <div class="div-img flex items-center justify-center" style="grid-column:2; grid-row:1/3">
+          <img src="/website materials/Divisions/Music Player.png" class="w-[92%] h-[92%] object-contain drop-shadow-2xl" alt="Music Player"/>
+        </div>
+      </div>
+
+
+      <div class="division w-screen h-screen overflow-hidden relative"
+           style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:3fr 2fr; background-color:#3B82F6">
+        <div class="div-logo flex items-center px-16 pt-10">
+          <img src="/website materials/logos/GT LOGOS All Divisions (2)-05.png" class="w-[68%] object-contain drop-shadow-2xl" alt="Logo 5"/>
+        </div>
+        <div class="div-text flex items-start px-16 pb-12 pt-4">
+          <p class="text-white text-[clamp(1.1rem,2vw,2rem)] font-semibold leading-relaxed">Empowering businesses with tailored outsourcing solutions across IT, finance, HR, and more.</p>
+        </div>
+        <div class="div-img flex items-center justify-center" style="grid-column:2; grid-row:1/3">
+          <img src="/website materials/Divisions/Handshake.png" class="w-[92%] h-[92%] object-contain drop-shadow-2xl" alt="Handshake"/>
+        </div>
+      </div>
+
+
+      <div class="division w-screen h-screen overflow-hidden relative"
+           style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:3fr 2fr; background-color:#84CC16">
+        <div class="div-logo flex items-center px-16 pt-10">
+          <img src="/website materials/logos/GT LOGOS All Divisions (2)-06.png" class="w-[68%] object-contain drop-shadow-2xl" alt="Logo 6"/>
+        </div>
+        <div class="div-text flex items-start px-16 pb-12 pt-4">
+          <p class="text-white text-[clamp(1.1rem,2vw,2rem)] font-semibold leading-relaxed">Empowering businesses with innovative, scalable technology tailored to meet their unique goals and challenges.</p>
+        </div>
+        <div class="div-img flex items-center justify-center" style="grid-column:2; grid-row:1/3">
+          <img src="/website materials/Divisions/Digital Brain.png" class="w-[92%] h-[92%] object-contain drop-shadow-2xl" alt="Digital Brain"/>
+        </div>
+      </div>
+
+
+      <div class="division w-screen h-screen overflow-hidden relative"
+           style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:3fr 2fr; background-color:#FBBF24">
+        <div class="div-logo flex items-center px-16 pt-10">
+          <img src="/website materials/logos/GT LOGOS All Divisions (2)-07.png" class="w-[68%] object-contain drop-shadow-2xl" alt="Logo 7"/>
+        </div>
+        <div class="div-text flex items-start px-16 pb-12 pt-4">
+          <p class="text-white text-[clamp(1.1rem,2vw,2rem)] font-semibold leading-relaxed">Turning bold ideas into reality through strategic consulting, design thinking, and end-to-end innovation management.</p>
+        </div>
+        <div class="div-img flex items-end justify-center" style="grid-column:2; grid-row:1/3">
+          <img src="/website materials/Divisions/Light Bulb Idea.png" class="w-[92%] h-[92%] object-contain drop-shadow-2xl" alt="Light Bulb Idea"/>
+        </div>
+      </div>
+
+
+      <div class="division w-screen h-screen overflow-hidden relative"
+           style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:3fr 2fr; background-color:#B255D4">
+        <div class="div-logo flex items-center px-16 pt-10">
+          <img src="/website materials/logos/GT LOGOS All Divisions (2)-08.png" class="w-[68%] object-contain drop-shadow-2xl" alt="Logo 8"/>
+        </div>
+        <div class="div-text flex items-start px-16 pb-12 pt-4">
+          <p class="text-white text-[clamp(1.1rem,2vw,2rem)] font-semibold leading-relaxed">Bringing the best in mobile entertainment to telecom users worldwide.</p>
+        </div>
+        <div class="div-img flex items-center justify-center" style="grid-column:2; grid-row:1/3">
+          <img src="/website materials/Divisions/Mobile Payment.png" class="w-[92%] h-[92%] object-contain drop-shadow-2xl" alt="Mobile Payment"/>
+        </div>
+      </div>
+
+
+      <div class="division w-screen h-screen overflow-hidden relative"
+           style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:3fr 2fr; background-color:#F59E0B">
+        <div class="div-logo flex items-center px-16 pt-10">
+          <img src="/website materials/logos/GT LOGOS All Divisions (2)-09.png" class="w-[68%] object-contain drop-shadow-2xl" alt="Logo 9"/>
+        </div>
+        <div class="div-text flex items-start px-16 pb-12 pt-4">
+          <p class="text-white text-[clamp(1.1rem,2vw,2rem)] font-semibold leading-relaxed">Grand Retail is a forward-thinking division of Grand Technology, focused on transforming the retail landscape through innovation and strategic growth.</p>
+        </div>
+        <div class="div-img flex items-end justify-end" style="grid-column:2; grid-row:1/3">
+          <img src="/website materials/Divisions/Store Front.png" class="w-[92%] h-[92%] object-contain drop-shadow-2xl" alt="Store Front"/>
+        </div>
+      </div>
+
+    </div>
+</div> 
+<div id="ProductsSection"  class="products-container h-auto w-full bg-white flex flex-col items-start justify-center">
+  <div id="ProductsHeader" class="ms-17 mt-5 mb-7">
+    <p id="ProductsTitle" class="text-black text-[105px] font-bold">OUR PRODUCTS</p>
+   <p id="ProductsDescription" class="text-black max-w-2xl text-start font-bold text-[clamp(2rem,2.2vw,1.75rem)] leading-snug px-6 mt-7">
+    Built to solve, designed to lead—explore the tech-born products that carry Grand Technology's signature of innovation.
+   </p>
+  </div>
+  <div #ProductsContainer class="h-[150vh] w-full flex flex-col"> 
+    <div class="product1 relative w-full h-full min-h-[30%] overflow-hidden
+                bg-gradient-to-br from-[#023d3a] via-[#049186] to-[#0eb89a]">
+
+      <div class="relative z-10 grid h-full w-full grid-cols-12 items-center gap-6 px-6 md:px-10 lg:px-14 overflow-hidden">
+
+        <div class="product1-brand col-span-12 flex flex-col items-center justify-center gap-10 md:col-span-3 md:items-start md:pl-2">
+          <img src="/website materials/products/incentifyLogo.svg" alt="Incentify logo" class=" object-cover h-[90%] w-[90%] drop-shadow-md">
+        </div>
+
+        <!-- عمود 2: الهواتف المتداخلة (~40%) -->
+        <div class="product1-phones relative col-span-12 flex items-start justify-center md:col-span-5 md:h-full md:min-h-[11rem] scale-[1.3] translate-y-[20%] translate-x-[-15%]">
+          <img id="phone-back" src="/website materials/products/incentfy2.png" alt=""
+               class="absolute left-1/2 top-1/2 w-[min(42%,10rem)] scale-[1.3] max-w-[200px] z-50 -translate-x-[-25%] -translate-y-1/2 rotate-[-8deg] object-contain drop-shadow-2xl sm:w-[min(46%,11rem)] md:max-w-[240px]">
+          <img id="phone-front" src="/website materials/products/incentfy1.png" alt="Incentify app screens"
+               class="relative z-10 w-[min(48%,11rem)] max-w-[220px] translate-x-[8%] rotate-[6deg] object-contain drop-shadow-2xl sm:w-[min(52%,12rem)] md:max-w-[260px]">
+        </div>
+
+        <!-- عمود 3: CTA + نصوص + متاجر التطبيقات (~35%) -->
+        <div class="product1-copy col-span-12 flex flex-col items-center justify-center gap-4 text-center md:col-span-4 md:items-end md:text-left overflow-visible">
+          <a id="KnowMoreBtn" href="#" class="know-more-btn">
+            Know more
+            <span class="know-more-arrows" aria-hidden="true">
+              <span class="know-more-arrow"></span>
+              <span class="know-more-arrow"></span>
+              <span class="know-more-arrow"></span>
+            </span>
+          </a>
+          <h3 class="max-w-md text-3xl font-bold leading-tight text-[#1cd6d6] w-full text-start md:text-4xl lg:text-[3.3rem]">
+            Reward progress<br>Unlock potential
+          </h3>
+          <p id="Product1Description" class="max-w-md text-sm leading-relaxed text-white/90 md:text-base w-full text-center">
+            Reward performance in real time. Incentify tracks tasks, shifts, and productivity—motivating teams with points, bonuses, and digital rewards.
+          </p>
+          <div class="mt-1 flex flex-wrap items-center justify-center gap-4 w-full">
+            <a href="#" id="AppStoreBtn" class="flex h-11 min-w-[8.5rem] items-center justify-center gap-2 rounded-lg bg-black px-4 text-[0.65rem] font-medium text-white ring-1 ring-white/20 hover:bg-neutral-900">
+              <svg class="h-7 w-7 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73.83 1.94 1.48 2.94 1.5-.07 1.05-.85 2.08-1.88 2.72-.94.59-2.04.97-2.99.86.08-1.05.79-2.09 1.93-3.08z"/></svg>
+              <div id="AppStoreText" class="flex items-center justify-center flex-col flex-wrap">
+                <span class="block text-[0.65rem] font-bold opacity-80">Available on the </span>
+                <span  class="block text-[0.75rem] font-semibold opacity-90">App Store</span>
+              </div>
+            </a>
+            <a href="#" id="GooglePlayBtn" class="flex h-11 min-w-[9rem] items-center justify-center gap-2 rounded-lg bg-black px-4 text-[0.65rem] font-medium text-white ring-1 ring-white/20 hover:bg-neutral-900">
+              <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ea4335" d="M3.6 1.87L13.18 12 3.6 22.13A2.08 2.08 0 012 20.46V3.54a2.08 2.08 0 011.6-1.67z"/><path fill="#fbbc04" d="M14.83 12l-1.36 1.55 4.16 3.91L22 12.77V11.23l-4.37-2.69z"/><path fill="#4285f4" d="M14.83 12L22 11.23V3.54a2.08 2.08 0 00-3.24-1.67l-9.17 9.13z"/><path fill="#34a853" d="M17.54 17.46l-12.94-4.85A2.08 2.08 0 012 20.46l12.54-7.31z"/></svg>
+              <span id="GooglePlayText" class="text-left leading-tight"><span class="block text-[0.55rem] font-normal opacity-80">GET IT ON</span>Google Play</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ── Product 2: Brainiacs ── -->
+    <div class="product2 relative w-full h-full overflow-hidden min-h-[30%]"
+         style="background:linear-gradient(135deg,#1a0533 0%,#3b1278 50%,#5a1fa8 100%)">
+
+      <!-- grid خطوط خلفية -->
+      <div class="pointer-events-none absolute inset-0 opacity-[0.12] overflow-hidden"
+           style="background-image:linear-gradient(rgba(255,255,255,.45) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.45) 1px,transparent 1px);background-size:52px 52px;"></div>
+
+      <!-- Know more — أعلى اليمين -->
+      <div class="absolute top-4 -right-5 z-20 overflow-hidden">
+        <a id="KnowMoreBtn2" href="#"
+           class="know-more-btn"
+           style="background:linear-gradient(145deg,#8b5cf6 0%,#6d28d9 60%,#4c1d95 100%);
+                  box-shadow:0 0 0 6px rgba(139,92,246,0.18),0 6px 24px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.15);">
+          Know more
+          <span class="know-more-arrows" aria-hidden="true">
+            <span class="know-more-arrow"></span>
+            <span class="know-more-arrow"></span>
+            <span class="know-more-arrow"></span>
+          </span>
+        </a>
+      </div>
+      <!-- الشبكة الرئيسية: 4 أعمدة -->
+      <div class="relative z-10 grid h-full w-full items-center overflow-hidden"
+           style="grid-template-columns:0.4fr 1.5fr 1.4fr 1.5fr">
+
+        <!-- عمود 1: اللوجو (الروبوت) — يطلع لفوق عند الهوفر -->
+        <div id="p2-robot" class="flex items-center justify-center h-full pt-4 overflow-visible translate-x-[-40%] scale-[1.4]">
+          <img src="/website materials/product logos final/brainiacsCroped.png"
+               alt="Brainiacs robot"
+               class="w-full max-w-[180px] object-contain drop-shadow-2xl" style="max-height: 85%;transform: rotate(-35deg);"/>
+        </div>
+
+        <!-- عمود 2: لوجو النص + وصف + شارات -->
+        <div class="flex flex-col justify-center items-center gap-3 px-4 py-6 h-full">
+          <img id="P2Logo" src="/website materials/product logos final/brainiacsCroped.png"
+               alt="brainiacs logo" class="p2-logo w-[80%] object-contain drop-shadow-lg"/>
+          <p id="Product2Description"
+             class="p2-desc text-white/80 leading-relaxed"
+             style="font-size:clamp(0.82rem,1.3vw,1.05rem); text-align:center">
+            Challenge your mind with games like Wordle and Trivia, earn rewards, and enjoy social gaming with Brainiacs and AI Gilbert!
+          </p>
+          <div class="p2-stores flex flex-wrap gap-2 mt-1">
+            <a id="P2AppStoreBtn" href="#" class="flex h-10 items-center justify-center gap-2 rounded-lg bg-black px-3 text-[0.62rem] font-medium text-white ring-1 ring-white/20">
+              <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73.83 1.94 1.48 2.94 1.5-.07 1.05-.85 2.08-1.88 2.72-.94.59-2.04.97-2.99.86.08-1.05.79-2.09 1.93-3.08z"/></svg>
+              <span class="text-left leading-tight"><span class="block text-[0.5rem] opacity-75">Available on the</span><span id="P2AppStoreText">App Store</span></span>
+            </a>
+            <a id="P2GooglePlayBtn" href="#" class="flex h-10 items-center justify-center gap-2 rounded-lg bg-black px-3 text-[0.62rem] font-medium text-white ring-1 ring-white/20">
+              <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24"><path fill="#ea4335" d="M3.6 1.87L13.18 12 3.6 22.13A2.08 2.08 0 012 20.46V3.54a2.08 2.08 0 011.6-1.67z"/><path fill="#fbbc04" d="M14.83 12l-1.36 1.55 4.16 3.91L22 12.77V11.23l-4.37-2.69z"/><path fill="#4285f4" d="M14.83 12L22 11.23V3.54a2.08 2.08 0 00-3.24-1.67l-9.17 9.13z"/><path fill="#34a853" d="M17.54 17.46l-12.94-4.85A2.08 2.08 0 012 20.46l12.54-7.31z"/></svg>
+              <span class="text-left leading-tight"><span class="block text-[0.5rem] opacity-75">GET IT ON</span><span id="P2GooglePlayText">Google Play</span></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- عمود 3: التلفون -->
+        <div class="flex items-center justify-center h-full overflow-visible">
+          <img id="p2-phone" src="/website materials/products/incentfy1.png"
+               alt="Brainiacs app"
+               class="object-contain drop-shadow-2xl scale-[1.3]"
+               style="height:90%; max-height:360px; width:auto"/>
+        </div>
+
+        <!-- عمود 4: العنوان الكبير -->
+        <div class="flex items-center justify-start h-full px-6 py-6">
+          <h3 id="P2Headline"
+              class="text-white font-bold uppercase leading-[1.05] tracking-tight text-4xl">
+            THE ONLY PLACE<br>WHERE THINKING<br>
+            <span class="text-8xl font-extrabold text-white">IS FUN</span>
+          </h3>
+        </div>
+
+      </div>
+    </div>
+    <!-- ── Product 3: iLibrary ── -->
+    <div class="product3 relative w-full h-full overflow-hidden"
+         style="background:linear-gradient(110deg,#c8c8c8 0%,#d8d8d8 45%,#cfcfcf 100%)">
+
+      <!-- خلفية كتب زخرفية على اليسار -->
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-[42%] overflow-hidden opacity-20"
+           style="background:
+             repeating-linear-gradient(90deg,#8a8a8a 0px,#8a8a8a 22px,transparent 22px,transparent 28px,#9e9e9e 28px,#9e9e9e 48px,transparent 48px,transparent 56px,#767676 56px,#767676 74px,transparent 74px,transparent 80px),
+             linear-gradient(180deg,#afafaf 0%,#9c9c9c 100%)"></div>
+
+      <!-- Know more — أعلى اليمين، بخلفية فاتحة زي الصورة -->
+      <div class="absolute top-4 -right-5 z-20 overflow-hidden">
+        <a id="KnowMoreBtn3" href="#"
+           class="know-more-btn light-btn"
+           style="                  background:linear-gradient(145deg,#f0f0f0 0%,#e0e0e0 100%);
+                  color:#1a1a1a;
+                  box-shadow:0 2px 10px rgba(0,0,0,0.18),inset 0 1px 0 rgba(255,255,255,0.9);
+                  ">
+          Know more
+          <span class="know-more-arrows" aria-hidden="true">
+            <span class="know-more-arrow"></span>
+            <span class="know-more-arrow"></span>
+            <span class="know-more-arrow"></span>
+          </span>
+        </a>
+      </div>
+
+      <!-- الشبكة الرئيسية: تلفون + محتوى -->
+      <div class="relative z-10 grid h-full w-full items-center"
+           style="grid-template-columns:1fr 1.15fr">
+
+        <!-- عمود 1: التلفون — ينزل/يطلع عند الهوفر -->
+        <div class="flex items-end justify-center h-full overflow-visible">
+          <img id="p3-phone"
+               src="/website materials/products/incentfy1.png"
+               alt="iLibrary app"
+               class="object-contain drop-shadow-2xl"
+               style="height:95%; max-height:380px; width:auto; transform:rotate(-8deg) translateX(6%)"/>
+        </div>
+
+        <!-- عمود 2: لوجو + وصف + شارات -->
+        <div class="flex flex-col justify-center items-start gap-4 px-8 py-6 h-full">
+
+          <!-- اللوجو -->
+          <img id="P3Logo"
+               src="/website materials/product logos final/i library .jpg"
+               alt="iLibrary logo"
+               class="object-contain"
+               style="height:auto; max-height:80px; width:auto; max-width:240px"/>
+
+          <!-- الوصف -->
+          <p id="Product3Description"
+             class="leading-relaxed text-[#2c2417]/75"
+             style="font-size:clamp(0.8rem,1.2vw,1rem); max-width:360px">
+            iLibrary gives you access to 70,000+ eBooks with smart features like AI explanations, bookmarks, and translations. Discover new reads, get personal recommendations, and enjoy reading your way.
+          </p>
+
+          <!-- شارات التطبيق -->
+          <div class="flex flex-wrap gap-3 mt-1">
+            <a id="P3AppStoreBtn" href="#"
+               class="flex h-11 min-w-[8.5rem] items-center justify-center gap-2 rounded-lg bg-[#0d0d0d] px-4 font-medium text-white ring-1 ring-black/20 hover:bg-neutral-900">
+              <svg class="h-7 w-7 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73.83 1.94 1.48 2.94 1.5-.07 1.05-.85 2.08-1.88 2.72-.94.59-2.04.97-2.99.86.08-1.05.79-2.09 1.93-3.08z"/></svg>
+              <div class="flex flex-col items-start">
+                <span class="block text-[0.55rem] opacity-75">Available on the</span>
+                <span id="P3AppStoreText" class="block text-[0.72rem] font-semibold">App Store</span>
+              </div>
+            </a>
+            <a id="P3GooglePlayBtn" href="#"
+               class="flex h-11 min-w-[9rem] items-center justify-center gap-2 rounded-lg bg-[#0d0d0d] px-4 font-medium text-white ring-1 ring-black/20 hover:bg-neutral-900">
+              <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24"><path fill="#ea4335" d="M3.6 1.87L13.18 12 3.6 22.13A2.08 2.08 0 012 20.46V3.54a2.08 2.08 0 011.6-1.67z"/><path fill="#fbbc04" d="M14.83 12l-1.36 1.55 4.16 3.91L22 12.77V11.23l-4.37-2.69z"/><path fill="#4285f4" d="M14.83 12L22 11.23V3.54a2.08 2.08 0 00-3.24-1.67l-9.17 9.13z"/><path fill="#34a853" d="M17.54 17.46l-12.94-4.85A2.08 2.08 0 012 20.46l12.54-7.31z"/></svg>
+              <span class="text-left leading-tight">
+                <span class="block text-[0.5rem] opacity-75">GET IT ON</span>
+                <span id="P3GooglePlayText">Google Play</span>
+              </span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+ </div> 
+<!-- ── Our Partners (inlined) ───────────────────────────────────────────── -->
+<div id="section8" #partnersSection
+     class="bg-[#282828] h-screen w-full grid grid-cols-12 grid-rows-12 gap-0.5 text-white overflow-hidden"
+     style="text-align:center">
+
+  <div class="col-start-2 col-span-10 row-start-2 row-span-1 flex items-center justify-start gap-8">
+    <p id="section8Text1" class="text-8xl font-extrabold uppercase">Our Partners</p>
+  </div>
+
+  <div class="col-start-2 col-span-10 row-start-3 mt-12 row-span-1 flex items-start justify-start gap-8">
+    <p id="section8Text2" class="text-2xl font-bold ps-7">Proud to grow with industry leaders</p>
+  </div>
+
+  <!-- Slide 1 -->
+  <div class="partner-container col-start-2 col-span-10 row-start-5 row-span-6 flex flex-col gap-4">
+    <div id="logosRow1" class="flex justify-center items-center gap-6">
+      @for (partner of partners1; track partner.id) {
+        <div class="mini-card p-4">
+          <img [src]="partner.image" class="h-16 w-28 filter grayscale hover:grayscale-0 transition duration-300">
+        </div>
+      }
+    </div>
+    <div id="logosRow2" class="flex justify-center items-center gap-6">
+      @for (partner of partners2; track partner.id) {
+        <div class="mini-card p-4">
+          <img [src]="partner.image" class="h-16 w-28 filter grayscale hover:grayscale-0 transition duration-300">
+        </div>
+      }
+    </div>
+    <div id="logosRow3" class="flex justify-center items-center gap-6">
+      @for (partner of partners3; track partner.id) {
+        <div class="mini-card p-4">
+          <img [src]="partner.image" class="h-16 w-28 filter grayscale hover:grayscale-0 transition duration-300">
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="partner-container2 col-start-2 col-span-10 row-start-5 row-span-6 flex flex-col gap-4">
+    <div id="logosRow4" class="flex justify-center items-center gap-6">
+      @for (partner of partners1; track partner.id) {
+        <div class="mini-card p-4">
+          <img [src]="partner.image" class="h-16 w-28 filter grayscale hover:grayscale-0 transition duration-300">
+        </div>
+      }
+    </div>
+    <div id="logosRow5" class="flex justify-center items-center gap-6">
+      @for (partner of partners2; track partner.id) {
+        <div class="mini-card p-4">
+          <img [src]="partner.image" class="h-16 w-28 filter grayscale hover:grayscale-0 transition duration-300">
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="partner-container3 col-start-2 col-span-10 row-start-5 row-span-6 flex flex-col gap-4">
+    <div id="logosRow6" class="flex justify-center items-center gap-6">
+      @for (partner of partners3; track partner.id) {
+        <div class="mini-card p-4">
+          <img [src]="partner.image" class="h-16 w-28 filter grayscale hover:grayscale-0 transition duration-300">
+        </div>
+      }
+    </div>
+    <div id="logosRow7" class="flex justify-center items-center gap-6">
+      @for (partner of partners4; track partner.id) {
+        <div class="mini-card p-4">
+          <img [src]="partner.image" class="h-16 w-28 filter grayscale hover:grayscale-0 transition duration-300">
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Navigation arrows -->
+  <div class="relative mx-auto h-[260px] w-full"
+       style="grid-row-start:9; grid-column-start:2; grid-column-end:12;">
+    <div class="absolute h-full bottom-0 w-full overflow-hidden">
+      <app-slider-indicator
+        dir="left"
+        [size]="95"
+        [iconSize]="95"
+        class="absolute left-6 top-1/2 -translate-y-1/2"
+        (navigate)="onPartnersPrev()"
+        [style.visibility]="partnersCurrentSlide === 0 ? 'hidden' : 'visible'"
+      ></app-slider-indicator>
+      <app-slider-indicator
+        dir="right"
+        [size]="95"
+        [iconSize]="95"
+        class="absolute right-6 top-1/2 -translate-y-1/2"
+        (navigate)="onPartnersNext()"
+        [style.visibility]="partnersCurrentSlide === partnersTotalSlides ? 'hidden' : 'visible'"
+      ></app-slider-indicator>
+    </div>
+  </div>
+
+</div>
 
 
 <!-- <div id="section2" class="h-screen w-full overflow-hidden">
@@ -787,7 +1210,7 @@ row-start-6 row-span-7 overflow-hidden">
                 row-start-1 row-span-12
                 flex items-center justify-center">
       <img src="./website materials/mocups/moc1.png" alt="moc1"
-           class="w-full h-full object-contain">
+           class="w-full h-full object-cover">
     </div>
 
     <div class="section2-content-text-right relative
@@ -1221,6 +1644,3 @@ row-start-6 row-span-7 overflow-hidden">
 </div> -->
 <!-- <div class="bg-black size-full h-[100vh] flex items-center justify-center relative">
 </div> -->
- <!-- <app-ourparteners></app-ourparteners> -->
-<!-- <app-footer></app-footer> -->
-<!-- <app-our-divisions></app-our-divisions> -->
