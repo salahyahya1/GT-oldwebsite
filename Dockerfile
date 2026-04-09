@@ -26,7 +26,7 @@ FROM node:22.12.0-alpine
 WORKDIR /app
 
 # Copy the build output from the previous stage
-COPY --from=build /app/dist/GT-Website/browser
+COPY --from=build /app/dist/GT-Website/browser /app/dist
 
 # Install a simple HTTP server globally or use express if you prefer
 RUN npm install -g serve
