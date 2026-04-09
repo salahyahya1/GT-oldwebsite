@@ -1,0 +1,68 @@
+========================================
+    BACKGROUND COLORS - HEX CODES
+========================================
+
+Image 1: Laptop & Accessories
+Color: Bright Yellow
+HEX: #FCEE23
+RGB: 252, 238, 35
+
+----------------------------------------
+
+Image 2: Rocket & Social Media
+Color: Deep Purple
+HEX: #7C3AED
+RGB: 124, 58, 237
+
+----------------------------------------
+
+Image 3: YouTube Subscribe
+Color: Coral Red
+HEX: #FF4444
+RGB: 255, 68, 68
+
+----------------------------------------
+
+Image 4: Music Player
+Color: Turquoise/Teal
+HEX: #14B8A6
+RGB: 20, 184, 166
+
+----------------------------------------
+
+Image 5: Handshake
+Color: Bright Blue
+HEX: #3B82F6
+RGB: 59, 130, 246
+
+----------------------------------------
+
+Image 6: Digital Brain
+Color: Lime Green
+HEX: #84CC16
+RGB: 132, 204, 22
+
+----------------------------------------
+
+Image 7: Light Bulb Idea
+Color: Golden Yellow
+HEX: #FBBF24
+RGB: 251, 191, 36
+
+----------------------------------------
+
+Image 8: Mobile Payment
+Color: Magenta Purple
+HEX: #B255D4
+RGB: 178, 85, 212
+
+----------------------------------------
+
+Image 9: Store Front
+Color: Yellow-Orange
+HEX: #F59E0B
+RGB: 245, 158, 11
+
+========================================
+    TOTAL IMAGES: 9
+========================================
