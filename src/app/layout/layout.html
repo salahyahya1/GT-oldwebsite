@@ -305,7 +305,7 @@
 
 
  <div #boxSection class="relative w-full z-10">
-  <div id="boxSection-content" class="sticky top-0 h-[700vh] w-full flex items-center justify-center bg-black">
+  <div id="boxSection-content" class="sticky top-0 h-[750vh] w-full flex items-center justify-center bg-black">
     <div class="relative"
       [style.width]="'gridContainer.ContainerWidth'   | translate"
       [style.height]="'gridContainer.ContainerHeight' | translate">
@@ -376,9 +376,6 @@
         <div class="introScreen-content overflow-hidden flex flex-col items-center justify-center h-full w-full absolute">
           <p class="text-white text-9xl font-bold uppercase introScreen-text1">Welcome</p>
           <p class="text-white text-9xl font-bold uppercase introScreen-text2 absolute">to</p>
-          <div class="introScreen-logo absolute">
-            <img src="./website materials/logos/mainlogo.png" alt="logo" class="w-full h-full">
-          </div>
         </div>
         <div class="introScreen-indicator absolute bottom-0 h-[17%] w-full">
     <div class="flex items-start justify-center h-full ">
@@ -387,12 +384,42 @@
         </div>
       </div>
       <div id="introScreen-counter-section" class="absolute w-full h-screen bg-transparent flex items-center justify-center overflow-hidden">
-  
-        <div class="w-full h-full grid grid-cols-[1fr_280px_1fr] gap-6 px-10 py-8 items-center max-w-[1400px] mx-auto">
+  <div id="intrologocontainer" class="absolute h-full w-full flex items-center justify-center z-10">
+    <div class="introScreen-logo absolute ">
+      <img src="./website materials/logos/mainlogo.png" alt="logo" class="w-full h-full">
+    </div>
+
+    <!-- Left nav labels -->
+    <div class="absolute -left-3 flex flex-col gap-4">
+      <div class="hud-nav-border-left">
+        <a routerLink="/about" class="hud-nav-inner-left">About Us</a>
+      </div>
+      <div class="hud-nav-border-left">
+        <a routerLink="/news" class="hud-nav-inner-left">News</a>
+      </div>
+      <div class="hud-nav-border-left">
+        <a routerLink="/careers" class="hud-nav-inner-left">Careers</a>
+      </div>
+    </div>
+
+    <!-- Right nav labels -->
+    <div class="absolute -right-3 flex flex-col gap-4 items-end">
+      <div class="hud-nav-border-right">
+        <a routerLink="/divisions" class="hud-nav-inner-right">Divisions</a>
+      </div>
+      <div class="hud-nav-border-right">
+        <a routerLink="/partners" class="hud-nav-inner-right">Partners</a>
+      </div>
+      <div class="hud-nav-border-right">
+        <a routerLink="/contact" class="hud-nav-inner-right">Contact us</a>
+      </div>
+    </div>
+  </div>
+        <div id="hud-card-anim-container" class="w-full h-full grid grid-cols-[1fr_280px_1fr] gap-6 px-10 py-8 items-center max-w-[1400px] mx-auto">
     
           <div class="flex flex-col gap-6 h-full justify-center">
     
-            <div class="hud-card-anim flex-1 p-5 relative overflow-hidden rounded-sm bg-[#0d0d0d] border border-[rgba(255,140,0,0.3)]
+            <div id="hud-card-anim1" class="hud-card-anim flex-1 p-5 relative overflow-hidden rounded-sm bg-[#0d0d0d] border border-[rgba(255,140,0,0.3)]
               before:content-[''] before:absolute before:w-[14px] before:h-[14px] before:border-[#ff8c00] before:border-t-2 before:border-l-2 before:z-10 before:-top-px before:-left-px
               after:content-[''] after:absolute after:w-[14px] after:h-[14px] after:border-[#ff8c00] after:border-t-2 after:border-r-2 after:z-10 after:-top-px after:-right-px">
               <span class="absolute -bottom-px -left-px w-[14px] h-[14px] border-[#ff8c00] border-b-2 border-l-2"></span>
@@ -438,7 +465,7 @@
               </div>
             </div>
     
-            <div class="hud-card-anim flex-1 p-5 relative overflow-hidden rounded-sm bg-[#0d0d0d] border border-[rgba(255,140,0,0.3)]
+            <div id="hud-card-anim2" class="hud-card-anim flex-1 p-5 relative overflow-hidden rounded-sm bg-[#0d0d0d] border border-[rgba(255,140,0,0.3)]
               before:content-[''] before:absolute before:w-[14px] before:h-[14px] before:border-[#ff8c00] before:border-t-2 before:border-l-2 before:z-10 before:-top-px before:-left-px
               after:content-[''] after:absolute after:w-[14px] after:h-[14px] after:border-[#ff8c00] after:border-t-2 after:border-r-2 after:z-10 after:-top-px after:-right-px">
               <span class="absolute -bottom-px -left-px w-[14px] h-[14px] border-[#ff8c00] border-b-2 border-l-2"></span>
@@ -488,7 +515,7 @@
     
               <div class="flex flex-col gap-6 h-full justify-center">
     
-            <div class="hud-card-anim flex-1 p-5 relative overflow-hidden rounded-sm bg-[#0d0d0d] border border-[rgba(255,140,0,0.3)]
+            <div id="hud-card-anim3" class="hud-card-anim flex-1 p-5 relative overflow-hidden rounded-sm bg-[#0d0d0d] border border-[rgba(255,140,0,0.3)]
               before:content-[''] before:absolute before:w-[14px] before:h-[14px] before:border-[#ff8c00] before:border-t-2 before:border-l-2 before:z-10 before:-top-px before:-left-px
               after:content-[''] after:absolute after:w-[14px] after:h-[14px] after:border-[#ff8c00] after:border-t-2 after:border-r-2 after:z-10 after:-top-px after:-right-px">
               <span class="absolute -bottom-px -left-px w-[14px] h-[14px] border-[#ff8c00] border-b-2 border-l-2"></span>
@@ -519,7 +546,7 @@
               </div>
             </div>
     
-            <div class="hud-card-anim flex-1 p-5 relative overflow-hidden rounded-sm bg-[#0d0d0d] border border-[rgba(255,140,0,0.3)]
+            <div id="hud-card-anim4" class="hud-card-anim flex-1 p-5 relative overflow-hidden rounded-sm bg-[#0d0d0d] border border-[rgba(255,140,0,0.3)]
               before:content-[''] before:absolute before:w-[14px] before:h-[14px] before:border-[#ff8c00] before:border-t-2 before:border-l-2 before:z-10 before:-top-px before:-left-px
               after:content-[''] after:absolute after:w-[14px] after:h-[14px] after:border-[#ff8c00] after:border-t-2 after:border-r-2 after:z-10 after:-top-px after:-right-px">
               <span class="absolute -bottom-px -left-px w-[14px] h-[14px] border-[#ff8c00] border-b-2 border-l-2"></span>
@@ -559,7 +586,7 @@
         </div>
       </div>
     </div>
-    <div id="section2" class="h-screen w-full">
+   <div id="section2" class="h-screen w-full">
       <div class="section2-content h-full w-full grid grid-cols-12 grid-rows-12 gap-2">
 <div class="section2-content-text-left  col-start-1 col-span-6 text-center
 row-start-2 row-span-8 overflow-x-hidden">
@@ -733,7 +760,7 @@ row-start-6 row-span-7 overflow-hidden">
   
     </div>
     <div class="section5 h-screen w-full relative grid grid-cols-12 grid-rows-12 gap-2">
-      <div class="section5-content text-[8vw] ms-9 text-white font-bold col-start-2 col-span-10 row-start-2 row-span-10">
+      <div class="section5-content text-[8vw] ms-9 text-white font-bold col-start-2 col-span-10 row-start-5 row-span-10">
         <P>THE</P>
         <P>GRAND</P>
         <P>BEGINNING</P>
@@ -741,12 +768,12 @@ row-start-6 row-span-7 overflow-hidden">
         <P class="text-[30vw] text-center font-bold text-amber-600">2005 </P>
         <p class="section5-desc text-6xl">WITH A SMALL TEAM AND A BIG BELIEF: THAT TECHNOLOGY COULD RESHAPE THE WORLD. FROM THOSE FIRST LINES OF CODE, GRAND GREW—CROSSING BORDERS, TRANSFORMING INDUSTRIES, AND CHANGING LIVES—INTO SOMETHING FAR GREATER THAN JUST TECH.</p>
       </div>
-    </div>
+    </div> 
   </div>
 </div>
 </div>
 </div> 
-<div id="DivisionsSection" class="bg-black overflow-x-hidden">
+ <div id="DivisionsSection" class="bg-black overflow-x-hidden">
     <div class="w-screen px-14 pt-14 pb-6">
       <p #Title id="Title" class="text-white text-8xl font-extrabold">OUR DIVISIONS</p>
     </div>
@@ -878,8 +905,8 @@ row-start-6 row-span-7 overflow-hidden">
       </div>
 
     </div>
-</div> 
-<div id="ProductsSection"  class="products-container h-auto w-full bg-white flex flex-col items-start justify-center">
+</div>  
+ <div id="ProductsSection"  class="products-container h-auto w-full bg-white flex flex-col items-start justify-center">
   <div id="ProductsHeader" class="ms-17 mt-5 mb-7">
     <p id="ProductsTitle" class="text-black text-[105px] font-bold">OUR PRODUCTS</p>
    <p id="ProductsDescription" class="text-black max-w-2xl text-start font-bold text-[clamp(2rem,2.2vw,1.75rem)] leading-snug px-6 mt-7">
@@ -896,7 +923,7 @@ row-start-6 row-span-7 overflow-hidden">
           <img src="/website materials/products/incentifyLogo.svg" alt="Incentify logo" class=" object-cover h-[90%] w-[90%] drop-shadow-md">
         </div>
 
-        <!-- عمود 2: الهواتف المتداخلة (~40%) -->
+
         <div class="product1-phones relative col-span-12 flex items-start justify-center md:col-span-5 md:h-full md:min-h-[11rem] scale-[1.3] translate-y-[20%] translate-x-[-15%]">
           <img id="phone-back" src="/website materials/products/incentfy2.png" alt=""
                class="absolute left-1/2 top-1/2 w-[min(42%,10rem)] scale-[1.3] max-w-[200px] z-50 -translate-x-[-25%] -translate-y-1/2 rotate-[-8deg] object-contain drop-shadow-2xl sm:w-[min(46%,11rem)] md:max-w-[240px]">
@@ -904,7 +931,7 @@ row-start-6 row-span-7 overflow-hidden">
                class="relative z-10 w-[min(48%,11rem)] max-w-[220px] translate-x-[8%] rotate-[6deg] object-contain drop-shadow-2xl sm:w-[min(52%,12rem)] md:max-w-[260px]">
         </div>
 
-        <!-- عمود 3: CTA + نصوص + متاجر التطبيقات (~35%) -->
+
         <div class="product1-copy col-span-12 flex flex-col items-center justify-center gap-4 text-center md:col-span-4 md:items-end md:text-left overflow-visible">
           <a id="KnowMoreBtn" href="#" class="know-more-btn">
             Know more
@@ -936,15 +963,15 @@ row-start-6 row-span-7 overflow-hidden">
         </div>
       </div>
     </div>
-    <!-- ── Product 2: Brainiacs ── -->
+
     <div class="product2 relative w-full h-full overflow-hidden min-h-[30%]"
          style="background:linear-gradient(135deg,#1a0533 0%,#3b1278 50%,#5a1fa8 100%)">
 
-      <!-- grid خطوط خلفية -->
+
       <div class="pointer-events-none absolute inset-0 opacity-[0.12] overflow-hidden"
            style="background-image:linear-gradient(rgba(255,255,255,.45) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.45) 1px,transparent 1px);background-size:52px 52px;"></div>
 
-      <!-- Know more — أعلى اليمين -->
+
       <div class="absolute top-4 -right-5 z-20 overflow-hidden">
         <a id="KnowMoreBtn2" href="#"
            class="know-more-btn"
@@ -958,18 +985,17 @@ row-start-6 row-span-7 overflow-hidden">
           </span>
         </a>
       </div>
-      <!-- الشبكة الرئيسية: 4 أعمدة -->
+
       <div class="relative z-10 grid h-full w-full items-center overflow-hidden"
            style="grid-template-columns:0.4fr 1.5fr 1.4fr 1.5fr">
 
-        <!-- عمود 1: اللوجو (الروبوت) — يطلع لفوق عند الهوفر -->
+
         <div id="p2-robot" class="flex items-center justify-center h-full pt-4 overflow-visible translate-x-[-40%] scale-[1.4]">
           <img src="/website materials/product logos final/brainiacsCroped.png"
                alt="Brainiacs robot"
                class="w-full max-w-[180px] object-contain drop-shadow-2xl" style="max-height: 85%;transform: rotate(-35deg);"/>
         </div>
 
-        <!-- عمود 2: لوجو النص + وصف + شارات -->
         <div class="flex flex-col justify-center items-center gap-3 px-4 py-6 h-full">
           <img id="P2Logo" src="/website materials/product logos final/brainiacsCroped.png"
                alt="brainiacs logo" class="p2-logo w-[80%] object-contain drop-shadow-lg"/>
@@ -990,7 +1016,7 @@ row-start-6 row-span-7 overflow-hidden">
           </div>
         </div>
 
-        <!-- عمود 3: التلفون -->
+
         <div class="flex items-center justify-center h-full overflow-visible">
           <img id="p2-phone" src="/website materials/products/incentfy1.png"
                alt="Brainiacs app"
@@ -998,7 +1024,7 @@ row-start-6 row-span-7 overflow-hidden">
                style="height:90%; max-height:360px; width:auto"/>
         </div>
 
-        <!-- عمود 4: العنوان الكبير -->
+
         <div class="flex items-center justify-start h-full px-6 py-6">
           <h3 id="P2Headline"
               class="text-white font-bold uppercase leading-[1.05] tracking-tight text-4xl">
@@ -1009,17 +1035,17 @@ row-start-6 row-span-7 overflow-hidden">
 
       </div>
     </div>
-    <!-- ── Product 3: iLibrary ── -->
+
     <div class="product3 relative w-full h-full overflow-hidden"
          style="background:linear-gradient(110deg,#c8c8c8 0%,#d8d8d8 45%,#cfcfcf 100%)">
 
-      <!-- خلفية كتب زخرفية على اليسار -->
+
       <div class="pointer-events-none absolute inset-y-0 left-0 w-[42%] overflow-hidden opacity-20"
            style="background:
              repeating-linear-gradient(90deg,#8a8a8a 0px,#8a8a8a 22px,transparent 22px,transparent 28px,#9e9e9e 28px,#9e9e9e 48px,transparent 48px,transparent 56px,#767676 56px,#767676 74px,transparent 74px,transparent 80px),
              linear-gradient(180deg,#afafaf 0%,#9c9c9c 100%)"></div>
 
-      <!-- Know more — أعلى اليمين، بخلفية فاتحة زي الصورة -->
+
       <div class="absolute top-4 -right-5 z-20 overflow-hidden">
         <a id="KnowMoreBtn3" href="#"
            class="know-more-btn light-btn"
@@ -1036,11 +1062,10 @@ row-start-6 row-span-7 overflow-hidden">
         </a>
       </div>
 
-      <!-- الشبكة الرئيسية: تلفون + محتوى -->
+
       <div class="relative z-10 grid h-full w-full items-center"
            style="grid-template-columns:1fr 1.15fr">
 
-        <!-- عمود 1: التلفون — ينزل/يطلع عند الهوفر -->
         <div class="flex items-end justify-center h-full overflow-visible">
           <img id="p3-phone"
                src="/website materials/products/incentfy1.png"
@@ -1049,24 +1074,23 @@ row-start-6 row-span-7 overflow-hidden">
                style="height:95%; max-height:380px; width:auto; transform:rotate(-8deg) translateX(6%)"/>
         </div>
 
-        <!-- عمود 2: لوجو + وصف + شارات -->
+
         <div class="flex flex-col justify-center items-start gap-4 px-8 py-6 h-full">
 
-          <!-- اللوجو -->
           <img id="P3Logo"
                src="/website materials/product logos final/i library .jpg"
                alt="iLibrary logo"
                class="object-contain"
                style="height:auto; max-height:80px; width:auto; max-width:240px"/>
 
-          <!-- الوصف -->
+
           <p id="Product3Description"
              class="leading-relaxed text-[#2c2417]/75"
              style="font-size:clamp(0.8rem,1.2vw,1rem); max-width:360px">
             iLibrary gives you access to 70,000+ eBooks with smart features like AI explanations, bookmarks, and translations. Discover new reads, get personal recommendations, and enjoy reading your way.
           </p>
 
-          <!-- شارات التطبيق -->
+
           <div class="flex flex-wrap gap-3 mt-1">
             <a id="P3AppStoreBtn" href="#"
                class="flex h-11 min-w-[8.5rem] items-center justify-center gap-2 rounded-lg bg-[#0d0d0d] px-4 font-medium text-white ring-1 ring-black/20 hover:bg-neutral-900">
@@ -1090,8 +1114,7 @@ row-start-6 row-span-7 overflow-hidden">
       </div>
     </div>
   </div>
- </div> 
-<!-- ── Our Partners (inlined) ───────────────────────────────────────────── -->
+ </div>  
 <div id="section8" #partnersSection
      class="bg-[#282828] h-screen w-full grid grid-cols-12 grid-rows-12 gap-0.5 text-white overflow-hidden"
      style="text-align:center">
@@ -1104,7 +1127,7 @@ row-start-6 row-span-7 overflow-hidden">
     <p id="section8Text2" class="text-2xl font-bold ps-7">Proud to grow with industry leaders</p>
   </div>
 
-  <!-- Slide 1 -->
+
   <div class="partner-container col-start-2 col-span-10 row-start-5 row-span-6 flex flex-col gap-4">
     <div id="logosRow1" class="flex justify-center items-center gap-6">
       @for (partner of partners1; track partner.id) {
@@ -1129,7 +1152,7 @@ row-start-6 row-span-7 overflow-hidden">
     </div>
   </div>
 
-  <!-- Slide 2 -->
+
   <div class="partner-container2 col-start-2 col-span-10 row-start-5 row-span-6 flex flex-col gap-4">
     <div id="logosRow4" class="flex justify-center items-center gap-6">
       @for (partner of partners1; track partner.id) {
@@ -1147,7 +1170,7 @@ row-start-6 row-span-7 overflow-hidden">
     </div>
   </div>
 
-  <!-- Slide 3 -->
+
   <div class="partner-container3 col-start-2 col-span-10 row-start-5 row-span-6 flex flex-col gap-4">
     <div id="logosRow6" class="flex justify-center items-center gap-6">
       @for (partner of partners3; track partner.id) {
@@ -1165,8 +1188,8 @@ row-start-6 row-span-7 overflow-hidden">
     </div>
   </div>
 
-  <!-- Navigation arrows -->
-  <div class="relative mx-auto h-[260px] w-full"
+
+  <div id="partnersSliderArrows" class="relative mx-auto h-[260px] w-full"
        style="grid-row-start:9; grid-column-start:2; grid-column-end:12;">
     <div class="absolute h-full bottom-0 w-full overflow-hidden">
       <app-slider-indicator
@@ -1189,7 +1212,6 @@ row-start-6 row-span-7 overflow-hidden">
   </div>
 
 </div>
-
 
 <!-- <div id="section2" class="h-screen w-full overflow-hidden">
   <div class="section2-content h-full w-full grid grid-cols-12 grid-rows-12">

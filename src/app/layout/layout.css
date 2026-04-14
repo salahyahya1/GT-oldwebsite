@@ -174,3 +174,59 @@
   border-radius: 8px;
   border: 1px solid white;
 }
+
+/* ── HUD nav labels (cut-corner) ─────────────────────────────────────── */
+/* Left buttons — top-right corner cut */
+/* Left buttons — bottom-right corner cut */
+.hud-nav-border-left {
+  clip-path: polygon(0% 0%, 100% 0%, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0% 100%);
+  background: rgba(200, 160, 40, 0.55);
+  padding: 1.5px;
+  width: 100%;
+}
+.hud-nav-inner-left {
+  display: block;
+  width: 100%;
+  padding: 12px 28px;
+  clip-path: polygon(0% 0%, 100% 0%, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0% 100%);
+  background: linear-gradient(to right, #0a0a0a 0%, #111111 60%, rgba(180, 130, 10, 0.35) 100%);
+  color: #e8c96d;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease;
+  box-sizing: border-box;
+}
+.hud-nav-inner-left:hover {
+  background: linear-gradient(to right, #111111 0%, #1a1400 60%, rgba(220, 170, 20, 0.5) 100%);
+}
+
+/* Right buttons — bottom-left corner cut */
+.hud-nav-border-right {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 16px 100%, 0% calc(100% - 16px));
+  background: rgba(200, 160, 40, 0.55);
+  padding: 1.5px;
+  width: 100%;
+}
+.hud-nav-inner-right {
+  display: block;
+  width: 100%;
+  padding: 12px 28px;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 16px 100%, 0% calc(100% - 16px));
+  background: linear-gradient(to left, #0a0a0a 0%, #111111 60%, rgba(180, 130, 10, 0.35) 100%);
+  color: #e8c96d;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease;
+  box-sizing: border-box;
+}
+.hud-nav-inner-right:hover {
+  background: linear-gradient(to left, #111111 0%, #1a1400 60%, rgba(220, 170, 20, 0.5) 100%);
+}

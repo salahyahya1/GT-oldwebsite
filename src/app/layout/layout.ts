@@ -78,9 +78,9 @@ export class Layout implements AfterViewInit, OnDestroy {
 
   this.gsap.set('#introScreen-counter-section', { autoAlpha: 0 });
 
-  this.gsap.set('.hud-card-anim', { opacity: 0, y: 50 });
-  
-  this.gsap.set('#hud-center-title', { opacity: 0, y: 20 });
+  // this.gsap.set('.hud-card-anim', { opacity: 0, y: 50 });
+  this.gsap.set('#hud-card-anim-container', { y: -40, scale: 0.7, filter: 'blur(8px)' });
+  this.gsap.set('#hud-center-title', { opacity: 0, y: 20 , filter: 'blur(8px)' });
 
   const introScreen   = document.getElementById('introScreen');
   const splitText1    = new this.SplitText('.introScreen-content .introScreen-text1', { type: 'chars' });
@@ -104,10 +104,10 @@ export class Layout implements AfterViewInit, OnDestroy {
     scrollTrigger: {
       trigger: this.boxSection.nativeElement,
       start:   'top top',
-      end:     '70% bottom',
+      end:     '110% bottom',
       scrub:   true,
       id:      'initpin',
-      snap:    'labels',
+      // snap:    'labels',
       pinnedContainer: this.boxSection.nativeElement,
       anticipatePin: 1,
       // markers: true,
@@ -122,12 +122,12 @@ export class Layout implements AfterViewInit, OnDestroy {
   this.scrollTriggerInstance2 = introScreenTl.scrollTrigger;
 
   // Intro text animations
-  introScreenTl.fromTo(splitText1.chars, {
+  this.gsap.fromTo(splitText1.chars, {
     y: 100, opacity: 0,
   }, {
     y: 0, opacity: 1, duration: 1, stagger: 0.05, ease: 'power2.inOut',
   });
-  introScreenTl.addLabel('endfirstText');
+  // introScreenTl.addLabel('endfirstText');
   introScreenTl.fromTo('#introScreen .introScreen-indicator', {
     opacity: 0,
   }, {
@@ -142,79 +142,246 @@ export class Layout implements AfterViewInit, OnDestroy {
   introScreenTl.fromTo('.introScreen-content .introScreen-text2', { scale: 0 }, {
     scale: 1, duration: 1, ease: 'power2.inOut',
   });
-  introScreenTl.addLabel('startfirstText2');
+  // introScreenTl.addLabel('startfirstText2');
   introScreenTl.fromTo('.introScreen-content .introScreen-text2', { scale: 1 }, {
     scale: 10, opacity: 0, filter: 'blur(10px)', duration: 1, ease: 'power2.inOut',
   });
-  introScreenTl.fromTo('.introScreen-content .introScreen-logo', {
-    scale: 0, opacity: 0,
-  }, {
-    scale: 3, opacity: 1, duration: 1, ease: 'power2.inOut',
-  });
-  introScreenTl.addLabel('logoIn');
+  // introScreenTl.addLabel('logoIn');
 
   // ── Transition: fade intro overlay → reveal counter section ───────────────
   introScreenTl.to('#introScreen-counter-section', { autoAlpha: 1, duration: 1, ease: 'power2.inOut' });
-  introScreenTl.to('#introScreen-content-section', { opacity: 0,background:'transparent',duration: 1, ease: 'power2.inOut' },'>');
+  introScreenTl.to('#introScreen-content-section', { opacity: 0,background:'transparent',duration: 1, ease: 'power2.inOut' },'<+=0.5');
   
   // 1) Cards slide in, staggered
-  introScreenTl.to('.hud-card-anim', {
-    opacity: 1, y: 0, duration: 1, stagger: 0.2, ease: 'power2.out',
-  });
+  // introScreenTl.to('.hud-card-anim', {
+  //   opacity: 1, y: 0, duration: 1, stagger: 0.2, ease: 'power2.out',
+  // });
+  // introScreenTl.from('#hud-card-anim1', {
+  //   clipPath: "inset(0% 0% 100% 0%)", // مخفي من تحت
+  //   opacity: 0,
+  //   duration: 1.2,
+  //   ease: "power3.out",
+  //   stagger: 0.2  });
   // 2) Center title fade in
-  introScreenTl.to('#hud-center-title', {
-    opacity: 1, y: 0, duration: 1, ease: 'power2.out',
-  });
-  introScreenTl.addLabel('counterSectionIn');
+  // introScreenTl.to('#hud-center-title', {
+  //   opacity: 1, y: 0, duration: 1, ease: 'power2.out',
+  // });
+  // introScreenTl.addLabel('counterSectionIn');
   // 3) Number count-up (fires in parallel with card entrance)
-  const section = document.getElementById('introScreen-counter-section');
-  section?.querySelectorAll<HTMLElement>('[data-target]').forEach((el, i) => {
-    const target  = parseInt(el.dataset['target'] ?? '0', 10);
-    const prefix  = el.dataset['prefix']  ?? '';
-    const suffix  = el.dataset['suffix']  ?? '';
-    const counter = { val: 0 };
-    introScreenTl.to(counter, {
-      val: target, duration: 1.8, ease: 'power2.out',
-      onUpdate: () => { el.textContent = prefix + Math.round(counter.val) + suffix; },
-    }, `counterSectionIn+=${0.4 + i * 0.1}`);
+  // const section = document.getElementById('introScreen-counter-section');
+  // section?.querySelectorAll<HTMLElement>('[data-target]').forEach((el, i) => {
+  //   const target  = parseInt(el.dataset['target'] ?? '0', 10);
+  //   const prefix  = el.dataset['prefix']  ?? '';
+  //   const suffix  = el.dataset['suffix']  ?? '';
+  //   const counter = { val: 0 };
+  //   introScreenTl.to(counter, {
+  //     val: target, duration: 1.8, ease: 'power2.out',
+  //     onUpdate: () => { el.textContent = prefix + Math.round(counter.val) + suffix; },
+  //   }, `counterSectionIn+=${0.4 + i * 0.1}`);
+  // });
+
+  // // 4) Bar chart grow from left
+  // if (bars.length) {
+  //   introScreenTl.to(bars, {
+  //     scaleX: 1, duration: 1, stagger: 0.12, ease: 'power2.out',
+  //   }, 'counterSectionIn+=0.6');
+  // }
+
+  // // 5) Partners line chart draw-in
+  // if (partnersLine) {
+  //   introScreenTl.to(partnersLine, {
+  //     strokeDashoffset: 0, duration: 1.5, ease: 'power2.inOut',
+  //   }, 'counterSectionIn+=0.5');
+  // }
+
+  // // 6) Globe ring draw + continent blobs
+  // if (globeRing) {
+  //   introScreenTl.to(globeRing, {
+  //     strokeDashoffset: 229.4, duration: 1.5, ease: 'power3.out',
+  //   }, 'counterSectionIn+=0.4');
+  // }
+  // [document.getElementById('hud-globe-land'), document.getElementById('hud-globe-land2')]
+  //   .forEach((p, i) => {
+  //     if (!p) return;
+  //     introScreenTl.to(p, {
+  //       opacity: 1, scale: 1, duration: 0.8, ease: 'back.out(1.4)',
+  //     }, `counterSectionIn+=${0.8 + i * 0.2}`);
+  //   });
+
+  // // 7) Dot matrix pop in
+  // if (dots.length) {
+  //   introScreenTl.to(dots, {
+  //     scale: 1, opacity: 1, duration: 0.5, stagger: 0.03, ease: 'back.out(1.3)',
+  //   }, 'counterSectionIn+=0.5');
+  // }
+  // introScreenTl.addLabel('enddots');
+  // ── بعد ما الكروت خلصت ──────────────────────────────────
+
+// Timeline منفصل للحاجات اللي جوا الكروت — بدون scrub
+const innerTl = this.gsap.timeline({ paused: true });
+
+// Counters
+const section = document.getElementById('introScreen-counter-section');
+section?.querySelectorAll<HTMLElement>('[data-target]').forEach((el, i) => {
+  const target  = parseInt(el.dataset['target'] ?? '0', 10);
+  const prefix  = el.dataset['prefix']  ?? '';
+  const suffix  = el.dataset['suffix']  ?? '';
+  const counter = { val: 0 };
+  innerTl.to(counter, {
+    val: target, duration: 1.8, ease: 'power2.out',
+    onUpdate: () => { el.textContent = prefix + Math.round(counter.val) + suffix; },
+  }, i === 0 ? 0 : `<+=0.1`);
+});
+
+// Bar chart
+if (bars.length) {
+  innerTl.to(bars, {
+    scaleX: 1, duration: 1, stagger: 0.12, ease: 'power2.out',
+  }, 0);
+}
+
+// Partners line
+if (partnersLine) {
+  innerTl.to(partnersLine, {
+    strokeDashoffset: 0, duration: 1.5, ease: 'power2.inOut',
+  }, 0);
+}
+
+// Globe ring
+if (globeRing) {
+  innerTl.to(globeRing, {
+    strokeDashoffset: 229.4, duration: 1.5, ease: 'power3.out',
+  }, 0);
+}
+
+// Globe lands
+[document.getElementById('hud-globe-land'), document.getElementById('hud-globe-land2')]
+  .forEach((p, i) => {
+    if (!p) return;
+    innerTl.to(p, {
+      opacity: 1, scale: 1, duration: 0.8, ease: 'back.out(1.4)',
+    }, i === 0 ? 0 : 0.2);
   });
 
-  // 4) Bar chart grow from left
-  if (bars.length) {
-    introScreenTl.to(bars, {
-      scaleX: 1, duration: 1, stagger: 0.12, ease: 'power2.out',
-    }, 'counterSectionIn+=0.6');
-  }
+// Dots
+if (dots.length) {
+  innerTl.to(dots, {
+    scale: 1, opacity: 1, duration: 0.5, stagger: 0.03, ease: 'back.out(1.3)',
+  }, 0);
+}
 
-  // 5) Partners line chart draw-in
-  if (partnersLine) {
-    introScreenTl.to(partnersLine, {
-      strokeDashoffset: 0, duration: 1.5, ease: 'power2.inOut',
-    }, 'counterSectionIn+=0.5');
-  }
+// ── الكروت في الـ scrubbed timeline، لما تخلص تشغّل الـ innerTl ──
+introScreenTl.fromTo(
+  ['#hud-card-anim1', '#hud-card-anim3'],
+  { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0 },
+  { clipPath: 'inset(0% 0% 0% 0%)',   opacity: 1, duration: 1, ease: 'power3.out', stagger: 0.2 },
+  '<+0.5'
+);
 
-  // 6) Globe ring draw + continent blobs
-  if (globeRing) {
-    introScreenTl.to(globeRing, {
-      strokeDashoffset: 229.4, duration: 1.5, ease: 'power3.out',
-    }, 'counterSectionIn+=0.4');
-  }
-  [document.getElementById('hud-globe-land'), document.getElementById('hud-globe-land2')]
-    .forEach((p, i) => {
-      if (!p) return;
-      introScreenTl.to(p, {
-        opacity: 1, scale: 1, duration: 0.8, ease: 'back.out(1.4)',
-      }, `counterSectionIn+=${0.8 + i * 0.2}`);
-    });
+introScreenTl.fromTo(
+  ['#hud-card-anim2', '#hud-card-anim4'],
+  { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0 },
+  { clipPath: 'inset(0% 0% 0% 0%)',   opacity: 1, duration: 1, ease: 'power3.out', stagger: 0.2 },
+  '<'
+);
 
-  // 7) Dot matrix pop in
-  if (dots.length) {
-    introScreenTl.to(dots, {
-      scale: 1, opacity: 1, duration: 0.5, stagger: 0.03, ease: 'back.out(1.3)',
-    }, 'counterSectionIn+=0.5');
-  }
-  introScreenTl.addLabel('enddots');
-introScreenTl.set('#introScreen-counter-section', {
+// لما الكروت تخلص، شغّل الـ innerTl تلقائياً
+introScreenTl.call(() => {
+  innerTl.play();
+}, [], '>');
+
+introScreenTl.from('.hud-nav-border-left', {
+  x: -150,
+  opacity: 0,
+  duration: 0.8,
+  stagger: 0.15,
+  ease: 'power3.out',
+}, '<-=0.5');
+introScreenTl.from('.hud-nav-border-right', {
+  x: 150,
+  opacity: 0,
+  duration: 0.8,
+  stagger: 0.15,
+  ease: 'power3.out',
+}, '<');
+introScreenTl.to('.hud-nav-border-left', {
+  x: -150,
+  opacity: 0,
+  duration: 0.8,
+  stagger: 0.15,
+  ease: 'power3.out',
+}, '>+=0.5');
+introScreenTl.to('.hud-nav-border-right', {
+  x: 150,
+  opacity: 0,
+  duration: 0.8,
+  stagger: 0.15,
+  ease: 'power3.out',
+}, '<');
+introScreenTl.fromTo('.introScreen-logo', {
+  scale: 2.5, opacity: 1,
+}, {
+  scale: 5.5, opacity: 0, duration: 1, ease: 'power2.inOut',
+});
+introScreenTl.fromTo('#intrologocontainer', {
+  y: 0,
+}, {
+  y: 500, duration: 1, ease: 'power2.inOut',
+},'<');
+introScreenTl.to('#hud-card-anim-container', { y: 0, scale: 1, filter: 'blur(0px)' ,duration: 1, ease: 'power2.inOut' });
+
+introScreenTl.to('#hud-center-title', {
+    opacity: 1, filter: 'blur(0px)', y: 0, duration: 1, ease: 'power2.out',
+  });
+  introScreenTl.to('#hud-card-anim-container', { y: -40, scale: 0.7, filter: 'blur(8px)' ,duration: 1, ease: 'power2.inOut' });
+
+  introScreenTl.fromTo('.introScreen-logo', {
+    scale: 5.5, opacity: 0,
+  }, {
+    scale: 2.5, opacity: 1, duration: 1, ease: 'power2.inOut',
+  });
+  introScreenTl.fromTo('#intrologocontainer', {
+    y: 500,
+  }, {
+    y: 0, duration: 1, ease: 'power2.inOut',
+  },'<');
+
+  introScreenTl.to('.hud-nav-border-left', {
+    x: 0,
+    opacity: 1,
+    duration: 0.8,
+    stagger: 0.15,
+    ease: 'power3.out',
+  }, '>');
+  introScreenTl.to('.hud-nav-border-right', {
+    x: 0,
+    opacity: 1,
+    duration: 0.8,
+    stagger: 0.15,
+    ease: 'power3.out',
+  }, '<');
+
+  introScreenTl.to('.hud-nav-border-left', {
+    x: -150,
+    opacity: 0,
+    duration: 0.8,
+    stagger: 0.15,
+    ease: 'power3.out',
+  }, '>+=0.5');
+  introScreenTl.to('.hud-nav-border-right', {
+    x: 150,
+    opacity: 0,
+    duration: 0.8,
+    stagger: 0.15,
+    ease: 'power3.out',
+  }, '<');
+  introScreenTl.to('#hud-card-anim-container', { scale: 0, filter: 'blur(20px)',opacity: 0,duration: 1, ease: 'power2.inOut' });
+  introScreenTl.fromTo('.introScreen-logo', {
+    scale: 2.5, opacity: 1,
+  }, {
+    scale: 5.5, opacity: 0, duration: 1, ease: 'power2.inOut',
+  });
+  introScreenTl.set('#introScreen-counter-section', {
   position: 'absolute',
   top: 0,
   width: '100%',
@@ -234,10 +401,10 @@ console.log(splitText4.chars);
     scrollTrigger: {
       trigger: this.boxSection.nativeElement,
       // pinnedContainer: this.boxSection.nativeElement,
-      start:   '14.3% top',
+      start:   '13.35% top',
       // markers: true,
       id:      'section2pin',
-      end:     '40% bottom',
+      end:     '60% bottom',
       // id:'section2tl',
       pinnedContainer: this.boxSection.nativeElement,
       anticipatePin: 1,
@@ -265,7 +432,7 @@ console.log(splitText4.chars);
   section2tl.fromTo(splitText2.chars, {
    x:50,  y: 100, opacity: 0,
   }, {
-   x:0, y: -70, opacity: 1, duration: 1, stagger: 0.05, ease: 'power2.inOut',
+   x:0, y: -90, opacity: 1, duration: 1.2, stagger: 0.1, ease: 'power2.inOut',
   });
   section2tl.addLabel('Text1In');
   section2tl.fromTo(splitText3.chars, {
@@ -331,7 +498,7 @@ console.log(splitTextToLines.lines);
     scrollTrigger: {
       trigger: this.boxSection.nativeElement,
       // pinnedContainer: this.boxSection.nativeElement,
-      start:   '28.6% top',
+      start:   '26.65% top',
       pinnedContainer: this.boxSection.nativeElement,
       // markers: true,
       id:      'section3pin',
@@ -394,10 +561,10 @@ console.log(splitText5.chars);
     scrollTrigger: {  
       trigger: this.boxSection.nativeElement,
       // pinnedContainer: this.boxSection.nativeElement,
-      start:   '43% top',
+      start:   '40% top',
       // markers: true,
       id:      'section4pin',
-      end:     '91% bottom',
+      end:     '110% bottom',
       // id:'section2tl',
       anticipatePin: 1,
       pin:     true,
@@ -453,11 +620,11 @@ section4tl.addLabel('card3In');
 
     this.scrollTriggerInstance = this.ScrollTrigger.create({
       trigger: this.boxSection.nativeElement,
-      start:   '45% top',
+      start:   '55% top',
       // markers: true,
       id:      'scrollZoom',
       
-      end:     '85% bottom',
+      end:     '97% bottom',
       scrub:   0.5,
       onUpdate: (self: any) => {
         const t = self.progress;
@@ -466,7 +633,7 @@ section4tl.addLabel('card3In');
         this.perspBox.setCamera(zoom, 0, 0);
       },
     onEnter:()=>{
-      this.gsap.fromTo('.section5-content',{y: 300 ,opacity: 0}, {y: 0, opacity: 1, duration: 1, ease: 'power2.inOut'});
+      this.gsap.fromTo('.section5-content',{y: 400 ,opacity: 0}, {y: 200, opacity: 1, duration: 1, ease: 'power2.inOut'});
     },
     onEnterBack:()=>{
       // this.gsap.to('.section5-content', {y: 300 ,opacity: 0, duration: 1, ease: 'power2.inOut'});
@@ -496,9 +663,9 @@ section4tl.addLabel('card3In');
     const sections: HTMLElement[] = this.gsap.utils.toArray('.division');
 
     // All elements start hidden
-    this.gsap.set('.div-logo', { x: -140, opacity: 0 });
-    this.gsap.set('.div-text', { y:  70,  opacity: 0 });
-    this.gsap.set('.div-img',  { x:  140, opacity: 0, scale: 0.82 });
+    // this.gsap.set('.div-logo', { x: -140, opacity: 0 });
+    // this.gsap.set('.div-text', { y:  70,  opacity: 0 });
+    // this.gsap.set('.div-img',  { x:  140, opacity: 0, scale: 0.82 });
 
     const animateIn = (index: number) => {
       const el = sections[index];
@@ -570,19 +737,21 @@ section4tl.addLabel('card3In');
       defaults: { ease: 'power2.out' },
       scrollTrigger: {
         trigger: '#ProductsHeader',
-        start: '-50% top',
-        end: '80% 45%',
-        scrub: 0.65,
+        start: '-100% top',
+        end: '130% 45%',
+        scrub: 2.5,
         id: 'productsTitlePin',
+        // markers: true,
+        // pin:true,
         invalidateOnRefresh: true,
       },
     });
     productsTl.to(title.words, {
-      opacity: 1, filter: 'blur(0px)', stagger: 0.06, duration: 0.55,
+      opacity: 1, filter: 'blur(0px)', stagger: 0.22, duration: 2.5,
     });
     productsTl.to(description.words, {
-      opacity: 1, y: 0, filter: 'blur(0px)', stagger: 0.035, duration: 0.55,
-    }, '-=0.35');
+      opacity: 1, y: 0, filter: 'blur(0px)', stagger: 0.08, duration: 2.5,
+    }, '-=0.6');
     this.scrollTriggerInstanceProductsHeader = productsTl.scrollTrigger;
 
     const container = this.ProductsContainer.nativeElement;
@@ -591,11 +760,12 @@ section4tl.addLabel('card3In');
         trigger: container,
         start: 'top top',
         pin: true,
+        // markers: true,
         anticipatePin: 1,
         pinSpacing: true,
         scrub: 1,
         id: 'products',
-        end: '+=150%',
+        end: '+=130%',
         invalidateOnRefresh: true,
       },
     });
@@ -887,6 +1057,7 @@ section4tl.addLabel('card3In');
         { xPercent: 0, opacity: 1, duration: 0.9, ease: 'none' },
         '<+0.1'
       )
+      .fromTo('#partnersSliderArrows', { opacity: 0 }, { opacity: 1, duration: 0.9, ease: 'none' }, '<+0.5')
       .addLabel('row3Done');
 
     this.gsap.set('.partner-container2', { xPercent: 400, opacity: 0 });
